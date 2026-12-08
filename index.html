@@ -291,6 +291,56 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   .form{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* simplified dashboard */
+.serif{font-family:"New York","Iowan Old Style",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em}
+.samplebox{border:1.5px dashed color-mix(in srgb,var(--warn) 70%,transparent);border-radius:12px;padding:12px 16px;font-size:.9rem;line-height:1.5;background:var(--surface)}
+.synhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.synhead h2{font-size:2.1rem;line-height:1.15;margin:4px 0 8px}
+.syn{margin:0;color:var(--muted);font-size:1.05rem;line-height:1.6;max-width:70ch}
+.syn b{color:var(--fg)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
+.mcard{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px 14px;display:flex;flex-direction:column;gap:4px;color:var(--fg);min-width:0;transition:box-shadow .15s,transform .15s}
+.mcard:hover{box-shadow:0 0 0 1.5px var(--accent),0 6px 18px rgba(76,29,149,.10)}
+.mcard:focus-visible{outline-offset:3px}
+.mtop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-weight:600;font-size:1rem;line-height:1.3}
+.mtop .ico{color:var(--muted);width:16px;height:16px;margin-top:2px}
+.mval{font-family:"New York","Iowan Old Style",Georgia,"Times New Roman",serif;font-size:2.7rem;line-height:1.1;font-weight:500;letter-spacing:-.02em;margin:6px 0 4px;font-variant-numeric:lining-nums tabular-nums}
+.mcap{font-size:.84rem;color:var(--muted)}
+.mdel{font-size:.84rem;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;align-items:baseline}
+.mdel .d{font-size:.84rem}
+.mdel .d.up,.mdel .d.down{font-weight:600}
+.mext{font-size:.84rem;color:var(--muted);margin-top:4px;min-height:1.3em}
+.mext b{color:var(--fg);font-weight:600}
+.msp{margin-top:auto;padding-top:12px}
+.spark{width:100%;height:auto;display:block;overflow:visible}
+.msp.sp-line polyline{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.msp.sp-line circle{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.msp.sp-bar rect{fill:var(--accent)}
+.msp.sp-bar rect.z{fill:var(--line)}
+.back{display:inline-flex;align-items:center;gap:4px;font-weight:550;font-size:.9rem;align-self:flex-start}
+.back .ico{width:16px;height:16px}
+.ddhead{display:flex;flex-direction:column;gap:14px}
+.ddtop{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.ddtitle{font-size:1.7rem!important;margin:0}
+.ddnums{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.ddnums .mval{font-size:3.2rem;margin:0}
+.bdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.bdlist{display:flex;flex-direction:column;gap:2px}
+.hrow{display:grid;grid-template-columns:minmax(90px,1.1fr) minmax(60px,1fr) auto;gap:10px;align-items:center;border:0;background:transparent;text-align:left;padding:6px 8px;margin:0 -8px;border-radius:8px;cursor:pointer;font-size:.88rem;color:var(--fg)}
+.hrow:hover{background:var(--surface-2)}
+.hrow.on{background:var(--accent-soft)}
+.hrow.on .hl{font-weight:650;color:var(--accent)}
+.hrow .hl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hrow .hv{font-weight:600;text-align:right}
+.chip{display:inline-flex;align-items:center;gap:4px;border:0;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:4px 6px 4px 11px;font-size:.8rem;font-weight:600;cursor:pointer}
+.chip .ico{width:14px;height:14px}
+@media print{
+ .side,.top,.banner,.noprint,.toolbar,.samplebox,.toasts{display:none!important}
+ .app{display:block}.view{padding:0;max-width:none}
+ .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+ body{background:#fff;color:#000}
+}
 </style>
 
 <div id="root"></div>
@@ -304,7 +354,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const p2=n=>String(n).padStart(2,'0');
 const iso=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
 const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
-const TODAY=new Date(2026,9,27);
+const TODAY=(()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())})();
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const fd=s=>{if(!s)return '—';const d=pd(s);return `${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`};
@@ -317,7 +367,7 @@ const uid=()=>Math.random().toString(36).slice(2,10);
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const LOGO='data:image/png;base64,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';
 const MARK=`<div class="mark"><img src="${LOGO}" alt="Beulahland Bible Church"></div>`;
-const ICONS={home:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',people:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14a6.5 6.5 0 0 1 3 6',heart:'M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z',wave:'M5 12h14M12 5l7 7-7 7M3 5v14',circles:'M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 20a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',building:'M4 21V7l8-4 8 4v14M9 21v-6h6v6M3 21h18',kid:'M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM7 12l5-2 5 2M12 10v6M9 22l3-6 3 6',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.9 6.7 19.4l1.2-6L3.4 9.3l6-.7z',drop:'M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z',chart:'M4 20V11M10 20V5M16 20v-6M21 20H3',gift:'M3 9h18v4H3zM5 13h14v8H5zM12 9v12M12 9c-2-4-6-4-6-1.5S9 9 12 9zm0 0c2-4 6-4 6-1.5S15 9 12 9z',ticket:'M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z',cal:'M4 5h16v16H4zM4 10h16M9 3v4M15 3v4',arrows:'M7 4v14M3 14l4 4 4-4M17 20V6M13 10l4-4 4 4',lock:'M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3',menu:'M4 7h16M4 12h16M4 17h16',plus:'M12 5v14M5 12h14',search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5',x:'M6 6l12 12M18 6 6 18',chevL:'M15 5l-7 7 7 7',chevR:'M9 5l7 7-7 7',upload:'M12 16V4M7 9l5-5 5 5M4 20h16',download:'M12 4v12M7 11l5 5 5-5M4 20h16',check:'M5 12l5 5 9-10',copy:'M8 8h12v12H8zM4 16V4h12',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'};
+const ICONS={gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z',report:'M6 3h9l4 4v14H6zM14 3v5h5M9 17v-3M12.5 17v-6M16 17v-4',home:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',people:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14a6.5 6.5 0 0 1 3 6',heart:'M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z',wave:'M5 12h14M12 5l7 7-7 7M3 5v14',circles:'M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 20a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',building:'M4 21V7l8-4 8 4v14M9 21v-6h6v6M3 21h18',kid:'M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM7 12l5-2 5 2M12 10v6M9 22l3-6 3 6',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.9 6.7 19.4l1.2-6L3.4 9.3l6-.7z',drop:'M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z',chart:'M4 20V11M10 20V5M16 20v-6M21 20H3',gift:'M3 9h18v4H3zM5 13h14v8H5zM12 9v12M12 9c-2-4-6-4-6-1.5S9 9 12 9zm0 0c2-4 6-4 6-1.5S15 9 12 9z',ticket:'M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z',cal:'M4 5h16v16H4zM4 10h16M9 3v4M15 3v4',arrows:'M7 4v14M3 14l4 4 4-4M17 20V6M13 10l4-4 4 4',lock:'M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3',menu:'M4 7h16M4 12h16M4 17h16',plus:'M12 5v14M5 12h14',search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5',x:'M6 6l12 12M18 6 6 18',chevL:'M15 5l-7 7 7 7',chevR:'M9 5l7 7-7 7',upload:'M12 16V4M7 9l5-5 5 5M4 20h16',download:'M12 4v12M7 11l5 5 5-5M4 20h16',check:'M5 12l5 5 9-10',copy:'M8 8h12v12H8zM4 16V4h12',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'};
 const ico=(k,cls='')=>`<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[k]}"/></svg>`;
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 
@@ -336,8 +386,10 @@ const SECTIONS=[
  {id:'events',label:'Events',icon:'ticket',group:'Ministry'},
  {id:'calendar',label:'Calendar',icon:'cal',group:'Ministry'},
  {id:'facilities',label:'Facilities',icon:'building',group:'Ministry'},
+ {id:'reports',label:'Reports',icon:'report',group:'Administration'},
  {id:'data',label:'Import & Export',icon:'arrows',group:'Administration'},
  {id:'access',label:'Staff & Permissions',icon:'lock',group:'Administration'},
+ {id:'settings',label:'Settings',icon:'gear',group:'Administration'},
 ];
 const LEVELS=['None','View','Edit','Manage'];
 const ROLES=['Administrator','Senior Leadership','Finance','Connections','Congregational Care','NexGen','Volunteer Coordinator','Campus Admin','Ministry Lead','Read-only'];
@@ -358,6 +410,8 @@ function defaultMatrix(){
  set('Ministry Lead',        [1,1,0,0,1,2,0,0,0,0,2,2,1,0]);
  set('Read-only',            [1,1,1,0,1,1,1,1,1,0,1,1,0,0]);
  ROLES.forEach(r=>m[r].facilities=FAC_DEFAULT[r]);
+ /* every staff member can see everything; edit rights stay by role */
+ ROLES.forEach(r=>{Object.keys(m[r]).forEach(k=>{if(m[r][k]<1)m[r][k]=1});m[r].reports=r==='Administrator'?3:1});
  return m;
 }
 const STATUSES=['Member','New Member','Regular Attender','Returning Guest','First-Time Guest'];
@@ -381,10 +435,25 @@ const CATS={Worship:'--c-worship',Family:'--c-family',Connections:'--c-connect',
 const catColor=c=>`var(${CATS[c]||'--accent'})`;
 const campusColor=c=>c==='Byron'?'var(--byron)':c==='Macon'?'var(--macon)':'var(--muted)';
 
+
+/* ---------- shared sample-name pool (gender, age group, campus) ---------- */
+const AGES=['Kids (0–11)','Youth (12–17)','18–29','30–44','45–64','65+'];
+const GENDERS=['Female','Male'];
+const YSTART=TODAY.getFullYear()+'-01-01';
+const POOL=(()=>{
+ const F=['Angela','Keisha','Tiffany','Monique','Latoya','Crystal','Erica','Shanice','Courtney','Jasmine','Ebony','Nicole','Danielle','Whitney','Brianna','Patrice','Renee','Tamara','Alexis','Imani','Denise','Tasha','Kayla','Jada','Aaliyah','Simone','Gloria','Brenda','Yolanda','Felicia','Kimberly','Sabrina','Naomi','Destiny','Kennedy','Morgan','Taylor','Ashley','Regina','Lorraine','Bernice','Dorothy','Sharon','Ciara','Zoe','Maya','Nia','Harmony'];
+ const M=['Marcus','Darnell','Andre','Jerome','Brandon','Terrence','Malik','Reginald','Dwayne','Curtis','Calvin','Lamar','Quentin','Gregory','Alvin','Isaiah','Victor','Cedric','Harold','Wesley','Anthony','Derrick','Jamal','Kevin','Michael','Tyrone','Corey','Elijah','Jordan','Xavier','Darius','Kendrick','Raymond','Otis','Clarence','Leon','Jaylen','Micah','Caleb','Josiah','Bryce','Terrell','Byron','Stanley','Frederick','Desmond','Rodney','Cameron'];
+ const L=['Walker','Johnson','Harris','Robinson','Jackson','Thomas','Brown','Williams','Mitchell','Carter','Greene','Hill','Lewis','Simmons','Bryant','Coleman','Price','Howard','Gaines','Freeman','Holmes','Banks','Tucker','Floyd','Mack','Daniels','Reese','Hunter','Ellis','Barnes','Moore','Taylor','Anderson','White','Martin','Thompson','Wright','Scott','Green','Adams','Baker','Nelson','Campbell','Parker','Evans','Edwards','Collins','Stewart','Morris','Rogers','Reed','Cook','Bell','Murphy','Bailey','Cooper','Richardson','Cox','Ward','Peterson','Gray','James','Watson','Brooks','Sanders','Bennett','Wood','Ross','Henderson','Jenkins','Perry','Powell','Long','Patterson','Hughes','Washington','Butler','Foster','Bryson','Alexander','Russell','Griffin','Hayes','Myers','Ford','Graham','Sullivan','Wallace','Woods','Cole','West','Jordan','Owens','Reynolds','Fisher','Dixon','Hamilton','Wells','Pierce','Odom'];
+ const R=mulberry32(777),pick=a=>a[Math.floor(R()*a.length)];const out=[],used=new Set();
+ while(out.length<1800){const g=R()<.56?'Female':'Male';const f=pick(g==='Female'?F:M),l=pick(L);if(used.has(f+l))continue;used.add(f+l);
+  const r=R();const age=r<.09?AGES[0]:r<.17?AGES[1]:r<.36?AGES[2]:r<.62?AGES[3]:r<.86?AGES[4]:AGES[5];
+  out.push({name:`${f} ${l}`,gender:g,ageGroup:age,campus:R()<.72?'Macon':'Byron'})}
+ return out})();
+
 /* ---------- sample data ---------- */
 function seed(){
  const R=mulberry32(20261027),ri=(a,b)=>Math.floor(R()*(b-a+1))+a,pick=a=>a[Math.floor(R()*a.length)];
- const sundays=[];for(let i=0;i<52;i++)sundays.push(iso(new Date(2025,10,2+i*7)));
+ const sundays=[];{const ls0=new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()-TODAY.getDay());for(let i=52;i>=0;i--)sundays.push(iso(new Date(ls0.getFullYear(),ls0.getMonth(),ls0.getDate()-i*7)))}
  const factor=s=>{const special={'2026-04-05':1.45,'2026-05-10':1.18,'2025-12-21':1.14,'2025-12-28':.84,'2026-01-04':1.08,'2026-03-29':1.1};if(special[s])return special[s];const m=pd(s).getMonth();return (m===6||m===7)?.9:1};
  const attendance=[],giving=[];
  sundays.forEach((s,i)=>{
@@ -414,9 +483,10 @@ function seed(){
   const needsBg=teams.some(t=>t.startsWith('NexGen')||t==='Safety & Security');
   people.push({id:uid(),first:f,last:l,email:`${f}.${l}${ri(1,99)}@example.com`.toLowerCase(),phone:`(478) 555-${p2(ri(10,99))}${p2(ri(10,99))}`,campus,status,firstVisit:fv,lastAttended:iso(new Date(2026,9,25-7*ri(0,guest?6:4))),teams,bgCheck:needsBg?iso(new Date(2026,9,27+ri(-30,420))):null,stage,stageDate:iso(new Date(2026,9,27-ri(1,20))),source:'Sample'});
  }
- const milestones=[];const pool=people.filter(p=>!p.status.includes('Guest'));
- for(let i=0;i<60;i++){const type=i<22?'Baptism':'Salvation';const p=pick(type==='Baptism'?pool:people);
-  milestones.push({id:uid(),type,name:`${p.first} ${p.last}`,personId:p.id,date:pick(sundays),campus:p.campus,service:p.campus==='Byron'?'10:30 AM':pick(['8:00 AM','11:00 AM']),followUp:pick(['Pending','Contacted','In class','Connected']),source:'Sample'})}
+ const milestones=[];{const byC={Macon:POOL.filter(p=>p.campus==='Macon'),Byron:POOL.filter(p=>p.campus==='Byron')};
+ sundays.forEach((sd,i)=>{const bapSun=i%6===3;const nb=bapSun?ri(7,14):(R()<.28?ri(1,2):0);const ns=ri(2,8);
+  [['Baptism',nb],['Salvation',ns]].forEach(([type,n])=>{for(let k=0;k<n;k++){const campus=R()<.7?'Macon':'Byron';const p=pick(byC[campus]);
+   milestones.push({id:uid(),type,name:p.name,gender:p.gender,ageGroup:p.ageGroup,date:sd,campus,service:campus==='Byron'?'10:30 AM':pick(['8:00 AM','11:00 AM']),followUp:i>sundays.length-3?pick(['Pending','Pending','Contacted']):pick(['Contacted','In class','Connected','Connected']),source:'Sample'})}})})}
  const minus=daysAgo;
  people.forEach(p=>{if(p.stage==='New guest'){p.firstVisit=minus(ri(1,12));p.stageDate=p.firstVisit;p.lastAttended=p.firstVisit}else if(p.stage==='Contacted'){p.firstVisit=minus(ri(6,35));p.stageDate=minus(ri(1,6))}if(p.stage)p.formSource=R()<.68?'NFC tap (Subsplash)':R()<.6?'QR code (Subsplash)':'Paper card'});
  const texts=[],followups=[];
@@ -433,7 +503,7 @@ function seed(){
  for(let i=0;i<24&&i<members.length;i++){const p=members[i];const cat=i<CARE_CATS.length*2?CARE_CATS[i%CARE_CATS.length]:pick(CARE_CATS);const opened=minus(ri(3,120));const active=R()<.8;
   const c={id:uid(),personId:p.id,name:`${p.first} ${p.last}`,category:cat,campus:p.campus,opened,status:active?'Active':'Closed',detail:pick(DETAIL[cat]),location:LOC[cat],family:`${pick(['Daughter','Son','Wife','Husband','Sister','Niece'])}: ${pick(FN)} · (478) 555-01${ri(10,99)}`,assigned:i%3===0?pick(CARERS):'Dr. Richard Stewart',nextContact:active?minus(ri(-9,6)):null,source:'Sample'};care.push(c);
   let d=pd(opened);const n=ri(1,5);for(let k=0;k<n;k++){d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+ri(1,12));if(d>TODAY)break;followups.push({id:uid(),kind:'care',caseId:c.id,personId:p.id,date:iso(d),type:pick(cat==='Hospitalized'?['Hospital visit','Prayer','Phone call']:cat==='Bereavement'?['Phone call','Card sent','Meal delivered','Funeral or repast support','Flowers sent']:FU_CARE),by:k%2?pick(CARERS):c.assigned,note:pick(CN)})}}
- const kids=[];sundays.forEach(s=>{const f=factor(s);Object.entries(ROOMS).forEach(([c,rooms])=>rooms.forEach(([room,ratio],k)=>{const base=c==='Macon'?[14,22,38,18,15][k]:[6,9,15,11][k];const n=Math.max(1,Math.round(base*f*(.85+R()*.3)));kids.push({id:uid(),date:s,campus:c,room,kids:n,firstTime:R()<.45?ri(0,3):0,volunteers:Math.max(1,Math.ceil(n/ratio)+ri(-1,1)),source:'KidCheck'})}))});
+ const kids=[];sundays.forEach(s=>{const f=factor(s);Object.entries(ROOMS).forEach(([c,rooms])=>rooms.forEach(([room,ratio],k)=>{const base=c==='Macon'?[14,22,38,18,15][k]:[6,9,15,11][k];const n=Math.max(1,Math.round(base*f*(.85+R()*.3)));kids.push({id:uid(),date:s,campus:c,room,kids:n,firstTime:R()<.45?ri(0,3):0,volunteers:Math.max(1,Math.ceil(n/ratio)+ri(-1,1)),source:'Sample'})}))});
  const campaigns=[{id:'c1',name:'Rooted · Fall 2026',start:'2026-09-14',weeks:6}];
  const GDEF=[['Married Couples','In person','Macon','Fri 7:00 PM','Andre & Monique Price'],['Men of Valor','In person','Macon','Sat 8:00 AM','Calvin Holmes'],['Women of Purpose','In person','Macon','Tue 6:30 PM','Patrice Coleman'],['Young Adults','In person','Macon','Wed 7:00 PM','Isaiah Freeman'],['Senior Saints','In person','Macon','Thu 11:00 AM','Harold Simmons'],['Byron Families','In person','Byron','Sun 4:00 PM','Wesley & Renee Daniels'],['Byron Women','In person','Byron','Mon 6:30 PM','Tamara Bryant'],['New Believers','In person','Macon','Sun 9:45 AM','Minister Paula Greene'],['Lunch-Hour Bible Study','Virtual','Both','Wed 12:00 PM','Gregory Hunter'],['Night Owls Prayer','Virtual','Both','Thu 9:00 PM','Shanice Tucker'],['Moms in Prayer','Virtual','Both','Mon 8:30 PM','Ebony Reese'],['Grief Support','Virtual','Both','Tue 7:00 PM','Deaconess Ruth Ellis'],['College & Career','Virtual','Both','Sun 8:00 PM','Malik Barnes']];
  const groups=[],signups=[],gweeks=[];
@@ -481,7 +551,7 @@ function seed(){
   audit:[{t:'2026-10-27 09:12',user:'Jada Lowe',action:'Signed in',detail:'Two-step code verified'},{t:'2026-10-26 16:40',user:'Julius Yates',action:'Exported',detail:'Giving totals · 2026 YTD'},{t:'2026-10-26 11:05',user:'Sam Reid',action:'Edited',detail:'Moved 3 guests to Contacted'}],
   imports:[]};
 }
-const KEY='bbc-hub-v4';
+const KEY='bbc-hub-v5';
 let DB=ls.get(KEY)||seed();
 {const v=DB.users.find(u=>u.id==='u11');if(v&&v.title==='Staff'){v.title='Executive Assistant';v.role='Senior Leadership'}}
 const save=()=>ls.set(KEY,DB);
@@ -503,17 +573,17 @@ function seedBookings(){
  mk({date:'2026-10-28',start:'19:00',end:'20:30',campus:'Macon',room:'Chapel',ministry:'Women',title:'Women of Purpose overflow',contact:'Patrice Coleman',expected:40,status:'Pending',notes:'Requested the Chapel. Classroom 104 is open as an alternative.'});
  return out;
 }
-function ensureExtras(){let ch=false;if(!DB.bookings){DB.bookings=seedBookings();ch=true}ROLES.forEach(r=>{if(DB.matrix[r]&&DB.matrix[r].facilities===undefined){DB.matrix[r].facilities=FAC_DEFAULT[r]??1;ch=true}});if(ch)save()}
+function ensureExtras(){let ch=false;['guestVisits','nmClass','serving','sgAtt'].forEach(k=>{if(!DB[k]){DB[k]=[];ch=true}});if(!DB.bookings){DB.bookings=seedBookings();ch=true}ROLES.forEach(r=>{if(DB.matrix[r]&&DB.matrix[r].facilities===undefined){DB.matrix[r].facilities=FAC_DEFAULT[r]??1;ch=true}});if(ch)save()}
 ensureExtras();
 function audit(action,detail){const d=new Date();DB.audit.unshift({t:`${iso(d)} ${p2(d.getHours())}:${p2(d.getMinutes())}`,user:S.user?S.user.name:'—',action,detail});DB.audit=DB.audit.slice(0,200);save()}
 
 /* ---------- state & permissions ---------- */
 const S={ev:{when:'upcoming',min:'All'},f:{tab:'schedule',range:'14',show:'All',room:'All'},user:null,view:'dashboard',campus:'All',banner:true,login:{step:1,pending:null},g:{tab:'stages',stage:'New guest',q:''},c:{tab:'cases',cat:'All active'},grp:{camp:'c1'},nb:'All',
- pf:{q:'',status:'All',team:'All'},cal:{mode:'Month',y:2026,m:9,q:3},dataTab:'import',accessTab:'staff',
+ pf:{q:'',status:'All',team:'All'},cal:{mode:'Month',y:TODAY.getFullYear(),m:TODAY.getMonth(),q:Math.floor(TODAY.getMonth()/3)},dd:null,range:null,dataTab:'import',accessTab:'staff',
  imp:{step:1,source:'realm',dataset:'people',file:'',headers:[],rows:[],map:{},dupMode:'skip'},
  ex:{dataset:'people',range:'all',csv:''},drawer:null,modal:null,navOpen:false};
 {const u=ls.get('bbc-hub-user4');if(u){S.user=DB.users.find(x=>x.id===u)||null}const sc=ls.get('bbc-hub-scale');if(sc){S.scale=sc;document.documentElement.style.setProperty('--scale',sc)}}
-const lvl=sec=>S.user?(DB.matrix[S.user.role]?.[sec]??0):0;
+const lvl=sec=>!S.user?0:sec==='settings'?3:sec==='metric'?lvl('dashboard'):(DB.matrix[S.user.role]?.[sec]??(sec==='reports'?1:0));
 const can=(sec,n=1)=>lvl(sec)>=n;
 function inScope(c){const sc=S.user.campus;if(sc!=='Both'&&c!==sc&&c!=='Both')return false;if(S.campus==='All')return true;return c===S.campus||c==='Both'}
 const scopeLabel=()=>S.user.campus!=='Both'?`${S.user.campus} Campus`:S.campus==='All'?'Both campuses':`${S.campus} Campus`;
@@ -533,8 +603,8 @@ function lineChart({series,labels,h=230,fmt=n0,every=4}){
  const legend=series.length>1?`<div class="legend" style="margin-bottom:6px">${series.map(s=>`<span><i class="dot" style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>`:'';
  return `<div class="chart">${legend}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart">${g}${xl}${paths}</svg></div>`;
 }
-function barChart({groups,labels,h=210,fmt=n0}){
- const W=760,H=h,L=40,Rp=10,T=12,B=26,iw=W-L-Rp,ih=H-T-B;const all=groups.flatMap(g=>g.values);const max=niceMax(Math.max(1,...all)*1.1);
+function barChart({groups,labels,h=210,fmt=n0,max:mx}){
+ const W=760,H=h,L=40,Rp=10,T=12,B=26,iw=W-L-Rp,ih=H-T-B;const all=groups.flatMap(g=>g.values);const max=mx||niceMax(Math.max(1,...all)*1.1);
  const bw=iw/labels.length,gw=bw*.7,each=gw/groups.length,y=v=>T+ih-(v/max)*ih;
  let g='<g class="grid">';for(let k=0;k<=4;k++){const v=max*k/4;g+=`<line x1="${L}" x2="${W-Rp}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`}g+='</g>';
  let bars='';labels.forEach((l,i)=>{const x0=L+i*bw+(bw-gw)/2;groups.forEach((gr,k)=>{const v=gr.values[i];bars+=`<rect x="${x0+k*each+1}" y="${y(v)}" width="${Math.max(1,each-2)}" height="${T+ih-y(v)}" rx="2.5" fill="${gr.color}"/>`});bars+=`<text x="${L+i*bw+bw/2}" y="${H-6}" text-anchor="middle">${l}</text>`});
@@ -556,7 +626,7 @@ function vDashboard(){
  const avg=w=>w.length?sum(w.map(d=>ip[d]||0))/w.length:0;
  const ftc=w=>sum(w.map(d=>ft[d]||0));const gs=w=>sum(w.map(d=>gv[d]||0));
  const pc=w=>{const a=sum(w.map(d=>ip[d]||0));return a?gs(w)/a:0};
- const ytd=t=>DB.milestones.filter(m=>m.type===t&&m.date>='2026-01-01'&&inScope(m.campus)).length;
+ const ytd=t=>DB.milestones.filter(m=>m.type===t&&m.date>=YSTART&&inScope(m.campus)).length;
  const giveOk=can('giving');
  const kpis=[
   ['Avg weekly attendance',n0(avg(last)),delta(avg(last),avg(prev))],
@@ -652,7 +722,7 @@ function vVolunteers(){
 }
 function vMilestones(){
  const ms=DB.milestones.filter(m=>inScope(m.campus)).sort((a,b)=>a.date<b.date?1:-1);
- const months=[];for(let i=11;i>=0;i--){const d=new Date(2026,9-i,1);months.push([d.getFullYear(),d.getMonth()])}
+ const months=[];for(let i=11;i>=0;i--){const d=new Date(TODAY.getFullYear(),TODAY.getMonth()-i,1);months.push([d.getFullYear(),d.getMonth()])}
  const cnt=t=>months.map(([y,m])=>ms.filter(x=>x.type===t&&pd(x.date).getFullYear()===y&&pd(x.date).getMonth()===m).length);
  const fu=s=>({Pending:'crit',Contacted:'warn','In class':'acc',Connected:'good'}[s]);
  return `
@@ -690,7 +760,7 @@ function vGiving(){
  const weeks=sundaysAll(),gv=givingWeekly(),ip=weekly(a=>a.inPerson);
  const last=weeks.slice(-12),prev=weeks.slice(-24,-12);
  const gs=w=>sum(w.map(d=>gv[d]||0)),pc=w=>{const a=sum(w.map(d=>ip[d]||0));return a?gs(w)/a:0};
- const ytdRecs=DB.giving.filter(g=>g.date>='2026-01-01'&&inScope(g.campus));const ytd=sum(ytdRecs.map(g=>g.amount));
+ const ytdRecs=DB.giving.filter(g=>g.date>=YSTART&&inScope(g.campus));const ytd=sum(ytdRecs.map(g=>g.amount));
  const byFund=FUNDS.map(f=>[f,sum(ytdRecs.filter(g=>g.fund===f).map(g=>g.amount))]);const fmax=Math.max(...byFund.map(x=>x[1]),1);
  const fundColor=['var(--accent)','var(--c-family)','var(--c-outreach)','var(--c-worship)'];
  const kfmt=v=>v>=1000?'$'+Math.round(v/1000)+'k':'$'+Math.round(v);
@@ -758,7 +828,7 @@ const careTag=c=>`<span class="campus"><i class="dot" style="background:${CARE_C
 function nextChip(c){if(c.status!=='Active'||!c.nextContact)return '<span class="muted">—</span>';const d=daysBetween(iso(TODAY),c.nextContact);return d<0?`<span class="pill crit">Overdue · ${fds(c.nextContact)}</span>`:d===0?'<span class="pill warn">Today</span>':`<span class="pill">${fds(c.nextContact)}</span>`}
 function vCare(){
  const C=S.c,edit=can('care',2);const cases=DB.care.filter(c=>inScope(c.campus));const active=cases.filter(c=>c.status==='Active');const today=iso(TODAY);
- const overdue=active.filter(c=>c.nextContact&&c.nextContact<today);const week=active.filter(c=>c.nextContact&&c.nextContact>=today&&c.nextContact<=iso(new Date(2026,9,34)));
+ const overdue=active.filter(c=>c.nextContact&&c.nextContact<today);const week=active.filter(c=>c.nextContact&&c.nextContact>=today&&c.nextContact<=iso(new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()+7)));
  const ids=new Set(cases.map(c=>c.id));const fus=DB.followups.filter(f=>f.kind==='care'&&ids.has(f.caseId));
  const head=`<div class="kpis"><div class="kpi"><span class="l">Active care cases</span><span class="v">${active.length}</span></div><div class="kpi"><span class="l">Overdue for contact</span><span class="v ${overdue.length?'down':''}">${overdue.length}</span></div><div class="kpi"><span class="l">Due in the next 7 days</span><span class="v">${week.length}</span></div><div class="kpi"><span class="l">Follow-ups · 30 days</span><span class="v">${fus.filter(f=>f.date>=daysAgo(30)).length}</span></div></div>
  <div class="toolbar"><div class="seg">${[['cases','Care cases'],['log','Follow-ups']].map(([k,l])=>`<button class="${C.tab===k?'on':''}" data-a="cTab" data-t="${k}">${l}</button>`).join('')}</div><span style="flex:1"></span><span class="small muted">${ico('lock')} Only roles with Congregational Care access can see this section.</span>${edit?`<button class="btn primary" data-a="addCase">${ico('plus')}Open a care case</button>`:''}</div>`;
@@ -875,13 +945,13 @@ function drawerCare(id){const c=DB.care.find(x=>x.id===id);if(!c)return '';const
  <dl class="kv"><dt>Situation</dt><dd>${esc(c.detail)}</dd><dt>Where</dt><dd>${esc(c.location)}</dd><dt>Family contact</dt><dd>${esc(c.family)||'—'}</dd><dt>Care lead</dt><dd>${esc(c.assigned)}</dd><dt>Opened</dt><dd>${fd(c.opened)}</dd><dt>Next contact</dt><dd>${nextChip(c)}</dd></dl>
  ${edit?`<div class="form"><label class="field">Status<select class="input" id="cstat" data-c="cstatus" data-id="${c.id}">${opt(['Active','Closed'],c.status)}</select></label><label class="field">Care lead<select class="input" id="clead" data-c="clead" data-id="${c.id}">${opt(CARERS,c.assigned)}</select></label></div>`:''}
  <h3 class="h3">Follow-ups</h3>${tl(items)}
- ${edit?`<form class="form" data-f="careFU"><input type="hidden" name="cid" value="${c.id}"><label class="field">Follow-up<select class="input" id="cfu-type" name="type">${opt(FU_CARE)}</select></label><label class="field">Date<input class="input" id="cfu-date" type="date" name="date" value="${iso(TODAY)}" required></label><label class="field full">Notes<textarea class="input" id="cfu-note" name="note" rows="3" style="font-family:var(--font);font-size:.9rem"></textarea></label><label class="field full">Next contact<input class="input" id="cfu-next" type="date" name="next" value="${iso(new Date(2026,9,34))}"></label><div class="actions full" style="margin-top:0"><button class="btn primary">Log follow-up</button></div></form>`:''}`}
+ ${edit?`<form class="form" data-f="careFU"><input type="hidden" name="cid" value="${c.id}"><label class="field">Follow-up<select class="input" id="cfu-type" name="type">${opt(FU_CARE)}</select></label><label class="field">Date<input class="input" id="cfu-date" type="date" name="date" value="${iso(TODAY)}" required></label><label class="field full">Notes<textarea class="input" id="cfu-note" name="note" rows="3" style="font-family:var(--font);font-size:.9rem"></textarea></label><label class="field full">Next contact<input class="input" id="cfu-next" type="date" name="next" value="${iso(new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()+7))}"></label><div class="actions full" style="margin-top:0"><button class="btn primary">Log follow-up</button></div></form>`:''}`}
 function drawerGroup(id){const g=DB.groups.find(x=>x.id===id);if(!g)return '';const edit=can('groups',2);const su=DB.signups.filter(s=>s.groupId===g.id).sort((a,b)=>a.name.localeCompare(b.name));const wk=DB.gweeks.filter(w=>w.groupId===g.id).sort((a,b)=>a.week<b.week?-1:1);const camp=DB.campaigns.find(c=>c.id===g.campaignId);
  return `<div><div class="small muted">Small group</div><h2 class="dtitle">${esc(g.name)}</h2><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><span class="pill ${g.format==='Virtual'?'acc':''}">${g.format}</span>${g.campus==='Both'?'<span class="pill">Both campuses</span>':campusTag(g.campus)}</div></div>
  <dl class="kv"><dt>Leader</dt><dd>${esc(g.leader)}</dd><dt>Meets</dt><dd>${esc(g.when)}</dd><dt>Campaign</dt><dd>${camp?esc(camp.name):'—'}</dd><dt>Capacity</dt><dd>${g.capacity||'—'}</dd></dl>
  <h3 class="h3">Weekly attendance</h3>
  <div class="list">${wk.map((w,i)=>`<div class="li"><div class="grow"><div class="t">${camp?`Week ${i+1} · `:''}${fd(w.week)}</div></div><b class="tnum">${w.count}</b></div>`).join('')||'<p class="muted small">No weeks logged yet.</p>'}</div>
- ${edit?`<form class="form" data-f="groupWeek"><input type="hidden" name="gid" value="${g.id}"><label class="field">Week of<input class="input" id="gw-date" type="date" name="week" value="${iso(new Date(2026,9,26))}" required></label><label class="field">People there<input class="input" id="gw-count" type="number" min="0" name="count" required></label><div class="actions full" style="margin-top:0"><button class="btn primary">Log week</button></div></form>`:''}
+ ${edit?`<form class="form" data-f="groupWeek"><input type="hidden" name="gid" value="${g.id}"><label class="field">Week of<input class="input" id="gw-date" type="date" name="week" value="${iso(new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()-TODAY.getDay()))}" required></label><label class="field">People there<input class="input" id="gw-count" type="number" min="0" name="count" required></label><div class="actions full" style="margin-top:0"><button class="btn primary">Log week</button></div></form>`:''}
  <h3 class="h3">Sign-ups (${su.length}) · ${su.filter(s=>s.attended).length} attended</h3>
  <div class="list">${su.map(s=>`<div class="li"><div class="grow"><div class="t">${esc(s.name)}</div><div class="s">Signed up ${fd(s.signedUp)}</div></div>${edit?`<button class="attbtn ${s.attended?'l2':'l0'}" data-a="toggleAtt" data-id="${s.id}" aria-pressed="${s.attended}">${s.attended?'Attended':'Not yet'}</button>`:s.attended?'<span class="pill good">Attended</span>':'<span class="pill">Not yet</span>'}</div>`).join('')}</div>
  ${edit?`<form class="form" data-f="signup"><input type="hidden" name="gid" value="${g.id}"><label class="field full">Add a sign-up<input class="input" id="su-name" name="name" list="plist3" required placeholder="Start typing a name"><datalist id="plist3">${DB.people.map(p=>`<option value="${esc(p.first+' '+p.last)}">`).join('')}</datalist></label><div class="actions full" style="margin-top:0"><button class="btn">Add sign-up</button></div></form>`:''}`}
@@ -898,6 +968,31 @@ const FIELDS={
  texts:[['date','Sent date',['sentdate','date','sent','sentat','timestamp','datetime']],['name','Name',['name','fullname','subscriber','contact','recipient']],['phone','Phone',['phone','mobile','mobilenumber','phonenumber','number','to']],['message','Message',['message','body','text','content']],['status','Status',['status','deliverystatus','result']]],
  events:[['title','Event name',['eventname','title','event','name','summary']],['date','Date',['startdate','date','start','eventdate','day']],['campus','Campus',['campus','location','site']],['ministry','Ministry / category',['category','ministry','department','type','tag']],['capacity','Capacity',['capacity','limit','max','maxattendees']],['registered','Registered',['registrations','registered','attendees','signups','rsvps']]],
 };
+
+/* extra record types for the dashboard categories */
+Object.assign(DATASETS,{guestVisits:'First-time guests',milestones:'Baptisms & salvations',nmClass:'New member class',sgAtt:'Small group attendance',serving:'Serving log'});
+const XDS=['guestVisits','milestones','nmClass','sgAtt','serving'];
+{const PF=[['fullname','Full name',['name','fullname','displayname','person','individual','member','volunteer','guest']],['first','First name',['firstname','first','fname','givenname','preferredname']],['last','Last name',['lastname','last','surname','lname','familyname']],['gender','Gender',['gender','sex']],['ageGroup','Age or age group',['agegroup','age','agerange','ageband','grade']],['campus','Campus',['campus','site','location','congregation']]];
+ Object.assign(FIELDS,{
+  guestVisits:[['date','Visit date',['date','visitdate','firstvisit','firstvisitdate','sunday','servicedate','submitted','created']],...PF,['service','Service',['service','servicetime','time','gathering']],['heard','How they heard',['howheard','heard','howdidyouhearaboutus','howdidyouhear','referral','source']],['returned','Came back',['returned','cameback','secondvisit','returning']]],
+  milestones:[['date','Date',['date','servicedate','sunday','baptismdate','decisiondate']],['type','Baptism or salvation',['type','decision','milestone','category','decisiontype']],...PF,['service','Service',['service','servicetime','time']]],
+  nmClass:[['start','Class start date',['start','startdate','classdate','classstart','date']],['cohort','Class name',['class','cohort','classname','session']],...PF,['sessions','Sessions attended',['sessions','sessionsattended','attended','classesattended']],['status','Completed?',['status','completed','complete','finished','graduated']]],
+  sgAtt:[['date','Week of',['date','week','weekof','meetingdate','attended']],...PF,['group','Group',['group','groupname','smallgroup']],['leader','Leader',['leader','groupleader','host']]],
+  serving:[['date','Date served',['date','servicedate','sunday','served','dateserved','week','scheduled']],...PF,['team','Team',['team','ministry','servingteam','position','role','area']]],
+ })}
+function buildX(ds,v,label){
+ const name=(v.fullname||[v.first,v.last].filter(Boolean).join(' ')).trim();const c=toCampus(v.campus);
+ const base={name,gender:toGender(v.gender),ageGroup:toAge(v.ageGroup),campus:c,source:label};let rec,err=null;const need=d=>{if(!d&&!err)err='Missing or unreadable date'};
+ if(ds==='guestVisits'){rec={...base,date:toDate(v.date),service:v.service||'',heard:v.heard||'Not given',card:'',returned:/^(y|yes|true|1)/i.test(v.returned||'')?'Yes':'Not yet',followUp:'Not yet'};need(rec.date)}
+ else if(ds==='milestones'){const t=/bapt/i.test(v.type||'')?'Baptism':/salv|decision|christ|saved/i.test(v.type||'')?'Salvation':null;rec={...base,type:t,date:toDate(v.date),service:v.service||'',followUp:'Pending'};need(rec.date);if(!t&&!err)err='Type must say Baptism or Salvation'}
+ else if(ds==='nmClass'){const st=toDate(v.start);const ss=toNum(v.sessions);const end=st?addD(st,21):null;const done=/^(y|yes|true|1|complete|finish|grad)/i.test(v.status||'')||(ss!=null&&ss>=4);
+  rec={...base,start:st,end,cohort:v.cohort||(st?`${MONTHS[pd(st).getMonth()]} ${pd(st).getFullYear()}`:''),sessions:ss??(done?4:0),status:done?'Completed':(end&&end>iso(TODAY))?'In progress':'Did not finish'};need(st)}
+ else if(ds==='serving'){rec={...base,date:toDate(v.date),team:v.team||'General'};need(rec.date)}
+ else{rec={...base,date:toDate(v.date),group:v.group||'',leader:v.leader||'',format:''};need(rec.date);if(!err&&!rec.group)err='Missing group name'}
+ if(!err&&!name)err='Missing name';if(!err&&(!c||c==='unknown'||c==='Both'))err='Campus must be Macon or Byron';
+ let dup=null;if(!err){const k=r=>norm(r.name)+'|'+(r.date||r.start)+'|'+norm(r.type||r.team||r.group||'');dup=(DB[ds]||[]).find(x=>x.source!=='Sample'&&k(x)===k(rec))||null}
+ return {rec,err,dup}}
+
 const SAMPLES={
  'kidcheck|kids':'Date,Location,Room,Check-ins,New Children,Volunteers\n10/25/2026,Macon Campus,Nursery,15,1,5\n10/25/2026,Macon Campus,Elementary,41,2,5\n10/25/2026,Byron Campus,Preschool,10,0,2\n11/01/2026,Macon Campus,Nursery,13,0,4\n11/01/2026,Byron Campus,Youth (6–12),12,1,1',
  'clearstream|texts':'Sent At,Recipient,Mobile Number,Message,Delivery Status\n2026-10-26 12:04,Vanessa Odom,(478) 555-0188,"Hi Vanessa! Thank you for worshiping with us at Beulahland Bible Church. We are so glad you came!",Delivered\n2026-10-26 12:06,Keith Lawson,(478) 555-0102,"Reminder: Membership Class is Sunday, Nov 8 at 9:45 AM in Room 104.",Delivered\n2026-10-26 12:07,Maria Delgado,(478) 555-0135,"Hi Maria! Thank you for worshiping with us at Beulahland Bible Church. We are so glad you came!",Undeliverable',
@@ -909,6 +1004,13 @@ const SAMPLES={
  'microsoft|attendance':'Sunday,Campus,Service Time,Adults In Person,Online Views,Kids,Visitors\n10/19/2025,Macon,8:00 AM,231,128,26,4\n10/19/2025,Macon,11:00 AM,402,181,47,7\n10/19/2025,Byron,10:30 AM,199,80,21,3\n10/12/2025,Macon,11:00 AM,395,,44,6',
  'calendar|events':'Date,Title,Category,Campus,Notes\n2027-01-10,Vision Sunday,Worship,Both,\n2027-02-14,Couples Brunch,Connections,Macon,\n2027-04-24,Serve Day,Outreach,Byron,City park cleanup\n2027-07-16,Youth Camp,Youth,Both,',
 };
+Object.assign(SAMPLES,{
+ 'microsoft|guestVisits':'Visit Date,First Name,Last Name,Gender,Age,Campus,Service,How did you hear about us?\n11/29/2026,Terrell,Owens,Male,34,Macon,11:00 AM,Friend or family\n11/29/2026,Maria,Delgado,Female,27,Byron,10:30 AM,Social media\n12/06/2026,Keith,Lawson,Male,52,Macon,8:00 AM,Drove by\n12/06/2026,Vanessa,Odom,F,41,Macon,11:00 AM,Invited by a member',
+ 'microsoft|milestones':'Date,Name,Type,Gender,Age Group,Campus,Service\n11/29/2026,Jordan Pierce,Baptism,Male,Youth (12–17),Macon,11:00 AM\n11/29/2026,Kayla Simmons,Salvation,Female,18–29,Byron,10:30 AM\n12/06/2026,Ronald Hayes,Salvation,Male,45–64,Macon,8:00 AM',
+ 'microsoft|nmClass':'Class Start,Class,Name,Gender,Age,Campus,Sessions Attended,Completed\n11/01/2026,November 2026,Angela Brooks,Female,38,Macon,4,Yes\n11/01/2026,November 2026,Marcus Reed,Male,45,Byron,2,No\n11/01/2026,November 2026,Simone Ford,Female,29,Macon,4,Yes',
+ 'microsoft|sgAtt':'Week Of,Name,Gender,Age,Campus,Group,Leader\n12/06/2026,Angela Brooks,Female,38,Macon,Married Couples,Andre & Monique Price\n12/06/2026,Marcus Reed,Male,45,Byron,Byron Families,Wesley & Renee Daniels\n11/29/2026,Angela Brooks,Female,38,Macon,Married Couples,Andre & Monique Price',
+ 'microsoft|serving':'Date,Name,Gender,Age,Campus,Team\n12/06/2026,Corey Bell,Male,24,Macon,Media & Creative\n12/06/2026,Gloria Hunter,Female,61,Macon,Greeters & Hospitality\n12/06/2026,Bryce Wells,Male,16,Byron,Worship & Choir',
+});
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 function parseCSV(t){const rows=[];let row=[],f='',q=false;t=t.replace(/^﻿/,'');for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);f='';if(row.some(x=>x.trim()!==''))rows.push(row);row=[]}else f+=c}row.push(f);if(row.some(x=>x.trim()!==''))rows.push(row);return rows}
 function toDate(v){v=String(v||'').trim();if(!v)return null;let m;if(m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))return `${m[1]}-${p2(m[2])}-${p2(m[3])}`;if(m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/)){const y=m[3].length===2?'20'+m[3]:m[3];return `${y}-${p2(m[1])}-${p2(m[2])}`}const d=new Date(v);return isNaN(d)?null:iso(d)}
@@ -919,6 +1021,7 @@ function autoMap(ds,headers){const map={};headers.forEach((h,i)=>{const n=norm(h
 function buildRecords(){
  const I=S.imp,ds=I.dataset,out=[];const label=SOURCES[I.source][0].split(' ')[0];
  I.rows.forEach((r,ri)=>{const v={};Object.entries(I.map).forEach(([i,k])=>{if(k)v[k]=(r[i]??'').trim()});let rec,err=null;
+  if(XDS.includes(ds)){out.push({line:ri+2,...buildX(ds,v,label)});return}
   if(ds==='people'){if(v.fullname&&!v.first){const parts=v.fullname.split(/\s+/);v.first=parts[0];v.last=parts.slice(1).join(' ')}
    const c=toCampus(v.campus)||'Macon';rec={first:v.first||'',last:v.last||'',email:(v.email||'').toLowerCase(),phone:v.phone||'',campus:c==='Both'?'Macon':c,status:toStatus(v.status),firstVisit:toDate(v.firstVisit),lastAttended:toDate(v.firstVisit),teams:v.teams?v.teams.split(/[;|]/).map(s=>s.trim()).filter(Boolean):[],bgCheck:null,source:label};
    if(rec.status.includes('Guest')){rec.stage=rec.status==='First-Time Guest'?'New guest':'Returned';rec.stageDate=iso(TODAY)}
@@ -971,7 +1074,7 @@ function vImport(){
   </tbody></table></div>
   <div class="actions"><button class="btn" data-a="impGo" data-s="2">Back</button><button class="btn primary" data-a="impGo" data-s="4">Review</button></div>`}
  else{const recs=buildRecords();const errs=recs.filter(r=>r.err),dups=recs.filter(r=>!r.err&&r.dup),news=recs.filter(r=>!r.err&&!r.dup);
-  const cols=FIELDS[I.dataset].filter(([k])=>k!=='fullname').slice(0,6);
+  const cols=XDS.includes(I.dataset)?[['name','Name'],...FIELDS[I.dataset].filter(([k])=>!['fullname','first','last'].includes(k)).slice(0,6)]:FIELDS[I.dataset].filter(([k])=>k!=='fullname').slice(0,6);
   body=`
   <h2 style="margin-bottom:12px">Review before importing</h2>
   <div class="kpis"><div class="kpi"><span class="l">New records</span><span class="v up">${news.length}</span></div><div class="kpi"><span class="l">Already in the system</span><span class="v">${dups.length}</span></div><div class="kpi"><span class="l">Rows with problems</span><span class="v ${errs.length?'down':''}">${errs.length}</span></div></div>
@@ -990,7 +1093,7 @@ function vImport(){
 const EXPORTS={people:'People',guests:'Guests & stages',guestfu:'Guest follow-ups',texts:'Text messages',care:'Care cases',carefu:'Care follow-ups',groups:'Small groups',roster:'Small group sign-ups',volunteers:'Volunteers',kids:'NexGen check-ins',attendance:'Attendance',giving:'Giving totals',events:'Events',bookings:'Facility bookings',milestones:'Baptisms & salvations'};
 const EXP_SEC={people:'people',guests:'guests',guestfu:'guests',texts:'guests',care:'care',carefu:'care',groups:'groups',roster:'groups',volunteers:'volunteers',kids:'nexgen',attendance:'attendance',giving:'giving',events:'events',bookings:'facilities',milestones:'milestones'};
 function exportRows(ds,range){
- const from=range==='ytd'?'2026-01-01':range==='12w'?iso(new Date(2026,7,2)):'0000';const inR=d=>!d||d>=from;
+ const from=range==='ytd'?YSTART:range==='12w'?iso(new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()-84)):'0000';const inR=d=>!d||d>=from;
  const P=p=>({First:p.first,Last:p.last,Email:p.email,Phone:p.phone,Campus:p.campus,Status:p.status,'First visit':p.firstVisit||'','Teams':p.teams.join('; '),'Source':p.source});
  switch(ds){
   case 'people':return DB.people.filter(p=>inScope(p.campus)).map(P);
@@ -1077,16 +1180,282 @@ function vLogin(){
  </div></div>`;
 }
 
+
+/* ---------- simplified dashboard: categories, drill-downs, reports, settings ---------- */
+const addD=(s,n)=>{const d=pd(s);return iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()+n))};
+const span=ws=>ws.length?[addD(ws[0],-6),ws[ws.length-1]]:['9999','0000'];
+const inSpan=(d,[a,b])=>!!d&&d>=a&&d<=b;
+const pct1=v=>v==null?'—':v.toFixed(1)+'%';
+const shuffleR=(a,R)=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+function toGender(v){const s=String(v||'').trim().toLowerCase();if(!s)return 'Not given';if(/^(f|wom|female|girl)/.test(s))return 'Female';if(/^(m|man|male|boy)/.test(s))return 'Male';return 'Not given'}
+function toAge(v){const s=String(v||'').trim();if(!s)return 'Not given';const n=parseFloat(s);if(!isNaN(n)&&/^\d+(\.\d+)?$/.test(s))return n<12?AGES[0]:n<18?AGES[1]:n<30?AGES[2]:n<45?AGES[3]:n<65?AGES[4]:AGES[5];
+ const k=norm(s);const hit=AGES.find(a=>norm(a)===k||norm(a).startsWith(k));if(hit)return hit;if(/kid|child/i.test(s))return AGES[0];if(/youth|teen/i.test(s))return AGES[1];if(/senior/i.test(s))return AGES[5];return s}
+
+/* Sample records that are generated in the browser (not saved). Real imports replace them category by category. */
+const MEM_DS=['guestVisits','nmClass','serving','sgAtt'];
+let _SAMPLE=null;
+function SAMPLE(){if(_SAMPLE)return _SAMPLE;
+ const R=mulberry32(4242),ri=(a,b)=>Math.floor(R()*(b-a+1))+a,pick=a=>a[Math.floor(R()*a.length)];
+ const att=DB.attendance.filter(a=>a.source==='Sample');const dates=[...new Set(att.map(a=>a.date))].sort();const last=dates[dates.length-1]||iso(TODAY);
+ const adult=p=>p.ageGroup!==AGES[0]&&p.ageGroup!==AGES[1];
+ const by=(c,f=()=>true)=>POOL.filter(p=>p.campus===c&&f(p));
+ const A={Macon:by('Macon',adult),Byron:by('Byron',adult)},ALL={Macon:by('Macon'),Byron:by('Byron')},AY={Macon:by('Macon',p=>p.ageGroup!==AGES[0]),Byron:by('Byron',p=>p.ageGroup!==AGES[0])};
+ const HEARD=['Friend or family','Invited by a member','Social media','Online search','Drove by','Church event','The Land App'];
+ const guestVisits=[];att.forEach(a=>{for(let k=0;k<a.firstTime;k++){const p=pick(R()<.9?A[a.campus]:ALL[a.campus]);
+  guestVisits.push({id:uid(),date:a.date,name:p.name,gender:p.gender,ageGroup:p.ageGroup,campus:a.campus,service:a.service,heard:pick(HEARD),card:R()<.62?'NFC tap':R()<.6?'QR code':'Paper card',returned:R()<.38?'Yes':'Not yet',followUp:pick(['Welcome text sent','Called','Card mailed','Met after service']),source:'Sample'})}});
+ const nmClass=[];const months=[...new Set(dates.map(d=>d.slice(0,7)))];
+ months.forEach((mo,mi)=>{const start=dates.find(d=>d.startsWith(mo));const end=addD(start,21);const recent=mi>=months.length-4;const rate=recent?.6:.74+R()*.14;const n=ri(10,22);
+  for(let k=0;k<n;k++){const campus=R()<.7?'Macon':'Byron';const p=pick(A[campus]);const done=R()<rate;const open=end>last;
+   nmClass.push({id:uid(),cohort:`${MONTHS[pd(start).getMonth()]} ${pd(start).getFullYear()}`,start,end,name:p.name,gender:p.gender,ageGroup:p.ageGroup,campus,sessions:open?ri(1,3):done?4:ri(1,3),status:open?'In progress':done?'Completed':'Did not finish',source:'Sample'})}});
+ const serving=[];[['Macon',212,.8],['Byron',70,.78]].forEach(([campus,n,rate])=>{shuffleR(AY[campus],R).slice(0,n).forEach(p=>{const team=p.ageGroup===AGES[1]?pick(['Media & Creative','Worship & Choir','NexGen Kids','Greeters & Hospitality']):pick(TEAMS);const r=rate*(.72+R()*.42);
+  dates.forEach((d,i)=>{const lift=i>dates.length-5?1.06:1;if(R()<Math.min(.98,r*lift))serving.push({id:uid(),date:d,name:p.name,gender:p.gender,ageGroup:p.ageGroup,campus,team,source:'Sample'})})})});
+ const sgAtt=[];const groups=DB.groups.length?DB.groups:[{name:'Small Group',campus:'Macon',leader:'',format:'In person'}];
+ groups.forEach(g=>{const pool=g.campus==='Both'?[...A.Macon,...A.Byron]:A[g.campus]||A.Macon;const mem=shuffleR(pool,R).slice(0,ri(18,32));
+  mem.forEach(p=>{const r=.66+R()*.28;dates.forEach((d,i)=>{const dip=i>dates.length-3?.88:1;if(R()<r*dip)sgAtt.push({id:uid(),date:d,name:p.name,gender:p.gender,ageGroup:p.ageGroup,campus:p.campus,group:g.name,leader:g.leader,format:g.format,source:'Sample'})})})});
+ return _SAMPLE={guestVisits,nmClass,serving,sgAtt};
+}
+function rows(ds){const all=DB[ds]||[];const real=all.filter(r=>r.source!=='Sample');if(real.length)return real;return MEM_DS.includes(ds)?SAMPLE()[ds]:all}
+const usingSample=ds=>!(DB[ds]||[]).some(r=>r.source!=='Sample');
+
+/* weeks & periods */
+function allWeeks(){const s=new Set();rows('attendance').forEach(a=>{if(inScope(a.campus))s.add(a.date)});const w=[...s].sort();if(w.length)return w;const ls=new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()-TODAY.getDay());return [iso(ls)]}
+const RANGES={'4w':'Last 4 Sundays','13w':'Last 13 Sundays','ytd':'Year to date','52w':'Last 52 weeks'};
+function periodWeeks(range){const w=allWeeks();const last=w[w.length-1];
+ if(range==='ytd'){const y=last.slice(0,4),py=String(+y-1);const cur=w.filter(d=>d.startsWith(y));const prev=w.filter(d=>d.startsWith(py)&&d<=py+last.slice(4));return {cur,prev,label:`${y} so far`,plabel:`same weeks of ${py}`,n:cur.length}}
+ const n={'4w':4,'13w':13,'52w':52}[range]||4;return {cur:w.slice(-n),prev:w.slice(-2*n,-n),label:`last ${n} Sundays`,plabel:`prior ${n} weeks`,n}}
+
+/* the nine categories */
+const P_DIMS=[{k:'campus',label:'Campus'},{k:'gender',label:'Gender'},{k:'ageGroup',label:'Age group'}];
+const P_COLS=[['Name',r=>r.name],['Gender',r=>r.gender],['Age group',r=>r.ageGroup],['Campus',r=>r.campus]];
+function groupPeople(rs,key,ws){const m=new Map();rs.forEach(r=>{const k=r.name+'|'+r[key];const x=m.get(k);if(x){x.n++;if(r.date>x.lastD)x.lastD=r.date}else m.set(k,{...r,n:1,lastD:r.date,of:ws.length})});return [...m.values()].sort((a,b)=>b.n-a.n||(a.name<b.name?-1:1))}
+const attOf=(ws,f)=>sum(rows('attendance').filter(a=>inScope(a.campus)&&inSpan(a.date,span(ws))&&(!f||!f.campus||a.campus===f.campus)).map(a=>a.inPerson));
+const MET=[
+ {id:'attendance',label:'Weekly Attendance',ds:'attendance',type:'avg',w:r=>r.inPerson,fmt:n0,spark:'line',
+  cap:'Avg per Sunday, all services',how:'Average in-person worship attendance per Sunday, with every service added together.',
+  note:'Attendance is a headcount, so it drills down by Sunday, campus and service rather than by name.',
+  extra:(rs,ws)=>{const m={};rs.forEach(r=>{const k=r.campus+'|'+r.service;m[k]=(m[k]||0)+r.inPerson});const t=x=>{const[h,mi]=x.replace(/\s?[AP]M/i,'').split(':').map(Number);return (/PM/i.test(x)&&h<12?h+12:h)*60+(mi||0)};return Object.entries(m).sort(([a],[b])=>{const[ca,sa]=a.split('|'),[cb,sb]=b.split('|');return ca!==cb?(ca==='Macon'?-1:1):t(sa)-t(sb)}).map(([k,v])=>{const[c,sv]=k.split('|');return `${esc(c)} ${esc(sv.replace(/\s?[AP]M/i,''))} <b>${n0(v/ws.length)}</b>`}).join(' · ')},
+  dims:[{k:'campus',label:'Campus'},{k:'svc',label:'Service',get:r=>`${r.campus} · ${r.service}`}],
+  cols:[['Sunday',r=>r.date,fd],['Campus',r=>r.campus],['Service',r=>r.service],['In person',r=>r.inPerson,n0,1],['Online',r=>r.online,n0,1],['Kids',r=>r.kids,n0,1]],sort:(a,b)=>a.date<b.date?1:-1},
+ {id:'baptisms',label:'Baptisms',ds:'milestones',filter:r=>r.type==='Baptism',type:'count',fmt:n0,spark:'bar',
+  cap:'Baptized',how:'Everyone baptized during the period, counted once per baptism.',
+  extra:(rs,ws,m)=>`Year to date <b>${n0(ytdCount(m))}</b>`,
+  dims:[...P_DIMS,{k:'service',label:'Service'},{k:'followUp',label:'Follow-up'}],
+  cols:[['Date',r=>r.date,fd],...P_COLS,['Service',r=>r.service],['Follow-up',r=>r.followUp]],sort:(a,b)=>a.date<b.date?1:-1},
+ {id:'salvations',label:'Salvations',ds:'milestones',filter:r=>r.type==='Salvation',type:'count',fmt:n0,spark:'bar',
+  cap:'Decisions for Christ',how:'Everyone who made a decision for Christ during the period.',
+  extra:(rs,ws,m)=>`Year to date <b>${n0(ytdCount(m))}</b>`,
+  dims:[...P_DIMS,{k:'service',label:'Service'},{k:'followUp',label:'Follow-up'}],
+  cols:[['Date',r=>r.date,fd],...P_COLS,['Service',r=>r.service],['Follow-up',r=>r.followUp]],sort:(a,b)=>a.date<b.date?1:-1},
+ {id:'guests',label:'First Time Guests',ds:'guestVisits',type:'count',fmt:n0,spark:'bar',
+  cap:'Guests',how:'People who visited for the first time during the period, from Connect Cards, NFC taps and QR codes.',
+  extra:(rs,ws,m)=>{const b=rs.filter(r=>r.returned==='Yes').length;return `Came back <b>${rs.length?Math.round(b/rs.length*100):0}%</b> · Year to date <b>${n0(ytdCount(m))}</b>`},
+  dims:[...P_DIMS,{k:'service',label:'Service'},{k:'heard',label:'How they heard'},{k:'returned',label:'Came back'}],
+  cols:[['Visit date',r=>r.date,fd],...P_COLS,['Service',r=>r.service],['How they heard',r=>r.heard],['Came back',r=>r.returned],['Follow-up',r=>r.followUp]],sort:(a,b)=>a.date<b.date?1:-1},
+ {id:'nmc',label:'New Member Completion',ds:'nmClass',dateOf:r=>r.end,filter:r=>r.status!=='In progress',type:'pct',fmt:pct1,spark:'bar',
+  cap:'Finished the New Members class',how:'Of the people whose New Members class ended during the period, the share who attended all four sessions. People still in class are not counted yet.',
+  calc:rs=>rs.length?rs.filter(r=>r.status==='Completed').length/rs.length*100:null,
+  dimAgg:rs=>rs.length?rs.filter(r=>r.status==='Completed').length/rs.length*100:null,dimFmt:v=>pct1(v),
+  extra:(rs)=>{const inC=rows('nmClass').filter(r=>r.status==='In progress'&&inScope(r.campus)).length;return `Finished <b>${rs.filter(r=>r.status==='Completed').length}</b> of ${rs.length}${inC?` · In class now <b>${inC}</b>`:''}`},
+  dims:[...P_DIMS,{k:'cohort',label:'Class'},{k:'status',label:'Status'}],
+  cols:[['Class',r=>r.cohort],...P_COLS,['Sessions',r=>r.sessions,v=>`${v} of 4`,1],['Status',r=>r.status]],sort:(a,b)=>a.end<b.end?1:a.end>b.end?-1:(a.name<b.name?-1:1)},
+ {id:'groups',label:'Small Group Participation',ds:'sgAtt',type:'avg',fmt:n0,spark:'line',
+  cap:'Participants per week',how:'Average number of people in a small group each week. The table lists each person once with how many weeks they attended.',
+  extra:(rs,ws)=>{const a=attOf(ws);return `Equal to <b>${a?(sum(rs.map(()=>1))/a*100).toFixed(1):'0'}%</b> of worship attendance`},
+  dims:[{k:'group',label:'Group'},...P_DIMS,{k:'format',label:'Format'}],
+  table:(rs,ws)=>groupPeople(rs,'group',ws),
+  cols:[...P_COLS,['Group',r=>r.group],['Leader',r=>r.leader],['Weeks attended',r=>r.n,(v,r)=>`${v} of ${r.of}`,1]]},
+ {id:'nexgen',label:'NexGen Attendance',ds:'kids',type:'avg',w:r=>r.kids,fmt:n0,spark:'line',
+  cap:'Kids and youth per Sunday',how:'Average kids and youth checked in per Sunday across every NexGen room, from KidCheck.',
+  note:'NexGen drills down by room and age group rather than by child, to protect kids’ privacy.',
+  extra:(rs,ws)=>['Macon','Byron'].filter(c=>inScope(c)).map(c=>`${c} <b>${n0(sum(rs.filter(r=>r.campus===c).map(r=>r.kids))/ws.length)}</b>`).join(' · '),
+  dims:[{k:'campus',label:'Campus'},{k:'room',label:'Room'}],
+  cols:[['Sunday',r=>r.date,fd],['Campus',r=>r.campus],['Room',r=>r.room],['Kids',r=>r.kids,n0,1],['First-time',r=>r.firstTime,n0,1],['Volunteers',r=>r.volunteers,n0,1]],sort:(a,b)=>a.date<b.date?1:a.date>b.date?-1:(a.campus+a.room<b.campus+b.room?-1:1)},
+ {id:'giving',label:'Giving Per Capita',ds:'giving',type:'ratio',fmt:usd2,spark:'line',
+  cap:'Given per person, per Sunday',how:'Total giving divided by in-person worship attendance for the same Sundays. Totals only, never individual givers.',
+  calc:(rs,ws,f)=>{const a=attOf(ws,f);return a?sum(rs.map(r=>r.amount))/a:null},
+  extra:(rs)=>`Total given <b>${usd(sum(rs.map(r=>r.amount)))}</b>`,
+  note:'Giving drills down by campus, fund and Sunday. Individual givers are never shown here.',
+  dims:[{k:'campus',label:'Campus',agg:(rs,ws)=>{const c=rs[0]&&rs[0].campus;const a=attOf(ws,{campus:c});return a?sum(rs.map(r=>r.amount))/a:0},fmt:usd2,sub:'per capita'},{k:'fund',label:'Fund',agg:rs=>sum(rs.map(r=>r.amount)),fmt:usd,sub:'total given'}],
+  table:(rs)=>{const m=new Map();rs.forEach(r=>{const k=r.date+'|'+r.campus;const x=m.get(k)||{date:r.date,campus:r.campus,amount:0};x.amount+=r.amount;m.set(k,x)});return [...m.values()].map(x=>({...x,att:attOf([x.date],{campus:x.campus})})).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(a.campus<b.campus?-1:1))},
+  cols:[['Sunday',r=>r.date,fd],['Campus',r=>r.campus],['Giving',r=>Math.round(r.amount),usd,1],['In person',r=>r.att,n0,1],['Per capita',r=>r.att?+(r.amount/r.att).toFixed(2):0,usd2,1]]},
+ {id:'serving',label:'Volunteering & Serving',ds:'serving',type:'avg',fmt:n0,spark:'line',
+  cap:'Volunteers serving per week',how:'Average number of people serving each week across every team. The table lists each volunteer once with how many weeks they served.',
+  extra:(rs)=>{const ppl=new Set(rs.map(r=>r.name)).size;return `<b>${n0(ppl)}</b> different people served`},
+  dims:[{k:'team',label:'Team'},...P_DIMS],
+  table:(rs,ws)=>groupPeople(rs,'team',ws),
+  cols:[...P_COLS,['Team',r=>r.team],['Weeks served',r=>r.n,(v,r)=>`${v} of ${r.of}`,1],['Last served',r=>r.lastD,fd]]},
+];
+const M_IDS=MET.map(m=>m.id);
+const dimGet=(d,r)=>String(d.get?d.get(r):(r[d.k]??''));
+function mRows(m,sp){const df=m.dateOf||(r=>r.date);return rows(m.ds).filter(r=>inScope(r.campus)&&inSpan(df(r),sp)&&(!m.filter||m.filter(r)))}
+function mCalc(m,rs,ws,f){if(!ws.length)return null;if(m.type==='count')return rs.length;if(m.type==='avg')return sum(rs.map(m.w||(()=>1)))/ws.length;return m.calc(rs,ws,f||{})}
+const mValue=(m,ws)=>ws.length?mCalc(m,mRows(m,span(ws)),ws):null;
+function ytdCount(m){const w=allWeeks();const y=w[w.length-1].slice(0,4);return mRows(m,[y+'-01-01',w[w.length-1]]).length}
+function mSpark(m,n=13){
+ if(m.id==='nmc'){const rs=rows('nmClass').filter(r=>r.status!=='In progress'&&inScope(r.campus));const c={};rs.forEach(r=>{(c[r.start]=c[r.start]||[]).push(r)});return Object.keys(c).sort().slice(-12).map(k=>m.calc(c[k]))}
+ return allWeeks().slice(-n).map(d=>mValue(m,[d]))}
+function mDelta(m,cur,prev,plabel){
+ if(cur==null||prev==null||(m.type!=='pct'&&!prev))return `<span class="d flat">No earlier period to compare</span>`;
+ if(m.type==='pct'){const d=cur-prev;const c=d>.5?'up':d<-.5?'down':'flat';return `<span class="d ${c}">${d>0?'▲':d<0?'▼':''} ${Math.abs(d).toFixed(1)} pts</span> <span class="d flat">vs ${plabel}</span>`}
+ const p=(cur-prev)/prev*100;const c=p>.5?'up':p<-.5?'down':'flat';return `<span class="d ${c}">${p>0?'▲':p<0?'▼':''} ${Math.abs(p).toFixed(1)}%</span> <span class="d flat">vs ${plabel}</span>`}
+function spark(vals,kind){const W=300,H=58,n=vals.length;if(!n)return '';const v=vals.map(x=>x??0);const max=Math.max(...v),min=kind==='line'?Math.min(...v):0;const rng=(max-min)||1;
+ if(kind==='bar'){const bw=W/n;return `<svg class="spark" viewBox="0 0 ${W} ${H}" aria-hidden="true">${v.map((x,i)=>{const h=x?Math.max(3,(x-min)/rng*(H-4)):1.5;return `<rect x="${(i*bw+bw*.17).toFixed(1)}" y="${(H-h).toFixed(1)}" width="${(bw*.66).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5"${x?'':' class="z"'}/>`}).join('')}</svg>`}
+ const pts=v.map((x,i)=>[(i/(n-1||1)*(W-10)+5),(H-6-(x-min)/rng*(H-14))]);const l=pts[pts.length-1];
+ return `<svg class="spark" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${pts.map(p=>p.map(q=>q.toFixed(1)).join(',')).join(' ')}"/><circle cx="${l[0].toFixed(1)}" cy="${l[1].toFixed(1)}" r="3.5"/></svg>`}
+
+/* personal view preferences (per staff member, this browser) */
+const PRESETS={
+ all:['Everything','Every category and every menu section. The default for staff.',null,null],
+ exec:['Executive overview','All nine categories, with reports and the calendar.',M_IDS,['dashboard','reports','events','calendar','settings']],
+ connect:['Connections','Guests, salvations, baptisms, new members and small groups.',['guests','salvations','baptisms','nmc','groups'],['dashboard','people','guests','groups','milestones','events','calendar','reports','settings']],
+ nexgen:['NexGen','Kids and youth, serving, guests and attendance.',['nexgen','serving','guests','attendance'],['dashboard','nexgen','volunteers','events','calendar','facilities','reports','settings']],
+ finance:['Finance','Giving per capita and attendance.',['giving','attendance'],['dashboard','giving','attendance','reports','settings']],
+ worship:['Worship & Creative','Attendance, serving, salvations and baptisms.',['attendance','serving','salvations','baptisms'],['dashboard','volunteers','events','calendar','facilities','reports','settings']],
+};
+const PK=()=>'bbc-hub-prefs-'+(S.user?S.user.id:'x');
+function prefs(){return Object.assign({hideMet:[],hideSec:[],range:'4w',preset:'all'},ls.get(PK())||{})}
+function setPrefs(p){ls.set(PK(),p)}
+const secHidden=id=>!['dashboard','settings'].includes(id)&&prefs().hideSec.includes(id);
+const visMet=()=>{const h=prefs().hideMet;return MET.filter(m=>!h.includes(m.id))};
+const curRange=()=>S.range||prefs().range;
+
+/* home: the synopsis */
+function sampleNote(list){const s=[...new Set(list.filter(m=>usingSample(m.ds)).map(m=>m.label))];if(!s.length)return '';
+ return `<div class="samplebox"><b>Sample numbers.</b> ${s.length===list.length?'Every figure here is made-up placeholder data so you can see how the dashboard works.':`These still use placeholder data: ${s.map(esc).join(', ')}.`} Import your real records under <a href="#data">Import &amp; Export</a> and each category switches to your church’s numbers.</div>`}
+function rangeSeg(){const r=curRange();return `<div class="seg" role="group" aria-label="Time period">${Object.entries(RANGES).map(([k,l])=>`<button class="${r===k?'on':''}" data-a="setRange" data-r="${k}">${l}</button>`).join('')}</div>`}
+function vHome(){
+ const P_=periodWeeks(curRange());const ms=visMet();const last=allWeeks().slice(-1)[0];
+ const att=MET[0],ac=mValue(att,P_.cur),ap=mValue(att,P_.prev);
+ const ch=ac!=null&&ap?(ac-ap)/ap*100:null;
+ const where=scopeLabel()==='Both campuses'?'across both campuses':`at the ${scopeLabel()}`;
+ const syn=`Through Sunday, <b>${fd(last)}</b>. ${curRange()==='ytd'?`So far in ${last.slice(0,4)}`:`Over the ${P_.label}`}, worship attendance averaged <b>${n0(ac||0)}</b> ${where}${ch==null?'':`, ${ch>=0?'up':'down'} ${Math.abs(ch).toFixed(1)}% from the ${curRange()==='ytd'?P_.plabel:P_.plabel.replace('prior','previous')}`}. Select any category to see who and what is behind the number.`;
+ const cards=ms.map((m,i)=>{const ws=P_.cur;const rs=mRows(m,span(ws));const v=mCalc(m,rs,ws);const pv=mValue(m,P_.prev);
+  return `<a class="mcard" href="#m/${m.id}" aria-label="${esc(m.label)}: open details">
+   <div class="mtop"><span>${i+1}. ${esc(m.label)}</span>${ico('chevR')}</div>
+   <div class="mval">${v==null?'—':m.fmt(v)}</div>
+   <div class="mcap">${esc(m.cap)} · ${esc(P_.label)}</div>
+   <div class="mdel">${mDelta(m,v,pv,P_.plabel)}</div>
+   <div class="mext">${m.extra?m.extra(rs,ws,m):''}</div>
+   <div class="msp sp-${m.spark}">${spark(mSpark(m),m.spark)}</div></a>`}).join('');
+ return `${sampleNote(ms)}
+ <div class="synhead"><div><h2 class="serif">Beulahland Bible Church</h2><p class="syn">${syn}</p></div>${rangeSeg()}</div>
+ ${ms.length?`<div class="mgrid">${cards}</div>`:`<div class="card"><p class="muted" style="margin:0">Every category is switched off for your view. Turn some back on in <a href="#settings">Settings</a>.</p></div>`}
+ <p class="small muted" style="margin:0">Showing ${ms.length} of ${MET.length} categories. Choose what appears here in <a href="#settings">Settings</a>.</p>`;
+}
+
+/* drill-down */
+function ddState(id){if(!S.dd||S.dd.id!==id)S.dd={id,f:{},q:'',all:false};return S.dd}
+function ddData(m){const D=S.dd,P_=periodWeeks(curRange()),ws=P_.cur;const base=mRows(m,span(ws));
+ const fl=Object.entries(D.f);const dim=k=>m.dims.find(d=>d.k===k);
+ const apply=(rs,except)=>rs.filter(r=>fl.every(([k,v])=>k===except||!dim(k)||dimGet(dim(k),r)===v));
+ return {P_,ws,base,apply,rs:apply(base),fl}}
+function ddTable(m,rs,ws){const t=m.table?m.table(rs,ws):[...rs].sort(m.sort||(()=>0));const q=S.dd.q.trim().toLowerCase();return q?t.filter(r=>m.cols.some(([,g])=>String(g(r)??'').toLowerCase().includes(q))):t}
+function ddExportRows(m,t){return t.map(r=>Object.fromEntries(m.cols.map(([l,g,f])=>{const v=g(r);return [l,l==='Sunday'||l==='Date'||l==='Visit date'||l==='Last served'?v:v]})))}
+function vMetric(){
+ const m=MET.find(x=>x.id===S.dd.id)||MET[0];const {P_,ws,base,apply,rs,fl}=ddData(m);
+ const val=mCalc(m,rs,ws,S.dd.f),full=mCalc(m,base,ws),prev=mValue(m,P_.prev);
+ const filtered=fl.length>0;
+ // trend
+ const weeks=allWeeks().slice(-52);let chart='';
+ if(m.id==='nmc'){const all=apply(rows('nmClass').filter(r=>r.status!=='In progress'&&inScope(r.campus)));const c={};all.forEach(r=>{(c[r.start]=c[r.start]||[]).push(r)});const ks=Object.keys(c).sort().slice(-12);
+  chart=ks.length?barChart({labels:ks.map(k=>MON[pd(k).getMonth()]),groups:[{name:'Finished the class',color:'var(--accent)',values:ks.map(k=>m.calc(c[k]))}],fmt:v=>Math.round(v)+'%',max:100}):''}
+ else{const vals=weeks.map(d=>{const r=apply(mRows(m,span([d])));return mCalc(m,r,[d],S.dd.f)??0});
+  chart=m.type==='count'?barChart({labels:weeks.map(d=>{const x=pd(d);return x.getDate()<=7?MON[x.getMonth()]:''}),groups:[{name:m.label+' per week',color:'var(--accent)',values:vals}]}):lineChart({series:[{name:m.label,color:'var(--accent)',values:vals}],labels:weeks.map(fds),every:6,fmt:m.fmt===usd2?(v=>'$'+v.toFixed(0)):n0})}
+ // breakdowns
+ const bd=m.dims.map(d=>{const pool=apply(base,d.k);const g={};pool.forEach(r=>{const k=dimGet(d,r);(g[k]=g[k]||[]).push(r)});
+  const agg=d.agg?(x=>d.agg(x,ws)):m.dimAgg?m.dimAgg:(x=>mCalc(m,x,ws,{}));const fmt=d.fmt||m.dimFmt||m.fmt;
+  let items=Object.entries(g).map(([k,x])=>[k,agg(x)??0,x.length]);items.sort((a,b)=>b[1]-a[1]);const max=Math.max(1e-9,...items.map(i=>i[1]));const sel=S.dd.f[d.k];
+  return `<div class="card bd"><div class="cardhead"><h2>By ${esc(d.label.toLowerCase())}</h2><span class="sub">${d.sub||(m.type==='avg'?'avg per week':m.type==='pct'?'finished':'people')}</span></div>
+   <div class="bdlist">${items.slice(0,12).map(([k,v,n])=>`<button class="hrow ${sel===k?'on':''}" data-a="ddF" data-k="${esc(d.k)}" data-v="${esc(k)}" aria-pressed="${sel===k}"><span class="hl">${esc(k||'Not given')}</span><span class="bar"><i style="width:${Math.max(2,v/max*100).toFixed(1)}%"></i></span><span class="hv tnum">${fmt(v)}${m.type==='pct'?` <span class="muted small">(${n})</span>`:''}</span></button>`).join('')||'<p class="muted small">Nothing in this period.</p>'}</div>
+   ${items.length>12?`<p class="small muted" style="margin:8px 0 0">Top 12 of ${items.length} shown. Search the table below for the rest.</p>`:''}</div>`}).join('');
+ // table
+ const t=ddTable(m,rs,ws);const lim=S.dd.all?t.length:200;
+ const chips=fl.map(([k,v])=>`<button class="chip" data-a="ddF" data-k="${esc(k)}" data-v="${esc(v)}">${esc((m.dims.find(d=>d.k===k)||{label:k}).label)}: ${esc(v)} ${ico('x')}</button>`).join('');
+ return `<a href="#dashboard" class="back">${ico('chevL')}Back to the dashboard</a>
+ ${sampleNote([m])}
+ <div class="card ddhead">
+  <div class="ddtop"><div><h2 class="serif ddtitle">${esc(m.label)}</h2><p class="muted small" style="margin:4px 0 0;max-width:62ch">${esc(m.how)}</p></div>${rangeSeg()}</div>
+  <div class="ddnums"><div><div class="mval">${val==null?'—':m.fmt(val)}</div><div class="mcap">${esc(m.cap)} · ${esc(P_.label)} · ${esc(scopeLabel())}</div></div>
+   <div class="mdel">${filtered?`<span class="d flat">Filtered from ${full==null?'—':m.fmt(full)} overall</span>`:mDelta(m,val,prev,P_.plabel)}</div></div>
+  ${m.note?`<div class="note">${esc(m.note)}</div>`:''}
+ </div>
+ <div class="card"><div class="cardhead"><h2>${m.id==='nmc'?'Completion by class':'Week by week'}</h2><span class="sub">${m.id==='nmc'?'Last 12 classes':'Last 52 weeks'}${filtered?' · filters applied':''}</span></div>${chart}</div>
+ <div class="bdgrid">${bd}</div>
+ <div class="card" id="records"><div class="cardhead"><h2>${m.table?'People':'Records'} <span class="muted" style="font-weight:500">· ${n0(t.length)}</span></h2>
+  <div class="toolbar"><button class="btn" data-a="ddExport" data-t="xlsx">${ico('download')}Excel</button><button class="btn" data-a="ddExport" data-t="csv">${ico('download')}CSV</button></div></div>
+  <div class="toolbar" style="margin-bottom:10px"><label class="search">${ico('search')}<input class="input" id="ddq" data-c="ddq" placeholder="Search names, teams, rooms…" value="${esc(S.dd.q)}" aria-label="Search records"></label>${chips}${fl.length?`<button class="btn ghost" data-a="ddClear">Clear filters</button>`:`<span class="small muted">Tip: select any bar above to filter this list.</span>`}</div>
+  <div class="tablewrap"><table><thead><tr>${m.cols.map(([l,,,num])=>`<th class="${num?'num':''}">${esc(l)}</th>`).join('')}</tr></thead><tbody>
+  ${t.slice(0,lim).map(r=>`<tr>${m.cols.map(([l,g,f,num],i)=>{const v=g(r);return `<td class="${num?'num':''} ${i===0&&l==='Name'?'name':''}">${esc(f?f(v,r):v)}</td>`}).join('')}</tr>`).join('')||`<tr><td colspan="${m.cols.length}" class="muted">Nothing matches.</td></tr>`}
+  </tbody></table></div>
+  ${t.length>lim?`<div class="actions" style="justify-content:flex-start"><button class="btn" data-a="ddAll">Show all ${n0(t.length)}</button></div>`:''}
+ </div>`;
+}
+
+/* reports */
+function dlBlob(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+function dlCSV(name,rs){if(!rs.length){toast('Nothing to export for this selection.');return}dlBlob(name+'.csv',new Blob(['﻿'+toCSV(rs)],{type:'text/csv;charset=utf-8'}));toast('CSV downloaded')}
+function dlXLSX(name,sheets){if(!window.XLSX){toast('The Excel tool did not load. Use CSV instead.');return}const wb=XLSX.utils.book_new();const used=new Set();
+ Object.entries(sheets).forEach(([n,rs])=>{let s=n.replace(/[\\/?*\[\]:]/g,'').slice(0,31);while(used.has(s))s=s.slice(0,29)+'_'+used.size;used.add(s);const ws=XLSX.utils.json_to_sheet(rs.length?rs:[{Note:'No records for this period'}]);
+  const keys=Object.keys(rs[0]||{Note:1});ws['!cols']=keys.map(k=>({wch:Math.min(40,Math.max(k.length,...rs.slice(0,200).map(r=>String(r[k]??'').length))+2)}));XLSX.utils.book_append_sheet(wb,ws,s)});
+ XLSX.writeFile(wb,name+'.xlsx');toast('Excel file downloaded')}
+const fname=s=>`Beulahland ${s} ${iso(TODAY)}`.replace(/[^\w .-]/g,'');
+function summaryRows(range){const P_=periodWeeks(range);return MET.map(m=>{const v=mValue(m,P_.cur),p=mValue(m,P_.prev),y=mValue(m,periodWeeks('ytd').cur);
+ const ch=v==null||p==null?'':m.type==='pct'?`${(v-p>=0?'+':'')}${(v-p).toFixed(1)} pts`:p?`${((v-p)/p*100>=0?'+':'')}${((v-p)/p*100).toFixed(1)}%`:'';
+ return {Category:m.label,Measure:m.cap,[`This period (${P_.label})`]:v==null?'':m.fmt(v),[`Prior (${P_.plabel})`]:p==null?'':m.fmt(p),Change:ch,'Year to date':y==null?'':m.fmt(y),'Sample data':usingSample(m.ds)?'Yes':'No'}})}
+function weeklyRows(range){const P_=periodWeeks(range);return [...P_.cur].reverse().map(d=>{const o={Sunday:d};MET.forEach(m=>{if(m.id==='nmc'){o['New members finished class']=mRows(m,span([d])).filter(r=>r.status==='Completed').length;return}const v=mValue(m,[d]);o[m.label]=v==null?'':m.type==='ratio'?+v.toFixed(2):Math.round(v)});return o})}
+function recordRows(m,range){const P_=periodWeeks(range);const rs=mRows(m,span(P_.cur));return ddExportRows(m,m.table?m.table(rs,P_.cur):[...rs].sort(m.sort||(()=>0)))}
+function vReports(){
+ const r=curRange(),P_=periodWeeks(r);const sum_=summaryRows(r),wk=weeklyRows(r);const keys=Object.keys(sum_[0]);const wkeys=Object.keys(wk[0]||{});
+ return `<div class="toolbar">${rangeSeg()}<span class="spacer" style="flex:1"></span><button class="btn" data-a="printReport">${ico('report')}Print</button><button class="btn primary" data-a="repAll">${ico('download')}Full report (Excel)</button></div>
+ ${sampleNote(MET)}
+ <div class="card printable"><div class="cardhead"><h2>Ministry summary</h2><span class="sub">${esc(P_.label)} · through ${fd(allWeeks().slice(-1)[0])} · ${esc(scopeLabel())}</span>
+  <div class="toolbar noprint"><button class="btn" data-a="repSum" data-t="xlsx">${ico('download')}Excel</button><button class="btn" data-a="repSum" data-t="csv">${ico('download')}CSV</button></div></div>
+  <div class="tablewrap"><table><thead><tr>${keys.filter(k=>k!=='Sample data'&&k!=='Measure').map((k,i)=>`<th class="${i?'num':''}">${esc(k)}</th>`).join('')}</tr></thead><tbody>
+  ${sum_.map((x,i)=>`<tr class="click" data-a="openMetric" data-id="${MET[i].id}">${keys.filter(k=>k!=='Sample data'&&k!=='Measure').map((k,j)=>`<td class="${j?'num':'name'}">${j===0?`${esc(x[k])}<div class="small muted" style="font-weight:400">${esc(x.Measure)}</div>`:esc(x[k])}${k==='Change'&&x[k]?'':''}</td>`).join('')}</tr>`).join('')}
+  </tbody></table></div></div>
+ <div class="card printable"><div class="cardhead"><h2>Week by week</h2><span class="sub">${P_.cur.length} Sundays · ${esc(scopeLabel())}</span>
+  <div class="toolbar noprint"><button class="btn" data-a="repWeek" data-t="xlsx">${ico('download')}Excel</button><button class="btn" data-a="repWeek" data-t="csv">${ico('download')}CSV</button></div></div>
+  <div class="tablewrap"><table><thead><tr>${wkeys.map((k,i)=>`<th class="${i?'num':''}">${esc(k)}</th>`).join('')}</tr></thead><tbody>
+  ${wk.map(o=>`<tr>${wkeys.map((k,i)=>`<td class="${i?'num':''}">${i?(k==='Giving Per Capita'?usd2(o[k]||0):n0(o[k]||0)):fd(o[k])}</td>`).join('')}</tr>`).join('')}
+  </tbody></table></div></div>
+ <div class="grid g2 noprint">
+  <div class="card"><div class="cardhead"><h2>Detailed records</h2><span class="sub">Names and details behind each number · ${esc(P_.label)}</span></div>
+   <div class="list">${MET.map(m=>`<div class="li"><div class="grow"><div class="t">${esc(m.label)}</div><div class="s">${esc(m.cols.map(c=>c[0]).join(', '))}</div></div><button class="btn" data-a="repRec" data-id="${m.id}" data-t="xlsx">Excel</button><button class="btn" data-a="repRec" data-id="${m.id}" data-t="csv">CSV</button></div>`).join('')}</div></div>
+  <div class="card"><div class="cardhead"><h2>Bring data in</h2><a class="small" href="#data">Open Import &amp; Export</a></div>
+   <p class="small muted" style="margin-top:0">Upload a CSV or Excel file from Realm, Subsplash, KidCheck, Clearstream or your own sheets. Columns are matched for you, and duplicates are caught before anything is saved.</p>
+   <div class="list">${[['Attendance','Sunday headcounts by campus and service'],['First-time guests','Connect Card and NFC tap exports'],['Baptisms & salvations','One row per person, with Baptism or Salvation'],['New member class','Class roster with sessions attended'],['Small group attendance','One row per person per week'],['Serving log','One row per volunteer per Sunday served'],['NexGen check-ins','KidCheck room counts'],['Giving','Totals by date, campus and fund']].map(([a,b])=>`<div class="li"><span class="stepnum">${ico('upload')}</span><div class="grow"><div class="t">${a}</div><div class="s">${b}</div></div></div>`).join('')}</div>
+   <div class="actions" style="justify-content:flex-start"><a class="btn primary" href="#data" data-a="goImport">${ico('upload')}Import a file</a></div></div>
+ </div>`;
+}
+
+/* settings */
+function vSettings(){
+ const p=prefs();const hm=p.hideMet,hs=p.hideSec;
+ const secs=SECTIONS.filter(s=>s.id!=='dashboard'&&s.id!=='settings');
+ return `<div class="note">These settings only change what <b>you</b> see, so you can keep your view simple. Everyone on staff can still turn any section back on at any time. What each person is allowed to open or edit is set by an administrator under <a href="#access">Staff &amp; Permissions</a>.</div>
+ <div class="card"><div class="cardhead"><h2>Quick views</h2><span class="sub">One tap sets your home page and menu</span></div>
+  <div class="tiles">${Object.entries(PRESETS).map(([k,[l,d]])=>`<button class="tile ${p.preset===k?'on':''}" data-a="preset" data-k="${k}"><span class="v" style="font-size:1rem">${esc(l)}</span><span class="s muted">${esc(d)}</span></button>`).join('')}</div></div>
+ <div class="grid g2">
+  <div class="card"><div class="cardhead"><h2>Home page categories</h2><button class="btn ghost" data-a="metAll">Show all</button></div>
+   <div class="list">${MET.map(m=>{const on=!hm.includes(m.id);return `<div class="li"><div class="grow"><div class="t">${esc(m.label)}</div><div class="s">${esc(m.cap)}</div></div><button class="toggle ${on?'on':''}" data-a="togMet" data-id="${m.id}" role="switch" aria-checked="${on}" aria-label="Show ${esc(m.label)}"></button></div>`}).join('')}</div></div>
+  <div class="card"><div class="cardhead"><h2>Menu sections</h2><button class="btn ghost" data-a="secAll">Show all</button></div>
+   <div class="list">${secs.map(s=>{const on=!hs.includes(s.id);return `<div class="li">${ico(s.icon)}<div class="grow"><div class="t">${esc(s.label)}</div><div class="s">${esc(s.group)}</div></div><button class="toggle ${on?'on':''}" data-a="togSec" data-id="${s.id}" role="switch" aria-checked="${on}" aria-label="Show ${esc(s.label)}"></button></div>`}).join('')}
+   <div class="li"><div class="grow"><div class="t">Dashboard and Settings</div><div class="s">Always shown</div></div><button class="toggle on" disabled aria-label="Always shown"></button></div></div></div>
+ </div>
+ <div class="card"><div class="cardhead"><h2>Default time period</h2><span class="sub">What the dashboard opens to</span></div>
+  <div class="seg">${Object.entries(RANGES).map(([k,l])=>`<button class="${p.range===k?'on':''}" data-a="defRange" data-r="${k}">${l}</button>`).join('')}</div></div>`;
+}
+
 /* ---------- shell & render ---------- */
-const VIEWS={dashboard:vDashboard,people:vPeople,guests:vGuests,care:vCare,groups:vGroups,nexgen:vNexgen,facilities:vFacilities,volunteers:vVolunteers,milestones:vMilestones,attendance:vAttendance,giving:vGiving,events:vEvents,calendar:vCalendar,data:vData,access:vAccess};
+const VIEWS={dashboard:vHome,metric:vMetric,reports:vReports,settings:vSettings,people:vPeople,guests:vGuests,care:vCare,groups:vGroups,nexgen:vNexgen,facilities:vFacilities,volunteers:vVolunteers,milestones:vMilestones,attendance:vAttendance,giving:vGiving,events:vEvents,calendar:vCalendar,data:vData,access:vAccess};
 function render(){
  const ae=document.activeElement,fid=ae&&ae.id,sel=ae&&'selectionStart' in ae?[ae.selectionStart,ae.selectionEnd]:null;
  const root=$('#root');
  if(!S.user){root.innerHTML=vLogin();renderLayer();return}
  if(!can(S.view)){S.view=SECTIONS.find(s=>can(s.id)).id}
- const sec=SECTIONS.find(s=>s.id===S.view);
- let nav='',g='';SECTIONS.forEach(s=>{if(s.group!==g){g=s.group;nav+=`<div class="navgroup">${g}</div>`}
-  nav+=can(s.id)?`<a class="nav ${S.view===s.id?'on':''}" href="#${s.id}">${ico(s.icon)}${s.label}</a>`:`<span class="nav dim" title="Not included in your role">${ico(s.icon)}${s.label}<span class="lock">${ico('lock')}</span></span>`});
+ const sec=S.view==='metric'?{group:'Dashboard',label:(MET.find(x=>x.id===(S.dd&&S.dd.id))||{label:'Details'}).label}:SECTIONS.find(s=>s.id===S.view);
+ let nav='',g='';SECTIONS.filter(s=>!secHidden(s.id)).forEach(s=>{if(s.group!==g){g=s.group;nav+=`<div class="navgroup">${g}</div>`}
+  nav+=can(s.id)?`<a class="nav ${S.view===s.id||(S.view==='metric'&&s.id==='dashboard')?'on':''}" href="#${s.id}">${ico(s.icon)}${s.label}</a>`:`<span class="nav dim" title="Not included in your role">${ico(s.icon)}${s.label}<span class="lock">${ico('lock')}</span></span>`});
  const campusCtl=S.user.campus!=='Both'?`<span class="pill acc">${S.user.campus} Campus only</span>`:`<div class="seg" role="group" aria-label="Campus">${['All','Macon','Byron'].map(c=>`<button class="${S.campus===c?'on':''}" data-a="campus" data-c="${c}">${c==='All'?'Both campuses':c}</button>`).join('')}</div>`;
  root.innerHTML=`<div class="app ${S.navOpen?'navopen':''}">
   <aside class="side"><div class="brand">${MARK}<div><b>Ministry Hub</b><span>Beulahland Bible Church</span></div></div>${nav}
@@ -1096,7 +1465,7 @@ function render(){
    <header class="top"><button class="iconbtn menubtn" data-a="openNav" aria-label="Open menu">${ico('menu')}</button>
     <div><span class="eyebrow">${sec.group}</span><h1>${sec.label}</h1></div><span class="spacer"></span>
     ${campusCtl}<div class="seg" aria-label="Text size"><button data-a="scale" data-d="-1" aria-label="Smaller text">A−</button><button data-a="scale" data-d="1" aria-label="Larger text">A+</button></div></header>
-   ${S.banner?`<div class="banner">${ico('shield')}<span>This is a working mockup filled with sample people and numbers. Try importing a file, switching campuses, or signing in as different staff.</span><button class="btn ghost x" data-a="hideBanner">Got it</button></div>`:''}
+   ${S.banner?`<div class="banner">${ico('shield')}<span>This is a working mockup filled with sample people and numbers. Select any category on the dashboard to drill down, try Reports, or simplify your view in Settings.</span><button class="btn ghost x" data-a="hideBanner">Got it</button></div>`:''}
    <div class="view">${VIEWS[S.view]()}</div>
   </main></div>`;
  renderLayer();
@@ -1112,7 +1481,7 @@ function renderLayer(){
  l.innerHTML=h;const nd=l.querySelector('.drawer');if(nd&&top)nd.scrollTop=top;
 }
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),2800)}
-function route(){const h=location.hash.slice(1);if(VIEWS[h])S.view=h;S.navOpen=false;S.drawer=null;render();window.scrollTo(0,0)}
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('m/')&&MET.some(m=>m.id===h.slice(2))){S.view='metric';ddState(h.slice(2))}else if(VIEWS[h]&&h!=='metric')S.view=h;S.navOpen=false;S.drawer=null;render();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 
 /* ---------- modals ---------- */
@@ -1127,7 +1496,7 @@ const MODALS={
  tapDemo:()=>({title:'Guest Connect Card',body:`<div class="connect"><div class="chead">${MARK}<div><b>Welcome to Beulahland!</b><div class="small">We're so glad you're here. Tell us how to stay in touch.</div></div></div>
   <form class="form" data-f="connect"><label class="field">First name<input class="input" id="cc-first" name="first" required></label><label class="field">Last name<input class="input" id="cc-last" name="last" required></label><label class="field">Mobile phone<input class="input" id="cc-phone" name="phone" type="tel" required placeholder="(478) 555-0100"></label><label class="field">Email<input class="input" id="cc-email" name="email" type="email"></label><label class="field">Campus<select class="input" id="cc-campus" name="campus">${opt(['Macon','Byron'])}</select></label><label class="field">How did you hear about us?<select class="input" id="cc-heard" name="heard">${opt(['Friend or family','Social media','Drove by','Online search','Other'])}</select></label><label class="field full">How can we pray for you?<textarea class="input" id="cc-prayer" name="prayer" rows="2" style="font-family:var(--font);font-size:.9rem"></textarea></label><label class="check full"><input type="checkbox" id="cc-optin" name="optin" value="yes" checked> Text me a welcome message and church updates</label><div class="actions full" style="margin-top:0"><button type="button" class="btn" data-a="closeLayer">Cancel</button><button class="btn primary">Submit</button></div></form></div>
   <p class="small muted" style="margin:12px 0 0">This is what a guest sees on their phone after tapping the Subsplash NFC tag. Submit it to watch the rest happen: they're added as a New guest and the welcome text is logged.</p>`}),
- addCase:()=>({title:'Open a care case',body:`<form class="form" data-f="careCase"><label class="field full">Member<input class="input" id="m-cn" name="name" list="plist4" required><datalist id="plist4">${DB.people.map(p=>`<option value="${esc(p.first+' '+p.last)}">`).join('')}</datalist></label><label class="field">Care type<select class="input" id="m-ccat" name="category">${opt(CARE_CATS)}</select></label><label class="field">Campus<select class="input" id="m-ccamp" name="campus">${campOpts()}</select></label><label class="field full">Situation<input class="input" id="m-cd" name="detail" placeholder="e.g. Loss of mother, knee surgery" required></label><label class="field">Where<input class="input" id="m-cl" name="location" placeholder="Home, hospital, facility"></label><label class="field">Family contact<input class="input" id="m-cf" name="family"></label><label class="field">Care lead<select class="input" id="m-ca" name="assigned">${opt(CARERS)}</select></label><label class="field">First contact by<input class="input" id="m-cnx" name="next" type="date" value="${iso(new Date(2026,9,28))}"></label><div class="actions full"><button type="button" class="btn" data-a="closeLayer">Cancel</button><button class="btn primary">Open case</button></div></form>`}),
+ addCase:()=>({title:'Open a care case',body:`<form class="form" data-f="careCase"><label class="field full">Member<input class="input" id="m-cn" name="name" list="plist4" required><datalist id="plist4">${DB.people.map(p=>`<option value="${esc(p.first+' '+p.last)}">`).join('')}</datalist></label><label class="field">Care type<select class="input" id="m-ccat" name="category">${opt(CARE_CATS)}</select></label><label class="field">Campus<select class="input" id="m-ccamp" name="campus">${campOpts()}</select></label><label class="field full">Situation<input class="input" id="m-cd" name="detail" placeholder="e.g. Loss of mother, knee surgery" required></label><label class="field">Where<input class="input" id="m-cl" name="location" placeholder="Home, hospital, facility"></label><label class="field">Family contact<input class="input" id="m-cf" name="family"></label><label class="field">Care lead<select class="input" id="m-ca" name="assigned">${opt(CARERS)}</select></label><label class="field">First contact by<input class="input" id="m-cnx" name="next" type="date" value="${iso(new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()+1))}"></label><div class="actions full"><button type="button" class="btn" data-a="closeLayer">Cancel</button><button class="btn primary">Open case</button></div></form>`}),
  addGroup:()=>({title:'Add a small group',body:`<form class="form" data-f="group"><label class="field full">Group name<input class="input" id="m-gn" name="name" required></label><label class="field">Format<select class="input" id="m-gf" name="format">${opt(['In person','Virtual'])}</select></label><label class="field">Campus<select class="input" id="m-gc" name="campus">${campOpts(true)}</select></label><label class="field">Meets<input class="input" id="m-gw" name="when" placeholder="Tue 6:30 PM" required></label><label class="field">Leader<input class="input" id="m-gl" name="leader" required></label><label class="field">Campaign<select class="input" id="m-gcp" name="campaignId">${DB.campaigns.map(c=>`<option value="${c.id}" ${S.grp.camp===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}<option value="">No campaign</option></select></label><label class="field">Capacity<input class="input" id="m-gcap" name="capacity" type="number" min="1" value="16"></label><div class="actions full"><button type="button" class="btn" data-a="closeLayer">Cancel</button><button class="btn primary">Add group</button></div></form>`}),
  addCampaign:()=>({title:'New campaign',body:`<form class="form" data-f="campaign"><label class="field full">Campaign name<input class="input" id="m-cpn" name="name" placeholder="e.g. Spring 2027 · Unshakable" required></label><label class="field">First week<input class="input" id="m-cps" name="start" type="date" required></label><label class="field">Number of weeks<input class="input" id="m-cpw" name="weeks" type="number" min="1" max="20" value="6" required></label><div class="actions full"><button type="button" class="btn" data-a="closeLayer">Cancel</button><button class="btn primary">Create campaign</button></div></form>`}),
  addKids:()=>({title:'Log NexGen check-ins',body:`<form class="form" data-f="kids"><label class="field">Sunday<input class="input" id="m-kd" name="date" type="date" value="2026-11-01" required></label><label class="field">Campus<select class="input" id="m-kc" name="campus">${campOpts()}</select></label><label class="field full">Room<select class="input" id="m-kr" name="room">${opt([...new Set(Object.values(ROOMS).flat().map(r=>r[0]))])}</select></label><label class="field">Kids checked in<input class="input" id="m-kk" name="kids" type="number" min="0" required></label><label class="field">First-time kids<input class="input" id="m-kf" name="firstTime" type="number" min="0" value="0"></label><label class="field full">Volunteers serving<input class="input" id="m-kv" name="volunteers" type="number" min="0" required></label><div class="actions full"><button type="button" class="btn" data-a="closeLayer">Cancel</button><button class="btn primary">Save</button></div></form>`}),
@@ -1187,7 +1556,7 @@ const A={
  reset(){S.drawer=null;DB=seed();ensureExtras();ls.set(KEY,DB);S.modal=null;S.user=DB.users.find(u=>u.id===S.user.id)||DB.users[0];toast('Sample data restored');render()},
 };
 Object.keys(MODALS).forEach(k=>A[k]=()=>{S.modal=MODALS[k]();S.drawer=null;renderLayer();setTimeout(()=>{const f=$('.modal input,.modal select');f&&f.focus()},0)});
-function signIn(u){S.user=u;u.last=iso(TODAY);ls.set('bbc-hub-user4',u.id);S.campus=u.campus==='Both'?'All':u.campus;audit('Signed in','Two-step code verified');const h=location.hash.slice(1);S.view=VIEWS[h]?h:'dashboard';render()}
+function signIn(u){S.user=u;u.last=iso(TODAY);ls.set('bbc-hub-user4',u.id);S.campus=u.campus==='Both'?'All':u.campus;audit('Signed in','Two-step code verified');S.view='dashboard';S.range=null;route()}
 const FORMS={
  login(d){const u=DB.users.find(x=>x.email.toLowerCase()===d.email.toLowerCase());if(!u){toast('No staff account uses that email. Try one of the mockup accounts below.');return}S.login={step:2,pending:u.id};render();setTimeout(()=>$('#code')&&$('#code').focus(),0)},
  code(){signIn(DB.users.find(x=>x.id===S.login.pending))},
@@ -1211,9 +1580,33 @@ const FORMS={
 };
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const fn=A[el.dataset.a];if(fn){if(el.tagName==='A'&&el.dataset.a!=='dataTab')e.preventDefault();if(el.dataset.a==='dataTab'&&el.tagName==='A')e.preventDefault();fn(el)}});
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-f]');if(!f)return;e.preventDefault();FORMS[f.dataset.f](Object.fromEntries(new FormData(f)))});
+
+Object.assign(A,{
+ setRange(el){S.range=el.dataset.r;if(S.dd)S.dd.all=false;render()},
+ openMetric(el){location.hash='m/'+el.dataset.id},
+ ddF(el){const k=el.dataset.k,v=el.dataset.v;if(S.dd.f[k]===v)delete S.dd.f[k];else S.dd.f[k]=v;S.dd.all=false;render()},
+ ddClear(){S.dd.f={};S.dd.q='';render()},
+ ddAll(){S.dd.all=true;render()},
+ ddExport(el){const m=MET.find(x=>x.id===S.dd.id);const {ws,rs}=ddData(m);const t=ddExportRows(m,ddTable(m,rs,ws));const fl=Object.values(S.dd.f);
+  const n=fname(`${m.label}${fl.length?' '+fl.join(' '):''} ${RANGES[curRange()]}`);audit('Exported',`${m.label} · ${t.length} rows`);el.dataset.t==='csv'?dlCSV(n,t):dlXLSX(n,{[m.label]:t})},
+ repSum(el){const r=summaryRows(curRange());audit('Exported','Ministry summary report');el.dataset.t==='csv'?dlCSV(fname('Ministry Summary'),r):dlXLSX(fname('Ministry Summary'),{Summary:r})},
+ repWeek(el){const r=weeklyRows(curRange());audit('Exported','Week-by-week report');el.dataset.t==='csv'?dlCSV(fname('Week by Week'),r):dlXLSX(fname('Week by Week'),{'Week by week':r})},
+ repRec(el){const m=MET.find(x=>x.id===el.dataset.id);const r=recordRows(m,curRange());audit('Exported',`${m.label} records`);el.dataset.t==='csv'?dlCSV(fname(m.label),r):dlXLSX(fname(m.label),{[m.label]:r})},
+ repAll(){const r=curRange();const sh={Summary:summaryRows(r),'Week by week':weeklyRows(r)};MET.forEach(m=>sh[m.label]=recordRows(m,r));audit('Exported','Full ministry report');dlXLSX(fname('Ministry Report '+RANGES[r]),sh)},
+ printReport(){window.print()},
+ goImport(){S.dataTab='import';location.hash='data';render()},
+ preset(el){const k=el.dataset.k,[,,met,sec]=PRESETS[k];const p=prefs();p.preset=k;p.hideMet=met?M_IDS.filter(i=>!met.includes(i)):[];p.hideSec=sec?SEC_IDS.filter(i=>!sec.includes(i)):[];setPrefs(p);toast(`${PRESETS[k][0]} view is on`);render()},
+ togMet(el){const p=prefs(),id=el.dataset.id;p.hideMet=p.hideMet.includes(id)?p.hideMet.filter(x=>x!==id):[...p.hideMet,id];p.preset='custom';setPrefs(p);render()},
+ togSec(el){const p=prefs(),id=el.dataset.id;p.hideSec=p.hideSec.includes(id)?p.hideSec.filter(x=>x!==id):[...p.hideSec,id];p.preset='custom';setPrefs(p);render()},
+ metAll(){const p=prefs();p.hideMet=[];p.preset=p.hideSec.length?'custom':'all';setPrefs(p);render()},
+ secAll(){const p=prefs();p.hideSec=[];p.preset=p.hideMet.length?'custom':'all';setPrefs(p);render()},
+ defRange(el){const p=prefs();p.range=el.dataset.r;setPrefs(p);S.range=p.range;render()},
+});
+
 const onChange=e=>{const el=e.target;const c=el.dataset&&el.dataset.c;if(!c)return;
- if(c==='pq'){S.pf.q=el.value;render()}
- else if(c==='gq'){S.g.q=el.value;render()}
+ if(c==='pq'){if(e.type==='input'){S.pf.q=el.value;render()}}
+ else if(c==='ddq'){if(e.type==='input'){S.dd.q=el.value;S.dd.all=false;render()}}
+ else if(c==='gq'){if(e.type==='input'){S.g.q=el.value;render()}}
  else if(e.type!=='change'&&true)return;
  else if(c==='evmin'){S.ev.min=el.value;render()}
  else if(c==='froom'){S.f.room=el.value;render()}
