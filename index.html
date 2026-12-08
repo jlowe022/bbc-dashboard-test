@@ -292,6 +292,44 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
+
+.tip{position:fixed;z-index:60;pointer-events:none;background:var(--surface);color:var(--fg);border-radius:10px;padding:8px 11px;font-size:.8rem;box-shadow:0 6px 24px rgba(0,0,0,.18),0 0 0 .5px var(--line);display:none;flex-direction:column;gap:3px;min-width:150px;max-width:260px}
+.tip>b{display:block;margin-bottom:3px}
+.tip span{display:flex;align-items:center;gap:6px}
+.tip span b{margin-left:auto;padding-left:14px;font-variant-numeric:tabular-nums}
+.tip .tt{border-top:.5px solid var(--line);padding-top:3px;margin-top:2px}
+.chart .hit rect{fill:transparent}
+.chart .hit line{stroke:transparent}
+.chart .hit circle{opacity:0}
+.chart .hit:hover rect{fill:var(--accent-soft);opacity:.55}
+.chart .hit:hover line{stroke:var(--faint);stroke-dasharray:3 3}
+.chart .hit:hover circle{opacity:1}
+.msp polyline{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.msp circle{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.msp .hitr{fill:transparent}
+.msp .hitr:hover{fill:var(--accent-soft)}
+.splg{display:flex;gap:10px;font-size:.72rem;color:var(--muted);margin-top:4px}
+.splg span{display:inline-flex;align-items:center;gap:4px}
+.mcard.allc{box-shadow:0 0 0 1.5px var(--accent);background:linear-gradient(var(--accent-soft),var(--accent-soft)),var(--surface)}
+.mgrid.two{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.sect{font:650 .78rem/1.2 var(--font);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:6px 0 -6px}
+.secthead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.secthead .sect{margin:0}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.pcard{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px;display:flex;flex-direction:column}
+.ptop{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;gap:8px}
+.ptop b{font-size:1rem}
+.prow{display:grid;grid-template-columns:1fr auto;grid-template-areas:"l v" "d d" "c c";gap:3px 10px;padding:10px;margin:0 -10px;border-radius:10px;color:var(--fg)}
+.prow:hover{background:var(--surface-2)}
+.prow+.prow{border-top:.5px solid var(--line)}
+.prow .pl{grid-area:l;font-weight:600;align-self:center}
+.prow .pv{grid-area:v;font-family:"New York","Iowan Old Style",Georgia,serif;font-size:2rem;line-height:1}
+.prow .pd{grid-area:d;font-size:.8rem}.prow .pd .d{font-size:.8rem}
+.prow .pc{grid-area:c;font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.prow .pc b{color:var(--fg)}
+.extn{margin-left:auto;font-size:.85rem;color:var(--side-muted)}
+table.rep td{padding:12px 10px}
+table.rep td.big{font-family:"New York","Iowan Old Style",Georgia,serif;font-size:1.35rem}
 /* simplified dashboard */
 .serif{font-family:"New York","Iowan Old Style",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em}
 .samplebox{border:1.5px dashed color-mix(in srgb,var(--warn) 70%,transparent);border-radius:12px;padding:12px 16px;font-size:.9rem;line-height:1.5;background:var(--surface)}
@@ -316,7 +354,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .spark{width:100%;height:auto;display:block;overflow:visible}
 .msp.sp-line polyline{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .msp.sp-line circle{fill:var(--accent);stroke:var(--surface);stroke-width:2}
-.msp.sp-bar rect{fill:var(--accent)}
+.msp.sp-bar rect:not(.hitr){fill:var(--accent)}
 .msp.sp-bar rect.z{fill:var(--line)}
 .back{display:inline-flex;align-items:center;gap:4px;font-weight:550;font-size:.9rem;align-self:flex-start}
 .back .ico{width:16px;height:16px}
@@ -384,7 +422,7 @@ const SECTIONS=[
  {id:'attendance',label:'Attendance',icon:'chart',group:'Ministry'},
  {id:'giving',label:'Giving',icon:'gift',group:'Ministry'},
  {id:'events',label:'Events',icon:'ticket',group:'Ministry'},
- {id:'calendar',label:'Calendar',icon:'cal',group:'Ministry'},
+ {id:'calendar',label:'Calendar',icon:'cal',group:'Ministry',ext:'https://bbc-2027-calendar.netlify.app/'},
  {id:'facilities',label:'Facilities',icon:'building',group:'Ministry'},
  {id:'reports',label:'Reports',icon:'report',group:'Administration'},
  {id:'data',label:'Import & Export',icon:'arrows',group:'Administration'},
@@ -553,6 +591,7 @@ function seed(){
 }
 const KEY='bbc-hub-v5';
 let DB=ls.get(KEY)||seed();
+{const j=DB.users.find(u=>u.id==='u7');if(j&&j.role!=='Administrator'){j.role='Administrator';ls.set(KEY,DB)}}
 {const v=DB.users.find(u=>u.id==='u11');if(v&&v.title==='Staff'){v.title='Executive Assistant';v.role='Senior Leadership'}}
 const save=()=>ls.set(KEY,DB);
 function reqForms(b){const f=['Facility request'];if(b.setup)f.push('Room setup');if(b.av)f.push('Media / AV request');if(b.kitchen)f.push('Kitchen use');if(b.outside)f.push('Outside group agreement');return f}
@@ -590,27 +629,39 @@ const scopeLabel=()=>S.user.campus!=='Both'?`${S.user.campus} Campus`:S.campus==
 
 /* ---------- charts ---------- */
 function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v||1)));const n=v/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p}
-function lineChart({series,labels,h=230,fmt=n0,every=4}){
- const W=760,H=h,L=52,Rp=14,T=12,B=26,iw=W-L-Rp,ih=H-T-B;
+
+function lineChart({series,labels,h=230,fmt=n0,every=4,total=false,tips,tipFmt}){
+ const W=760,H=h,L=52,Rp=14,T=12,B=26,iw=W-L-Rp,ih=H-T-B;const tf=tipFmt||fmt;
  const max=niceMax(Math.max(...series.flatMap(s=>s.values))*1.05);
  const x=i=>L+(labels.length<2?iw/2:i*iw/(labels.length-1)),y=v=>T+ih-(v/max)*ih;
  let g='<g class="grid">';for(let k=0;k<=4;k++){const v=max*k/4;g+=`<line x1="${L}" x2="${W-Rp}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`}g+='</g>';
  let xl='';labels.forEach((l,i)=>{if(i%every===0||i===labels.length-1&&i%every>every/2)xl+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${l}</text>`});
  let paths='';series.forEach((s,si)=>{const pts=s.values.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`);
-  if(si===0&&s.area!==false)paths+=`<path d="M${pts[0]} L${pts.join(' L')} L${x(s.values.length-1)},${T+ih} L${x(0)},${T+ih}Z" fill="${s.color}" opacity=".09"/>`;
+  if(si===0&&series.length===1&&s.area!==false)paths+=`<path d="M${pts[0]} L${pts.join(' L')} L${x(s.values.length-1)},${T+ih} L${x(0)},${T+ih}Z" fill="${s.color}" opacity=".09"/>`;
   paths+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
   const li=s.values.length-1;paths+=`<circle cx="${x(li)}" cy="${y(s.values[li])}" r="3.5" fill="${s.color}" stroke="var(--surface)" stroke-width="2"/>`});
+ const n=labels.length;let hits='';labels.forEach((l,i)=>{const x0=i?(x(i-1)+x(i))/2:L,x1=i<n-1?(x(i)+x(i+1))/2:W-Rp;
+  hits+=`<g class="hit" data-tip="${esc(tipHTML(tips?tips[i]:l,series.map(s=>[s.name,s.color,tf(s.values[i])]),total&&series.length>1?tf(sum(series.map(s=>s.values[i]))):null))}"><rect x="${x0.toFixed(1)}" y="${T}" width="${Math.max(1,x1-x0).toFixed(1)}" height="${ih}"/><line x1="${x(i).toFixed(1)}" x2="${x(i).toFixed(1)}" y1="${T}" y2="${T+ih}"/>${series.map(s=>`<circle cx="${x(i).toFixed(1)}" cy="${y(s.values[i]).toFixed(1)}" r="4" fill="${s.color}"/>`).join('')}</g>`});
  const legend=series.length>1?`<div class="legend" style="margin-bottom:6px">${series.map(s=>`<span><i class="dot" style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>`:'';
- return `<div class="chart">${legend}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart">${g}${xl}${paths}</svg></div>`;
+ return `<div class="chart">${legend}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart">${g}${xl}${paths}${hits}</svg></div>`;
 }
-function barChart({groups,labels,h=210,fmt=n0,max:mx}){
- const W=760,H=h,L=40,Rp=10,T=12,B=26,iw=W-L-Rp,ih=H-T-B;const all=groups.flatMap(g=>g.values);const max=mx||niceMax(Math.max(1,...all)*1.1);
+function barChart({groups,labels,h=210,fmt=n0,max:mx,tips,tipFmt}){
+ const W=760,H=h,L=40,Rp=10,T=12,B=26,iw=W-L-Rp,ih=H-T-B;const all=groups.flatMap(g=>g.values);const max=mx||niceMax(Math.max(1,...all)*1.1);const tf=tipFmt||fmt;
  const bw=iw/labels.length,gw=bw*.7,each=gw/groups.length,y=v=>T+ih-(v/max)*ih;
  let g='<g class="grid">';for(let k=0;k<=4;k++){const v=max*k/4;g+=`<line x1="${L}" x2="${W-Rp}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`}g+='</g>';
- let bars='';labels.forEach((l,i)=>{const x0=L+i*bw+(bw-gw)/2;groups.forEach((gr,k)=>{const v=gr.values[i];bars+=`<rect x="${x0+k*each+1}" y="${y(v)}" width="${Math.max(1,each-2)}" height="${T+ih-y(v)}" rx="2.5" fill="${gr.color}"/>`});bars+=`<text x="${L+i*bw+bw/2}" y="${H-6}" text-anchor="middle">${l}</text>`});
+ let bars='',hits='';labels.forEach((l,i)=>{const x0=L+i*bw+(bw-gw)/2;groups.forEach((gr,k)=>{const v=gr.values[i]||0;bars+=`<rect x="${x0+k*each+1}" y="${y(v)}" width="${Math.max(1,each-2)}" height="${T+ih-y(v)}" rx="2.5" fill="${gr.color}"/>`});if(l)bars+=`<text x="${L+i*bw+bw/2}" y="${H-6}" text-anchor="middle">${l}</text>`;
+  hits+=`<g class="hit" data-tip="${esc(tipHTML(tips?tips[i]:l,groups.map(gr=>[gr.name,gr.color,tf(gr.values[i]||0)])))}"><rect x="${(L+i*bw).toFixed(1)}" y="${T}" width="${bw.toFixed(1)}" height="${ih}"/></g>`});
  const legend=`<div class="legend" style="margin-bottom:6px">${groups.map(s=>`<span><i class="dot" style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>`;
- return `<div class="chart">${legend}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart">${g}${bars}</svg></div>`;
+ return `<div class="chart">${legend}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart">${g}${bars}${hits}</svg></div>`;
 }
+function tipHTML(title,rows,total){return `<b>${esc(title)}</b>${rows.map(([n,c,v])=>`<span><i class="dot" style="background:${c}"></i>${esc(n)}<b>${esc(v)}</b></span>`).join('')}${total!=null?`<span class="tt"><i class="dot" style="background:transparent"></i>Total<b>${esc(total)}</b></span>`:''}`}
+/* hover tooltips for every chart */
+const TIP=document.createElement('div');TIP.className='tip';TIP.setAttribute('role','status');document.body.appendChild(TIP);
+function placeTip(x,y){const r=TIP.getBoundingClientRect();let l=x+14,t=y+14;if(l+r.width>innerWidth-8)l=x-r.width-14;if(t+r.height>innerHeight-8)t=y-r.height-14;TIP.style.left=Math.max(8,l)+'px';TIP.style.top=Math.max(8,t)+'px'}
+document.addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(!t){TIP.style.display='none';return}TIP.innerHTML=t.dataset.tip;TIP.style.display='block';placeTip(e.clientX,e.clientY)});
+document.addEventListener('pointermove',e=>{if(TIP.style.display==='block')placeTip(e.clientX,e.clientY)});
+document.addEventListener('scroll',()=>{TIP.style.display='none'},true);
+
 
 /* ---------- aggregates ---------- */
 function sundaysAll(){return [...new Set(DB.attendance.map(a=>a.date))].sort()}
@@ -710,33 +761,6 @@ function vGuests(){
  ${list.map(p=>{const f=lastFU(p.id,'guest'),d=daysBetween(p.stageDate,iso(TODAY));const st=STAGES.indexOf(p.stage);return `<tr class="click" data-a="openPerson" data-id="${p.id}"><td class="name">${esc(p.first)} ${esc(p.last)}<div class="small muted">${esc(p.phone)}</div></td><td>${campusTag(p.campus)}</td><td class="tnum">${fd(p.firstVisit)}</td><td class="small">${esc(p.formSource||'Entered by staff')}</td><td>${textPill(welcomeFor(p.id))}</td><td class="small">${f?`${esc(f.type)} · ${fds(f.date)}<div class="muted">${esc(f.by)}</div>`:'<span class="muted">None yet</span>'}</td><td>${st<3?`<span class="pill ${d>7?'crit':d>3?'warn':'good'}">${d} days</span>`:`<span class="muted small">${d} days</span>`}</td></tr>`}).join('')||`<tr><td colspan="7" class="muted">No guests in ${G.stage.toLowerCase()} right now.</td></tr>`}
  </tbody></table></div><p class="small muted" style="margin:10px 0 0">Open a guest to see their text and follow-up history and to log the next step.</p></div>`;
 }
-function vVolunteers(){
- const vols=DB.people.filter(p=>p.teams.length&&inScope(p.campus));
- const bgStat=p=>{if(!p.bgCheck)return '<span class="muted">Not required</span>';const d=daysBetween(iso(TODAY),p.bgCheck);return d<0?'<span class="pill crit">Expired</span>':d<60?`<span class="pill warn">Due ${fds(p.bgCheck)}</span>`:`<span class="pill good">Valid to ${fds(p.bgCheck)}</span>`};
- return `
- <div class="kpis">${TEAMS.map(t=>{const n=vols.filter(p=>p.teams.includes(t)).length;return `<div class="kpi"><span class="l">${t}</span><span class="v">${n}</span><span class="d flat">${n<4?'<span class="down">Needs volunteers</span>':'Serving'}</span></div>`}).join('')}</div>
- <div class="card"><div class="cardhead"><h2>Volunteer roster</h2><span class="sub">${vols.length} serving · ${scopeLabel()}</span></div>
- <div class="tablewrap"><table><thead><tr><th>Name</th><th>Team</th><th>Campus</th><th>Phone</th><th>Background check</th><th>Last served</th></tr></thead><tbody>
- ${vols.sort((a,b)=>a.teams[0].localeCompare(b.teams[0])).map(p=>`<tr class="click" data-a="openPerson" data-id="${p.id}"><td class="name">${esc(p.first)} ${esc(p.last)}</td><td>${esc(p.teams.join(', '))}</td><td>${campusTag(p.campus)}</td><td class="muted">${esc(p.phone)}</td><td>${bgStat(p)}</td><td class="tnum">${fd(p.lastAttended)}</td></tr>`).join('')}
- </tbody></table></div></div>`;
-}
-function vMilestones(){
- const ms=DB.milestones.filter(m=>inScope(m.campus)).sort((a,b)=>a.date<b.date?1:-1);
- const months=[];for(let i=11;i>=0;i--){const d=new Date(TODAY.getFullYear(),TODAY.getMonth()-i,1);months.push([d.getFullYear(),d.getMonth()])}
- const cnt=t=>months.map(([y,m])=>ms.filter(x=>x.type===t&&pd(x.date).getFullYear()===y&&pd(x.date).getMonth()===m).length);
- const fu=s=>({Pending:'crit',Contacted:'warn','In class':'acc',Connected:'good'}[s]);
- return `
- <div class="kpis">
-  <div class="kpi"><span class="l">Baptisms · last 12 months</span><span class="v">${sum(cnt('Baptism'))}</span></div>
-  <div class="kpi"><span class="l">Salvations · last 12 months</span><span class="v">${sum(cnt('Salvation'))}</span></div>
-  <div class="kpi"><span class="l">Awaiting follow-up</span><span class="v">${ms.filter(m=>m.followUp==='Pending').length}</span><span class="d down">Pending first contact</span></div>
- </div>
- <div class="card"><div class="cardhead"><h2>By month</h2><span class="sub">${scopeLabel()}</span></div>${barChart({labels:months.map(([y,m])=>MON[m]),groups:[{name:'Baptisms',color:'var(--accent)',values:cnt('Baptism')},{name:'Salvations',color:'var(--c-worship)',values:cnt('Salvation')}]})}</div>
- <div class="card"><div class="cardhead"><h2>Recorded decisions</h2>${can('milestones',2)?`<button class="btn primary" data-a="addMilestone">${ico('plus')}Record</button>`:''}</div>
- <div class="tablewrap"><table><thead><tr><th>Date</th><th>Type</th><th>Name</th><th>Campus</th><th>Service</th><th>Follow-up</th></tr></thead><tbody>
- ${ms.map(m=>`<tr><td class="tnum">${fd(m.date)}</td><td><span class="pill ${m.type==='Baptism'?'acc':''}">${m.type}</span></td><td class="name">${esc(m.name)}</td><td>${campusTag(m.campus)}</td><td class="muted">${esc(m.service)}</td><td>${can('milestones',2)?`<select class="input" style="width:auto;padding:3px 8px" data-c="fu" data-id="${m.id}" id="fu-${m.id}" aria-label="Follow-up status">${['Pending','Contacted','In class','Connected'].map(s=>`<option ${s===m.followUp?'selected':''}>${s}</option>`).join('')}</select>`:`<span class="pill ${fu(m.followUp)}">${m.followUp}</span>`}</td></tr>`).join('')}
- </tbody></table></div></div>`;
-}
 function vAttendance(){
  const weeks=sundaysAll();const recs=DB.attendance.filter(a=>inScope(a.campus)).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:a.campus.localeCompare(b.campus));
  const ip=weekly(a=>a.inPerson),on=weekly(a=>a.online),kd=weekly(a=>a.kids);
@@ -796,34 +820,6 @@ function vEvents(){
  <div class="card"><div class="list">${rows||'<p class="muted">No events here yet.</p>'}</div></div>
  <p class="small muted" style="margin:0">Registrations come in from Subsplash and Realm. Open an event to see its details and the rooms booked for it.</p>`;
 }
-function vCalendar(){
- const c=S.cal,ev=DB.events.filter(e=>inScope(e.campus));
- const onDay=s=>ev.filter(e=>e.date===s);
- const legend=`<div class="legend">${Object.keys(CATS).map(k=>`<span><i class="dot" style="background:${catColor(k)}"></i>${k}</span>`).join('')}</div>`;
- const mini=(y,m)=>{const first=new Date(y,m,1),start=first.getDay(),days=new Date(y,m+1,0).getDate();let h='SMTWTFS'.split('').map(d=>`<div class="h">${d}</div>`).join('');for(let i=0;i<start;i++)h+='<div></div>';
-  for(let d=1;d<=days;d++){const s=iso(new Date(y,m,d)),e=onDay(s);h+=`<div class="${e.length?'has':''} ${s===iso(TODAY)?'td':''}" ${e.length?`style="--ev:${catColor(e[0].ministry)}" title="${esc(e.map(x=>x.title).join(', '))}"`:''}>${d}</div>`}
-  return `<div class="mini"><h4>${MONTHS[m]} ${y}</h4><div class="mg">${h}</div></div>`};
- let body='',title='';
- if(c.mode==='Month'){title=`${MONTHS[c.m]} ${c.y}`;const first=new Date(c.y,c.m,1),start=new Date(c.y,c.m,1-first.getDay());
-  let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="dow">${d}</div>`).join('');
-  for(let i=0;i<42;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),s=iso(d);if(i===35&&d.getMonth()!==c.m)break;
-   h+=`<div class="day ${d.getMonth()!==c.m?'out':''} ${s===iso(TODAY)?'today':''}"><span class="num">${d.getDate()}</span>${onDay(s).map(e=>`<div class="ev" style="color:${catColor(e.ministry)}" title="${esc(e.title)}"><span>${esc(e.title)}</span></div>`).join('')}</div>`}
-  body=`<div class="month">${h}</div>`;}
- else if(c.mode==='Quarters'){title=`Q${c.q+1} ${c.y}`;const ms=[0,1,2].map(i=>c.q*3+i);
-  body=`<div class="years">${ms.map(m=>{const list=ev.filter(e=>{const d=pd(e.date);return d.getFullYear()===c.y&&d.getMonth()===m});return `<div>${mini(c.y,m)}<div class="qlist">${list.map(e=>`<div class="ev" style="color:${catColor(e.ministry)}"><span>${fds(e.date)} · ${esc(e.title)}</span></div>`).join('')||'<span class="small muted">No events yet</span>'}</div></div>`}).join('')}</div>`;}
- else{title=String(c.y);body=`<div class="years">${[...Array(12).keys()].map(m=>mini(c.y,m)).join('')}</div>`}
- return `
- <div class="calhead"><h2>${title}</h2>
-  <button class="iconbtn" data-a="calNav" data-d="-1" aria-label="Previous">${ico('chevL')}</button><button class="iconbtn" data-a="calNav" data-d="1" aria-label="Next">${ico('chevR')}</button><button class="btn" data-a="calToday">Today</button>
-  <span style="flex:1"></span>
-  <div class="seg">${['Year','Quarters','Month'].map(m=>`<button class="${c.mode===m?'on':''}" data-a="calMode" data-m="${m}">${m}</button>`).join('')}</div>
-  <button class="btn" data-a="exportPreset" data-ds="events">${ico('download')}Export CSV</button>
- </div>
- ${legend}${body}
- <div class="note">Bringing over the 2027 Strategic Calendar: use its <b>Export CSV</b> button, then import that file under <a href="#data">Import &amp; Export</a> with the source set to <b>2027 Calendar</b>. Every event lands here and on the Events list.</div>`;
-}
-
-/* ---------- congregational care ---------- */
 const careTag=c=>`<span class="campus"><i class="dot" style="background:${CARE_COLOR[c]||'var(--muted)'}"></i>${esc(c)}</span>`;
 function nextChip(c){if(c.status!=='Active'||!c.nextContact)return '<span class="muted">—</span>';const d=daysBetween(iso(TODAY),c.nextContact);return d<0?`<span class="pill crit">Overdue · ${fds(c.nextContact)}</span>`:d===0?'<span class="pill warn">Today</span>':`<span class="pill">${fds(c.nextContact)}</span>`}
 function vCare(){
@@ -1221,6 +1217,8 @@ const usingSample=ds=>!(DB[ds]||[]).some(r=>r.source!=='Sample');
 function allWeeks(){const s=new Set();rows('attendance').forEach(a=>{if(inScope(a.campus))s.add(a.date)});const w=[...s].sort();if(w.length)return w;const ls=new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()-TODAY.getDay());return [iso(ls)]}
 const RANGES={'4w':'Last 4 Sundays','13w':'Last 13 Sundays','ytd':'Year to date','52w':'Last 52 weeks'};
 function periodWeeks(range){const w=allWeeks();const last=w[w.length-1];
+ if(range==='month'||range==='quarter'){const d=pd(last),y=d.getFullYear(),mo=d.getMonth(),len=range==='month'?1:3,q0=range==='month'?mo:Math.floor(mo/3)*3;const st=iso(new Date(y,q0,1)),ps=iso(new Date(y,q0-len,1)),pd0=new Date(y,q0-len,1);
+  return {cur:w.filter(x=>x>=st),prev:w.filter(x=>x>=ps&&x<st),label:range==='month'?`${MONTHS[mo]} ${y}`:`Q${q0/3+1} ${y}`,plabel:range==='month'?`${MONTHS[pd0.getMonth()]}`:`Q${Math.floor(pd0.getMonth()/3)+1}`}}
  if(range==='ytd'){const y=last.slice(0,4),py=String(+y-1);const cur=w.filter(d=>d.startsWith(y));const prev=w.filter(d=>d.startsWith(py)&&d<=py+last.slice(4));return {cur,prev,label:`${y} so far`,plabel:`same weeks of ${py}`,n:cur.length}}
  const n={'4w':4,'13w':13,'52w':52}[range]||4;return {cur:w.slice(-n),prev:w.slice(-2*n,-n),label:`last ${n} Sundays`,plabel:`prior ${n} weeks`,n}}
 
@@ -1298,10 +1296,7 @@ function mDelta(m,cur,prev,plabel){
  if(cur==null||prev==null||(m.type!=='pct'&&!prev))return `<span class="d flat">No earlier period to compare</span>`;
  if(m.type==='pct'){const d=cur-prev;const c=d>.5?'up':d<-.5?'down':'flat';return `<span class="d ${c}">${d>0?'▲':d<0?'▼':''} ${Math.abs(d).toFixed(1)} pts</span> <span class="d flat">vs ${plabel}</span>`}
  const p=(cur-prev)/prev*100;const c=p>.5?'up':p<-.5?'down':'flat';return `<span class="d ${c}">${p>0?'▲':p<0?'▼':''} ${Math.abs(p).toFixed(1)}%</span> <span class="d flat">vs ${plabel}</span>`}
-function spark(vals,kind){const W=300,H=58,n=vals.length;if(!n)return '';const v=vals.map(x=>x??0);const max=Math.max(...v),min=kind==='line'?Math.min(...v):0;const rng=(max-min)||1;
- if(kind==='bar'){const bw=W/n;return `<svg class="spark" viewBox="0 0 ${W} ${H}" aria-hidden="true">${v.map((x,i)=>{const h=x?Math.max(3,(x-min)/rng*(H-4)):1.5;return `<rect x="${(i*bw+bw*.17).toFixed(1)}" y="${(H-h).toFixed(1)}" width="${(bw*.66).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5"${x?'':' class="z"'}/>`}).join('')}</svg>`}
- const pts=v.map((x,i)=>[(i/(n-1||1)*(W-10)+5),(H-6-(x-min)/rng*(H-14))]);const l=pts[pts.length-1];
- return `<svg class="spark" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${pts.map(p=>p.map(q=>q.toFixed(1)).join(',')).join(' ')}"/><circle cx="${l[0].toFixed(1)}" cy="${l[1].toFixed(1)}" r="3.5"/></svg>`}
+
 
 /* personal view preferences (per staff member, this browser) */
 const PRESETS={
@@ -1322,21 +1317,14 @@ const curRange=()=>S.range||prefs().range;
 /* home: the synopsis */
 function sampleNote(list){const s=[...new Set(list.filter(m=>usingSample(m.ds)).map(m=>m.label))];if(!s.length)return '';
  return `<div class="samplebox"><b>Sample numbers.</b> ${s.length===list.length?'Every figure here is made-up placeholder data so you can see how the dashboard works.':`These still use placeholder data: ${s.map(esc).join(', ')}.`} Import your real records under <a href="#data">Import &amp; Export</a> and each category switches to your church’s numbers.</div>`}
-function rangeSeg(){const r=curRange();return `<div class="seg" role="group" aria-label="Time period">${Object.entries(RANGES).map(([k,l])=>`<button class="${r===k?'on':''}" data-a="setRange" data-r="${k}">${l}</button>`).join('')}</div>`}
+function rangeSeg(o){const r=o||curRange();return `<div class="seg" role="group" aria-label="Time period">${Object.entries(RANGES).map(([k,l])=>`<button class="${r===k?'on':''}" data-a="setRange" data-r="${k}">${l}</button>`).join('')}</div>`}
 function vHome(){
  const P_=periodWeeks(curRange());const ms=visMet();const last=allWeeks().slice(-1)[0];
  const att=MET[0],ac=mValue(att,P_.cur),ap=mValue(att,P_.prev);
  const ch=ac!=null&&ap?(ac-ap)/ap*100:null;
  const where=scopeLabel()==='Both campuses'?'across both campuses':`at the ${scopeLabel()}`;
  const syn=`Through Sunday, <b>${fd(last)}</b>. ${curRange()==='ytd'?`So far in ${last.slice(0,4)}`:`Over the ${P_.label}`}, worship attendance averaged <b>${n0(ac||0)}</b> ${where}${ch==null?'':`, ${ch>=0?'up':'down'} ${Math.abs(ch).toFixed(1)}% from the ${curRange()==='ytd'?P_.plabel:P_.plabel.replace('prior','previous')}`}. Select any category to see who and what is behind the number.`;
- const cards=ms.map((m,i)=>{const ws=P_.cur;const rs=mRows(m,span(ws));const v=mCalc(m,rs,ws);const pv=mValue(m,P_.prev);
-  return `<a class="mcard" href="#m/${m.id}" aria-label="${esc(m.label)}: open details">
-   <div class="mtop"><span>${i+1}. ${esc(m.label)}</span>${ico('chevR')}</div>
-   <div class="mval">${v==null?'—':m.fmt(v)}</div>
-   <div class="mcap">${esc(m.cap)} · ${esc(P_.label)}</div>
-   <div class="mdel">${mDelta(m,v,pv,P_.plabel)}</div>
-   <div class="mext">${m.extra?m.extra(rs,ws,m):''}</div>
-   <div class="msp sp-${m.spark}">${spark(mSpark(m),m.spark)}</div></a>`}).join('');
+ const cards=ms.map((m,i)=>mCard(m,P_,i+1,'#m/'+m.id)).join('');
  return `${sampleNote(ms)}
  <div class="synhead"><div><h2 class="serif">Beulahland Bible Church</h2><p class="syn">${syn}</p></div>${rangeSeg()}</div>
  ${ms.length?`<div class="mgrid">${cards}</div>`:`<div class="card"><p class="muted" style="margin:0">Every category is switched off for your view. Turn some back on in <a href="#settings">Settings</a>.</p></div>`}
@@ -1345,7 +1333,7 @@ function vHome(){
 
 /* drill-down */
 function ddState(id){if(!S.dd||S.dd.id!==id)S.dd={id,f:{},q:'',all:false};return S.dd}
-function ddData(m){const D=S.dd,P_=periodWeeks(curRange()),ws=P_.cur;const base=mRows(m,span(ws));
+function ddData(m){const D=S.dd,P_=periodWeeks(D.range||curRange()),ws=P_.cur;const base=mRows(m,span(ws));
  const fl=Object.entries(D.f);const dim=k=>m.dims.find(d=>d.k===k);
  const apply=(rs,except)=>rs.filter(r=>fl.every(([k,v])=>k===except||!dim(k)||dimGet(dim(k),r)===v));
  return {P_,ws,base,apply,rs:apply(base),fl}}
@@ -1356,11 +1344,11 @@ function vMetric(){
  const val=mCalc(m,rs,ws,S.dd.f),full=mCalc(m,base,ws),prev=mValue(m,P_.prev);
  const filtered=fl.length>0;
  // trend
- const weeks=allWeeks().slice(-52);let chart='';
+ const weeks=allWeeks().slice(-52);let chart='';const camps=S.dd.f.campus?[S.dd.f.campus]:campsShown();const multi=camps.length>1;
  if(m.id==='nmc'){const all=apply(rows('nmClass').filter(r=>r.status!=='In progress'&&inScope(r.campus)));const c={};all.forEach(r=>{(c[r.start]=c[r.start]||[]).push(r)});const ks=Object.keys(c).sort().slice(-12);
-  chart=ks.length?barChart({labels:ks.map(k=>MON[pd(k).getMonth()]),groups:[{name:'Finished the class',color:'var(--accent)',values:ks.map(k=>m.calc(c[k]))}],fmt:v=>Math.round(v)+'%',max:100}):''}
- else{const vals=weeks.map(d=>{const r=apply(mRows(m,span([d])));return mCalc(m,r,[d],S.dd.f)??0});
-  chart=m.type==='count'?barChart({labels:weeks.map(d=>{const x=pd(d);return x.getDate()<=7?MON[x.getMonth()]:''}),groups:[{name:m.label+' per week',color:'var(--accent)',values:vals}]}):lineChart({series:[{name:m.label,color:'var(--accent)',values:vals}],labels:weeks.map(fds),every:6,fmt:m.fmt===usd2?(v=>'$'+v.toFixed(0)):n0})}
+  chart=ks.length?barChart({labels:ks.map(k=>MON[pd(k).getMonth()]),tips:ks.map(k=>c[k][0].cohort),groups:camps.map(cc=>({name:multi?cc+' Campus':'Finished the class',color:multi?CAMP_C[cc]:'var(--accent)',values:ks.map(k=>m.calc(c[k].filter(r=>r.campus===cc))??0)})),fmt:v=>Math.round(v)+'%',tipFmt:pct1,max:100}):''}
+ else{const series=camps.map(cc=>({name:multi?cc+' Campus':m.label,color:multi?CAMP_C[cc]:'var(--accent)',values:weeks.map(d=>{const r=apply(mRows(m,span([d]))).filter(x=>x.campus===cc);return mCalc(m,r,[d],{...S.dd.f,campus:cc})??0})}));
+  chart=!multi&&m.type==='count'?barChart({labels:weeks.map(d=>{const x=pd(d);return x.getDate()<=7?MON[x.getMonth()]:''}),tips:weeks.map(d=>'Week of '+fd(d)),groups:series}):lineChart({series,labels:weeks.map(fds),tips:weeks.map(d=>'Week of '+fd(d)),every:6,total:m.type==='count'||m.type==='avg',fmt:m.fmt===usd2?(v=>'$'+v.toFixed(0)):n0,tipFmt:m.fmt})}
  // breakdowns
  const bd=m.dims.map(d=>{const pool=apply(base,d.k);const g={};pool.forEach(r=>{const k=dimGet(d,r);(g[k]=g[k]||[]).push(r)});
   const agg=d.agg?(x=>d.agg(x,ws)):m.dimAgg?m.dimAgg:(x=>mCalc(m,x,ws,{}));const fmt=d.fmt||m.dimFmt||m.fmt;
@@ -1371,15 +1359,15 @@ function vMetric(){
  // table
  const t=ddTable(m,rs,ws);const lim=S.dd.all?t.length:200;
  const chips=fl.map(([k,v])=>`<button class="chip" data-a="ddF" data-k="${esc(k)}" data-v="${esc(v)}">${esc((m.dims.find(d=>d.k===k)||{label:k}).label)}: ${esc(v)} ${ico('x')}</button>`).join('');
- return `<a href="#dashboard" class="back">${ico('chevL')}Back to the dashboard</a>
- ${sampleNote([m])}
+ const bk=S.dd.back&&SECTIONS.find(x=>x.id===S.dd.back);
+ return `<a href="#${bk?bk.id:'dashboard'}" class="back">${ico('chevL')}Back to ${bk?esc(bk.label):'the dashboard'}</a>
  <div class="card ddhead">
-  <div class="ddtop"><div><h2 class="serif ddtitle">${esc(m.label)}</h2><p class="muted small" style="margin:4px 0 0;max-width:62ch">${esc(m.how)}</p></div>${rangeSeg()}</div>
+  <div class="ddtop"><div><h2 class="serif ddtitle">${esc(S.dd.f.team||m.label)}</h2><p class="muted small" style="margin:4px 0 0;max-width:62ch">${esc(m.how)}</p></div>${rangeSeg(S.dd.range)}</div>
   <div class="ddnums"><div><div class="mval">${val==null?'—':m.fmt(val)}</div><div class="mcap">${esc(m.cap)} · ${esc(P_.label)} · ${esc(scopeLabel())}</div></div>
    <div class="mdel">${filtered?`<span class="d flat">Filtered from ${full==null?'—':m.fmt(full)} overall</span>`:mDelta(m,val,prev,P_.plabel)}</div></div>
   ${m.note?`<div class="note">${esc(m.note)}</div>`:''}
  </div>
- <div class="card"><div class="cardhead"><h2>${m.id==='nmc'?'Completion by class':'Week by week'}</h2><span class="sub">${m.id==='nmc'?'Last 12 classes':'Last 52 weeks'}${filtered?' · filters applied':''}</span></div>${chart}</div>
+ <div class="card"><div class="cardhead"><h2>${m.id==='nmc'?'Completion by class':'Week by week'}</h2><span class="sub">${m.id==='nmc'?'Last 12 classes':'Last 52 weeks'}${multi?' · Macon and Byron':''}${filtered?' · filters applied':''} · hover for numbers</span></div>${chart}</div>
  <div class="bdgrid">${bd}</div>
  <div class="card" id="records"><div class="cardhead"><h2>${m.table?'People':'Records'} <span class="muted" style="font-weight:500">· ${n0(t.length)}</span></h2>
   <div class="toolbar"><button class="btn" data-a="ddExport" data-t="xlsx">${ico('download')}Excel</button><button class="btn" data-a="ddExport" data-t="csv">${ico('download')}CSV</button></div></div>
@@ -1404,28 +1392,81 @@ function summaryRows(range){const P_=periodWeeks(range);return MET.map(m=>{const
  return {Category:m.label,Measure:m.cap,[`This period (${P_.label})`]:v==null?'':m.fmt(v),[`Prior (${P_.plabel})`]:p==null?'':m.fmt(p),Change:ch,'Year to date':y==null?'':m.fmt(y),'Sample data':usingSample(m.ds)?'Yes':'No'}})}
 function weeklyRows(range){const P_=periodWeeks(range);return [...P_.cur].reverse().map(d=>{const o={Sunday:d};MET.forEach(m=>{if(m.id==='nmc'){o['New members finished class']=mRows(m,span([d])).filter(r=>r.status==='Completed').length;return}const v=mValue(m,[d]);o[m.label]=v==null?'':m.type==='ratio'?+v.toFixed(2):Math.round(v)});return o})}
 function recordRows(m,range){const P_=periodWeeks(range);const rs=mRows(m,span(P_.cur));return ddExportRows(m,m.table?m.table(rs,P_.cur):[...rs].sort(m.sort||(()=>0)))}
+
+const CAMP_C={Macon:'var(--macon)',Byron:'var(--byron)'};
+const campsShown=()=>S.user.campus!=='Both'?[S.user.campus]:S.campus==='All'?['Macon','Byron']:[S.campus];
+function mRowsF(m,sp,f){return mRows(m,sp).filter(r=>Object.entries(f||{}).every(([k,v])=>{if(v==null||v==='')return true;if(k==='campus')return r.campus===v;const d=m.dims.find(x=>x.k===k);return d?dimGet(d,r)===v:String(r[k])===v}))}
+function mValF(m,ws,f){return ws.length?mCalc(m,mRowsF(m,span(ws),f),ws,f||{}):null}
+const ddHref=(id,o={})=>{const q=new URLSearchParams(Object.entries(o).filter(([,v])=>v!=null&&v!=='')).toString();return '#m/'+id+(q?'?'+q:'')};
+function sparkSeries(m,f={}){const camps=f.campus?[f.campus]:campsShown();
+ if(m.id==='nmc'){const all=rows('nmClass').filter(r=>r.status!=='In progress'&&inScope(r.campus));const c={};all.forEach(r=>{(c[r.start]=c[r.start]||[]).push(r)});const ks=Object.keys(c).sort().slice(-12);
+  return {labels:ks.map(k=>c[k][0].cohort||fd(k)),series:camps.map(cc=>({name:cc,color:camps.length>1?CAMP_C[cc]:'var(--accent)',values:ks.map(k=>m.calc(c[k].filter(r=>r.campus===cc))??0)}))}}
+ const ws=allWeeks().slice(-13);return {labels:ws.map(fd),series:camps.map(c=>({name:c,color:camps.length>1?CAMP_C[c]:'var(--accent)',values:ws.map(d=>mValF(m,[d],{...f,campus:c})??0)}))}}
+function spark(sd,kind,fmt,summable){const {series,labels}=sd;const W=300,H=58,n=labels.length;if(!n||!series.length)return '';
+ const k=series.length>1?'line':kind;const all=series.flatMap(s=>s.values);const max=Math.max(...all),min=k==='line'?Math.min(...all):0;const rng=(max-min)||1;
+ const X=i=>i/(n-1||1)*(W-10)+5,Y=v=>H-6-(v-min)/rng*(H-14);let body='';
+ if(k==='bar'){const bw=W/n;body=series[0].values.map((x,i)=>{const h=x?Math.max(3,(x-min)/rng*(H-4)):1.5;return `<rect x="${(i*bw+bw*.17).toFixed(1)}" y="${(H-h).toFixed(1)}" width="${(bw*.66).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5"${x?'':' class="z"'}/>`}).join('')}
+ else body=series.map(s=>`<polyline points="${s.values.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}" style="stroke:${s.color}"/><circle cx="${X(n-1).toFixed(1)}" cy="${Y(s.values[n-1]).toFixed(1)}" r="3.5" style="fill:${s.color}"/>`).join('');
+ const step=W/n;let hits='';labels.forEach((l,i)=>{const x0=k==='bar'?i*step:Math.max(0,X(i)-(W-10)/(n-1||1)/2),w=k==='bar'?step:(W-10)/(n-1||1);
+  hits+=`<rect class="hitr" data-tip="${esc(tipHTML(l,series.map(s=>[series.length>1?s.name:'Value',s.color,fmt(s.values[i])]),summable&&series.length>1?fmt(sum(series.map(s=>s.values[i]))):null))}" x="${x0.toFixed(1)}" y="0" width="${w.toFixed(1)}" height="${H}"/>`});
+ return `<svg class="spark" viewBox="0 0 ${W} ${H}">${body}${hits}</svg>${series.length>1?`<div class="splg">${series.map(s=>`<span><i class="dot" style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>`:''}`}
+function mCard(m,P_,num,href,f,title,cls=''){f=f||{};const ws=P_.cur;const rs=mRowsF(m,span(ws),f);const v=mCalc(m,rs,ws,f);const pv=mValF(m,P_.prev,f);
+ return `<a class="mcard ${cls}" href="${href}" aria-label="${esc(title||m.label)}: open details">
+  <div class="mtop"><span>${num?num+'. ':''}${esc(title||m.label)}</span>${ico('chevR')}</div>
+  <div class="mval">${v==null?'—':m.fmt(v)}</div>
+  <div class="mcap">${esc(m.cap)} · ${esc(P_.label)}</div>
+  <div class="mdel">${mDelta(m,v,pv,P_.plabel)}</div>
+  <div class="mext">${m.extra?m.extra(rs,ws,m):''}</div>
+  <div class="msp sp-${m.spark}">${spark(sparkSeries(m,f),m.spark,m.fmt,m.type==='count'||m.type==='avg')}</div></a>`}
+
+/* volunteers: a summary of every team */
+function vVolunteers(){
+ const m=MET.find(x=>x.id==='serving');const P_=periodWeeks(curRange()),ws=P_.cur;const rs=mRows(m,span(ws));
+ const size={};rows('serving').filter(r=>inScope(r.campus)&&inSpan(r.date,span(ws))).forEach(r=>{size[r.team]=(size[r.team]||new Set()).add(r.name)});
+ const teams=Object.keys(size).sort((a,b)=>size[b].size-size[a].size);const avg=mCalc(m,rs,ws)||0;const ppl=new Set(rs.map(r=>r.name)).size;
+ return `${sampleNote([m])}
+ <div class="synhead"><div><h2 class="serif">Volunteers</h2><p class="syn">Over the ${esc(P_.label)}, an average of <b>${n0(avg)}</b> volunteers served each week across <b>${teams.length}</b> teams, and <b>${n0(ppl)}</b> different people served at least once. Select a team to see who serves and how often.</p></div>${rangeSeg()}</div>
+ <div class="mgrid">${mCard(m,P_,0,ddHref('serving',{back:'volunteers'}),{},'All Volunteers','allc')}${teams.map(t=>mCard(m,P_,0,ddHref('serving',{back:'volunteers',team:t}),{team:t},t)).join('')}</div>`;
+}
+
+/* baptisms & salvations */
+function vMilestones(){
+ const sal=MET.find(m=>m.id==='salvations'),bap=MET.find(m=>m.id==='baptisms');const P_=periodWeeks(curRange());const Y=periodWeeks('ytd');
+ const camps=campsShown();
+ const pcard=k=>{const p=periodWeeks(k);return `<div class="pcard"><div class="ptop"><b>${k==='month'?'This month':k==='quarter'?'This quarter':'Year to date'}</b><span class="muted small">${esc(p.label)}</span></div>
+  ${[sal,bap].map(m=>{const v=mValue(m,p.cur),pv=mValue(m,p.prev);return `<a class="prow" href="${ddHref(m.id,{back:'milestones',range:k})}" aria-label="${esc(m.label)}, ${esc(p.label)}"><span class="pl">${m.id==='salvations'?'Salvations':'Baptisms'}</span><span class="pv">${v==null?'—':n0(v)}</span><span class="pd">${mDelta(m,v,pv,p.plabel)}</span>${camps.length>1?`<span class="pc">${camps.map(c=>`<i class="dot" style="background:${CAMP_C[c]}"></i>${c} <b>${n0(mValF(m,p.cur,{campus:c})||0)}</b>`).join(' &nbsp; ')}</span>`:''}</a>`}).join('')}</div>`};
+ const pend=rows('milestones').filter(x=>x.followUp==='Pending'&&inScope(x.campus)).sort((a,b)=>a.date<b.date?1:-1);
+ const ed=can('milestones',2);
+ return `${sampleNote([sal,bap])}
+ <div class="synhead"><div><h2 class="serif">Baptisms &amp; Salvations</h2><p class="syn">So far in ${esc(Y.label.slice(0,4))}, <b>${n0(mValue(sal,Y.cur)||0)}</b> people have made a decision for Christ and <b>${n0(mValue(bap,Y.cur)||0)}</b> have been baptized. Select any number to see the names behind it.</p></div>
+  <div class="toolbar">${ed?`<button class="btn primary" data-a="addMilestone">${ico('plus')}Record a decision</button>`:''}</div></div>
+ <div class="secthead"><h3 class="sect">Decisions</h3>${rangeSeg()}</div>
+ <div class="mgrid two">${mCard(sal,P_,0,ddHref('salvations',{back:'milestones'}),{},'Salvations')}${mCard(bap,P_,0,ddHref('baptisms',{back:'milestones'}),{},'Baptisms')}</div>
+ <h3 class="sect">By month, quarter and year</h3>
+ <div class="pgrid">${['month','quarter','ytd'].map(pcard).join('')}</div>
+ <div class="card"><div class="cardhead"><h2>Waiting on follow-up</h2><span class="sub">${pend.length} ${pend.length===1?'person':'people'}</span></div>
+  <div class="list">${pend.slice(0,5).map(x=>`<div class="li"><div class="avatar">${initials(x.name)}</div><div class="grow"><div class="t">${esc(x.name)}</div><div class="s">${x.type==='Baptism'?'Baptized':'Salvation'} · ${fd(x.date)} · ${esc(x.campus)}</div></div>${ed?`<select class="input" style="width:auto;padding:4px 8px" data-c="fu" data-id="${x.id}" id="fu-${x.id}" aria-label="Follow-up for ${esc(x.name)}">${['Pending','Contacted','In class','Connected'].map(s=>`<option ${s===x.followUp?'selected':''}>${s}</option>`).join('')}</select>`:'<span class="pill crit">Pending</span>'}</div>`).join('')||'<p class="muted" style="margin:0">Everyone has been contacted.</p>'}</div>
+  ${pend.length>5?`<p class="small muted" style="margin:8px 0 0">Showing the 5 most recent. Open Salvations or Baptisms above and filter by follow-up to see everyone.</p>`:''}</div>`;
+}
+
+/* calendar lives on its own site */
+const CAL_URL='https://bbc-2027-calendar.netlify.app/';
+function vCalendar(){return `<div class="card" style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><h2>2027 Strategic Calendar</h2><p class="muted" style="margin:0">The church calendar lives on its own site.</p><a class="btn primary" href="${CAL_URL}" target="_blank" rel="noopener">${ico('cal')}Open the calendar</a></div>`}
+
+/* reports, simplified */
+function shortDelta(m,v,p){if(v==null||p==null||(m.type!=='pct'&&!p))return '<span class="d flat">—</span>';const d=m.type==='pct'?v-p:(v-p)/p*100;const c=d>.5?'up':d<-.5?'down':'flat';return `<span class="d ${c}">${d>0?'▲':d<0?'▼':''} ${Math.abs(d).toFixed(1)}${m.type==='pct'?' pts':'%'}</span>`}
 function vReports(){
- const r=curRange(),P_=periodWeeks(r);const sum_=summaryRows(r),wk=weeklyRows(r);const keys=Object.keys(sum_[0]);const wkeys=Object.keys(wk[0]||{});
- return `<div class="toolbar">${rangeSeg()}<span class="spacer" style="flex:1"></span><button class="btn" data-a="printReport">${ico('report')}Print</button><button class="btn primary" data-a="repAll">${ico('download')}Full report (Excel)</button></div>
- ${sampleNote(MET)}
- <div class="card printable"><div class="cardhead"><h2>Ministry summary</h2><span class="sub">${esc(P_.label)} · through ${fd(allWeeks().slice(-1)[0])} · ${esc(scopeLabel())}</span>
-  <div class="toolbar noprint"><button class="btn" data-a="repSum" data-t="xlsx">${ico('download')}Excel</button><button class="btn" data-a="repSum" data-t="csv">${ico('download')}CSV</button></div></div>
-  <div class="tablewrap"><table><thead><tr>${keys.filter(k=>k!=='Sample data'&&k!=='Measure').map((k,i)=>`<th class="${i?'num':''}">${esc(k)}</th>`).join('')}</tr></thead><tbody>
-  ${sum_.map((x,i)=>`<tr class="click" data-a="openMetric" data-id="${MET[i].id}">${keys.filter(k=>k!=='Sample data'&&k!=='Measure').map((k,j)=>`<td class="${j?'num':'name'}">${j===0?`${esc(x[k])}<div class="small muted" style="font-weight:400">${esc(x.Measure)}</div>`:esc(x[k])}${k==='Change'&&x[k]?'':''}</td>`).join('')}</tr>`).join('')}
-  </tbody></table></div></div>
- <div class="card printable"><div class="cardhead"><h2>Week by week</h2><span class="sub">${P_.cur.length} Sundays · ${esc(scopeLabel())}</span>
-  <div class="toolbar noprint"><button class="btn" data-a="repWeek" data-t="xlsx">${ico('download')}Excel</button><button class="btn" data-a="repWeek" data-t="csv">${ico('download')}CSV</button></div></div>
-  <div class="tablewrap"><table><thead><tr>${wkeys.map((k,i)=>`<th class="${i?'num':''}">${esc(k)}</th>`).join('')}</tr></thead><tbody>
-  ${wk.map(o=>`<tr>${wkeys.map((k,i)=>`<td class="${i?'num':''}">${i?(k==='Giving Per Capita'?usd2(o[k]||0):n0(o[k]||0)):fd(o[k])}</td>`).join('')}</tr>`).join('')}
-  </tbody></table></div></div>
- <div class="grid g2 noprint">
-  <div class="card"><div class="cardhead"><h2>Detailed records</h2><span class="sub">Names and details behind each number · ${esc(P_.label)}</span></div>
-   <div class="list">${MET.map(m=>`<div class="li"><div class="grow"><div class="t">${esc(m.label)}</div><div class="s">${esc(m.cols.map(c=>c[0]).join(', '))}</div></div><button class="btn" data-a="repRec" data-id="${m.id}" data-t="xlsx">Excel</button><button class="btn" data-a="repRec" data-id="${m.id}" data-t="csv">CSV</button></div>`).join('')}</div></div>
-  <div class="card"><div class="cardhead"><h2>Bring data in</h2><a class="small" href="#data">Open Import &amp; Export</a></div>
-   <p class="small muted" style="margin-top:0">Upload a CSV or Excel file from Realm, Subsplash, KidCheck, Clearstream or your own sheets. Columns are matched for you, and duplicates are caught before anything is saved.</p>
-   <div class="list">${[['Attendance','Sunday headcounts by campus and service'],['First-time guests','Connect Card and NFC tap exports'],['Baptisms & salvations','One row per person, with Baptism or Salvation'],['New member class','Class roster with sessions attended'],['Small group attendance','One row per person per week'],['Serving log','One row per volunteer per Sunday served'],['NexGen check-ins','KidCheck room counts'],['Giving','Totals by date, campus and fund']].map(([a,b])=>`<div class="li"><span class="stepnum">${ico('upload')}</span><div class="grow"><div class="t">${a}</div><div class="s">${b}</div></div></div>`).join('')}</div>
-   <div class="actions" style="justify-content:flex-start"><a class="btn primary" href="#data" data-a="goImport">${ico('upload')}Import a file</a></div></div>
- </div>`;
+ const r=curRange(),P_=periodWeeks(r),Y=periodWeeks('ytd');const sel=S.repSel||'all';
+ return `<div class="synhead"><div><h2 class="serif">Reports</h2><p class="syn">Through Sunday, <b>${fd(allWeeks().slice(-1)[0])}</b> · ${esc(scopeLabel())}. Select a row to see what’s behind it.</p></div>${rangeSeg()}</div>
+ <div class="card printable"><div class="tablewrap"><table class="rep"><thead><tr><th>Category</th><th class="num">${esc(RANGES[r]||P_.label)}</th><th class="num">Change</th><th class="num">Year to date</th></tr></thead><tbody>
+ ${MET.map(m=>{const v=mValue(m,P_.cur),p=mValue(m,P_.prev),y=mValue(m,Y.cur);return `<tr class="click" data-a="openMetric" data-id="${m.id}"><td><div class="name">${esc(m.label)}</div><div class="small muted">${esc(m.cap)}</div></td><td class="num big">${v==null?'—':m.fmt(v)}</td><td class="num">${shortDelta(m,v,p)}</td><td class="num">${y==null?'—':m.fmt(y)}</td></tr>`}).join('')}
+ </tbody></table></div></div>
+ <div class="card noprint"><div class="cardhead"><h2>Download</h2><span class="sub">${esc(P_.label)} · ${esc(scopeLabel())}</span></div>
+  <div class="toolbar" style="align-items:flex-end"><label class="field" style="flex:1;min-width:240px;max-width:460px">What to download<select class="input" id="repsel" data-c="repsel">
+   <option value="all" ${sel==='all'?'selected':''}>Full report: every category in one Excel file</option><option value="summary" ${sel==='summary'?'selected':''}>Summary table only</option><option value="weekly" ${sel==='weekly'?'selected':''}>Week-by-week totals</option>
+   ${MET.map(m=>`<option value="${m.id}" ${sel===m.id?'selected':''}>${esc(m.label)}: names and details</option>`).join('')}</select></label>
+   <button class="btn primary" data-a="repDl" data-t="xlsx">${ico('download')}Excel</button>${sel!=='all'?`<button class="btn" data-a="repDl" data-t="csv">${ico('download')}CSV</button>`:''}<button class="btn" data-a="printReport">${ico('report')}Print</button></div>
+  <p class="small muted" style="margin:12px 0 0">Need to add numbers? <a href="#data">Import a file</a>.</p></div>`;
 }
 
 /* settings */
@@ -1455,7 +1496,7 @@ function render(){
  if(!can(S.view)){S.view=SECTIONS.find(s=>can(s.id)).id}
  const sec=S.view==='metric'?{group:'Dashboard',label:(MET.find(x=>x.id===(S.dd&&S.dd.id))||{label:'Details'}).label}:SECTIONS.find(s=>s.id===S.view);
  let nav='',g='';SECTIONS.filter(s=>!secHidden(s.id)).forEach(s=>{if(s.group!==g){g=s.group;nav+=`<div class="navgroup">${g}</div>`}
-  nav+=can(s.id)?`<a class="nav ${S.view===s.id||(S.view==='metric'&&s.id==='dashboard')?'on':''}" href="#${s.id}">${ico(s.icon)}${s.label}</a>`:`<span class="nav dim" title="Not included in your role">${ico(s.icon)}${s.label}<span class="lock">${ico('lock')}</span></span>`});
+  nav+=can(s.id)?`<a class="nav ${S.view===s.id||(S.view==='metric'&&s.id===((S.dd&&S.dd.back)||'dashboard'))?'on':''}" href="${s.ext||'#'+s.id}"${s.ext?' target="_blank" rel="noopener"':''}>${ico(s.icon)}${s.label}${s.ext?'<span class="extn" aria-label="opens in a new tab">↗</span>':''}</a>`:`<span class="nav dim" title="Not included in your role">${ico(s.icon)}${s.label}<span class="lock">${ico('lock')}</span></span>`});
  const campusCtl=S.user.campus!=='Both'?`<span class="pill acc">${S.user.campus} Campus only</span>`:`<div class="seg" role="group" aria-label="Campus">${['All','Macon','Byron'].map(c=>`<button class="${S.campus===c?'on':''}" data-a="campus" data-c="${c}">${c==='All'?'Both campuses':c}</button>`).join('')}</div>`;
  root.innerHTML=`<div class="app ${S.navOpen?'navopen':''}">
   <aside class="side"><div class="brand">${MARK}<div><b>Ministry Hub</b><span>Beulahland Bible Church</span></div></div>${nav}
@@ -1481,7 +1522,7 @@ function renderLayer(){
  l.innerHTML=h;const nd=l.querySelector('.drawer');if(nd&&top)nd.scrollTop=top;
 }
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),2800)}
-function route(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('m/')&&MET.some(m=>m.id===h.slice(2))){S.view='metric';ddState(h.slice(2))}else if(VIEWS[h]&&h!=='metric')S.view=h;S.navOpen=false;S.drawer=null;render();window.scrollTo(0,0)}
+function route(){const raw=location.hash.slice(1),h=decodeURIComponent(raw);if(raw.startsWith('m/')){const [id,q]=raw.slice(2).split('?');if(MET.some(m=>m.id===id)){const p=new URLSearchParams(q||'');const f={};p.forEach((v,k)=>{if(k!=='back'&&k!=='range')f[k]=v});S.view='metric';S.dd={id,f,q:'',all:false,back:p.get('back'),range:p.get('range')}}}else if(VIEWS[h]&&h!=='metric')S.view=h;S.navOpen=false;S.drawer=null;render();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 
 /* ---------- modals ---------- */
@@ -1582,7 +1623,8 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-f]');if(!f)return;e.preventDefault();FORMS[f.dataset.f](Object.fromEntries(new FormData(f)))});
 
 Object.assign(A,{
- setRange(el){S.range=el.dataset.r;if(S.dd)S.dd.all=false;render()},
+ setRange(el){S.range=el.dataset.r;if(S.dd){S.dd.all=false;S.dd.range=null}render()},
+ repDl(el){const v=S.repSel||'all',t=el.dataset.t;if(v==='all')return A.repAll();if(v==='summary')return A.repSum(el);if(v==='weekly')return A.repWeek(el);A.repRec({dataset:{id:v,t}})},
  openMetric(el){location.hash='m/'+el.dataset.id},
  ddF(el){const k=el.dataset.k,v=el.dataset.v;if(S.dd.f[k]===v)delete S.dd.f[k];else S.dd.f[k]=v;S.dd.all=false;render()},
  ddClear(){S.dd.f={};S.dd.q='';render()},
@@ -1615,6 +1657,7 @@ const onChange=e=>{const el=e.target;const c=el.dataset&&el.dataset.c;if(!c)retu
  else if(c==='pstatus'){S.pf.status=el.value;render()}
  else if(c==='pteam'){S.pf.team=el.value;render()}
  else if(c==='map'){S.imp.map[el.dataset.i]=el.value;}
+ else if(c==='repsel'){S.repSel=el.value;render()}
  else if(c==='exds'){S.ex.dataset=el.value;S.ex.csv='';render()}
  else if(c==='exrange'){S.ex.range=el.value;S.ex.csv='';render()}
  else if(c==='fu'){const m=DB.milestones.find(x=>x.id===el.dataset.id);m.followUp=el.value;audit('Edited',`${m.name} follow-up → ${m.followUp}`);save()}
@@ -1622,7 +1665,7 @@ const onChange=e=>{const el=e.target;const c=el.dataset&&el.dataset.c;if(!c)retu
  else if(c==='gstage'){const p=DB.people.find(x=>x.id===el.dataset.id);p.stage=el.value;p.stageDate=iso(TODAY);if(p.stage==='Became member')p.status='New Member';audit('Edited',`${p.first} ${p.last} → ${p.stage}`);save();render()}
  else if(c==='cstatus'){const x=DB.care.find(y=>y.id===el.dataset.id);x.status=el.value;audit('Edited care case',`${x.name} → ${x.status}`);save();render()}
  else if(c==='clead'){const x=DB.care.find(y=>y.id===el.dataset.id);x.assigned=el.value;save();render()}
- else if(c==='role'){const u=DB.users.find(x=>x.id===el.dataset.id);u.role=el.value;audit('Changed role',`${u.name} → ${u.role}`);save();if(u.id===S.user.id)S.user=u;render()}
+ else if(c==='role'){const u=DB.users.find(x=>x.id===el.dataset.id);if(u.id===S.user.id){toast('You can’t change your own role. Ask another administrator.');render();return}u.role=el.value;audit('Changed role',`${u.name} → ${u.role}`);save();if(u.id===S.user.id)S.user=u;render()}
  else if(c==='ucamp'){const u=DB.users.find(x=>x.id===el.dataset.id);u.campus=el.value;audit('Changed campus access',`${u.name} → ${u.campus}`);save();render()}
 };
 document.addEventListener('input',onChange);document.addEventListener('change',onChange);
