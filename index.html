@@ -330,6 +330,18 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .extn{margin-left:auto;font-size:.85rem;color:var(--side-muted)}
 table.rep td{padding:12px 10px}
 table.rep td.big{font-family:"New York","Iowan Old Style",Georgia,serif;font-size:1.35rem}
+
+.pgrid3{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.pcardbtn{border:0;text-align:left;cursor:pointer;font:inherit}
+.pcardbtn.on{box-shadow:0 0 0 2px var(--accent),0 6px 18px rgba(76,29,149,.12)}
+.pcardbtn .chev .ico{transform:rotate(90deg);color:var(--muted);width:16px;height:16px}
+.pcardbtn.on .chev .ico{transform:rotate(-90deg);color:var(--accent)}
+.cbar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--fill);gap:2px}
+.cbar i{display:block;height:100%}
+.ppanel{animation:drop .18s ease-out}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.bdrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 24px}
+.bdmini h3{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 4px;font-weight:650}
 /* simplified dashboard */
 .serif{font-family:"New York","Iowan Old Style",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em}
 .samplebox{border:1.5px dashed color-mix(in srgb,var(--warn) 70%,transparent);border-radius:12px;padding:12px 16px;font-size:.9rem;line-height:1.5;background:var(--surface)}
@@ -618,7 +630,7 @@ function audit(action,detail){const d=new Date();DB.audit.unshift({t:`${iso(d)} 
 
 /* ---------- state & permissions ---------- */
 const S={ev:{when:'upcoming',min:'All'},f:{tab:'schedule',range:'14',show:'All',room:'All'},user:null,view:'dashboard',campus:'All',banner:true,login:{step:1,pending:null},g:{tab:'stages',stage:'New guest',q:''},c:{tab:'cases',cat:'All active'},grp:{camp:'c1'},nb:'All',
- pf:{q:'',status:'All',team:'All'},cal:{mode:'Month',y:TODAY.getFullYear(),m:TODAY.getMonth(),q:Math.floor(TODAY.getMonth()/3)},dd:null,range:null,dataTab:'import',accessTab:'staff',
+ pf:{q:'',status:'All',team:'All'},cal:{mode:'Month',y:TODAY.getFullYear(),m:TODAY.getMonth(),q:Math.floor(TODAY.getMonth()/3)},dd:null,range:null,pp:{status:null,f:{},q:'',all:false},dataTab:'import',accessTab:'staff',
  imp:{step:1,source:'realm',dataset:'people',file:'',headers:[],rows:[],map:{},dupMode:'skip'},
  ex:{dataset:'people',range:'all',csv:''},drawer:null,modal:null,navOpen:false};
 {const u=ls.get('bbc-hub-user4');if(u){S.user=DB.users.find(x=>x.id===u)||null}const sc=ls.get('bbc-hub-scale');if(sc){S.scale=sc;document.documentElement.style.setProperty('--scale',sc)}}
@@ -711,26 +723,60 @@ function evRow(e){const d=pd(e.date);return `<div class="li"><div class="datebox
 
 function statusPill(s){const c={Member:'good','New Member':'acc','Regular Attender':'','Returning Guest':'warn','First-Time Guest':'crit'}[s]||'';return `<span class="pill ${c}">${esc(s)}</span>`}
 const campusTag=c=>`<span class="campus"><i class="dot" style="background:${campusColor(c)}"></i>${esc(c)}</span>`;
-function vPeople(){
- const f=S.pf,q=f.q.toLowerCase();
- const rows=DB.people.filter(p=>inScope(p.campus)&&(f.status==='All'||p.status===f.status)&&(f.team==='All'||p.teams.includes(f.team))&&(!q||`${p.first} ${p.last} ${p.email} ${p.phone}`.toLowerCase().includes(q))).sort((a,b)=>(a.last+a.first).localeCompare(b.last+b.first));
- const counts=STATUSES.map(s=>[s,DB.people.filter(p=>p.status===s&&inScope(p.campus)).length]);
- return `
- <div class="kpis">${counts.map(([s,n])=>`<div class="kpi"><span class="l">${s}s</span><span class="v">${n}</span></div>`).join('')}</div>
- <div class="card">
-  <div class="toolbar" style="margin-bottom:14px">
-   <label class="search">${ico('search')}<input class="input" id="pq" data-c="pq" placeholder="Search name, email or phone" value="${esc(f.q)}" aria-label="Search people"></label>
-   <select class="input" id="pstatus" data-c="pstatus" style="width:auto" aria-label="Status"><option>All</option>${STATUSES.map(s=>`<option ${f.status===s?'selected':''}>${s}</option>`).join('')}</select>
-   <select class="input" id="pteam" data-c="pteam" style="width:auto" aria-label="Team"><option value="All">All teams</option>${TEAMS.map(s=>`<option ${f.team===s?'selected':''}>${s}</option>`).join('')}</select>
-   <span class="spacer" style="flex:1"></span>
-   <span class="small muted">${rows.length} people</span>
-   ${can('people',2)?`<button class="btn primary" data-a="addPerson">${ico('plus')}Add person</button>`:''}
-  </div>
-  <div class="tablewrap"><table><thead><tr><th>Name</th><th>Status</th><th>Campus</th><th>Contact</th><th>Serving</th><th>First visit</th><th>Last attended</th><th>Source</th></tr></thead><tbody>
-  ${rows.map(p=>`<tr class="click" data-a="openPerson" data-id="${p.id}"><td class="name">${esc(p.first)} ${esc(p.last)}</td><td>${statusPill(p.status)}</td><td>${campusTag(p.campus)}</td><td class="muted small">${esc(p.email)}<br>${esc(p.phone)}</td><td class="small">${p.teams.length?esc(p.teams.join(', ')):'<span class="muted">—</span>'}</td><td class="tnum">${fd(p.firstVisit)}</td><td class="tnum">${fd(p.lastAttended)}</td><td><span class="pill">${esc(p.source)}</span></td></tr>`).join('')||'<tr><td colspan="8" class="muted">No one matches these filters.</td></tr>'}
-  </tbody></table></div>
- </div>`;
+
+/* people: summary cards by status, each opening a dropdown list */
+const P_CARDS=[
+ ['All','All People','Everyone in the hub'],
+ ['Member','Members','Active members'],
+ ['New Member','New Members','Joined recently'],
+ ['Regular Attender','Regular Attenders','Attend but haven’t joined'],
+ ['Returning Guest','Returning Guests','Came back after a first visit'],
+ ['First-Time Guest','First-Time Guests','Visited once so far'],
+];
+const P_FEM=new Set(['Angela','Keisha','Tiffany','Monique','Latoya','Crystal','Erica','Shanice','Courtney','Jasmine','Ebony','Nicole','Danielle','Whitney','Brianna','Patrice','Renee','Tamara','Alexis','Imani','Maria','Vanessa']);
+const pGender=p=>p.gender||(P_FEM.has(p.first)?'Female':p.source==='Sample'?'Male':'Not given');
+const pAge=p=>{if(p.ageGroup)return p.ageGroup;if(p.source!=='Sample')return 'Not given';let h=0;for(const c of p.first+p.last)h=(h*31+c.charCodeAt(0))>>>0;return AGES[2+h%4]};
+const P_DIM=[{k:'campus',label:'Campus',get:p=>p.campus},{k:'gender',label:'Gender',get:pGender},{k:'age',label:'Age group',get:pAge},{k:'team',label:'Serving',get:p=>p.teams.length?'On a team':'Not serving yet'}];
+function pList(st){return DB.people.filter(p=>inScope(p.campus)&&(st==='All'||p.status===st))}
+function pCard([st,label,desc]){
+ const ps=pList(st);const camps=campsShown();const on=S.pp.status===st;
+ const fem=ps.filter(p=>pGender(p)==='Female').length,mal=ps.filter(p=>pGender(p)==='Male').length;const serving=ps.filter(p=>p.teams.length).length;
+ const recent=ps.filter(p=>p.firstVisit&&daysBetween(p.firstVisit,iso(TODAY))<=90).length;
+ const extra=st==='Member'||st==='Regular Attender'||st==='All'?`Serving on a team <b>${ps.length?Math.round(serving/ps.length*100):0}%</b>`:st==='New Member'?`Joined in ${TODAY.getFullYear()} <b>${ps.filter(p=>p.firstVisit&&p.firstVisit>=YSTART).length}</b>`:st==='First-Time Guest'?`Visited in the last 90 days <b>${recent}</b>`:`In follow-up <b>${ps.filter(p=>p.stage&&p.stage!=='Became member').length}</b>`;
+ const bar=camps.length>1&&ps.length?`<div class="cbar">${camps.map(c=>{const n=ps.filter(p=>p.campus===c).length;return `<i style="width:${n/ps.length*100}%;background:${CAMP_C[c]}" data-tip="${esc(tipHTML(label,[[c,CAMP_C[c],n0(n)]]))}"></i>`}).join('')}</div><div class="splg">${camps.map(c=>`<span><i class="dot" style="background:${CAMP_C[c]}"></i>${c} <b style="color:var(--fg)">${ps.filter(p=>p.campus===c).length}</b></span>`).join('')}</div>`:'';
+ return `<button class="mcard pcardbtn ${on?'on':''} ${st==='All'?'allc':''}" data-a="ppOpen" data-s="${esc(st)}" aria-expanded="${on}">
+  <div class="mtop"><span>${esc(label)}</span><span class="chev">${ico(on?'chevL':'chevR')}</span></div>
+  <div class="mval">${n0(ps.length)}</div><div class="mcap">${esc(desc)} · ${esc(scopeLabel())}</div>
+  <div class="mext">Women <b>${fem}</b> · Men <b>${mal}</b></div><div class="mext">${extra}</div>
+  <div class="msp">${bar}</div></button>`;
 }
+function pPanel(){
+ const st=S.pp.status;const card=P_CARDS.find(c=>c[0]===st);const base=pList(st);const fl=Object.entries(S.pp.f);
+ const dim=k=>P_DIM.find(d=>d.k===k);const apply=(rs,ex)=>rs.filter(p=>fl.every(([k,v])=>k===ex||dim(k).get(p)===v));
+ const q=S.pp.q.trim().toLowerCase();const list=apply(base).filter(p=>!q||`${p.first} ${p.last} ${p.email} ${p.phone} ${p.teams.join(' ')}`.toLowerCase().includes(q)).sort((a,b)=>(a.last+a.first).localeCompare(b.last+b.first));
+ const bd=P_DIM.map(d=>{const g={};apply(base,d.k).forEach(p=>{const k=d.get(p);g[k]=(g[k]||0)+1});const items=Object.entries(g).sort((a,b)=>b[1]-a[1]);const max=Math.max(1,...items.map(i=>i[1]));const sel=S.pp.f[d.k];
+  return `<div class="bdmini"><h3>${esc(d.label)}</h3>${items.map(([k,n])=>`<button class="hrow ${sel===k?'on':''}" data-a="ppF" data-k="${d.k}" data-v="${esc(k)}" aria-pressed="${sel===k}"><span class="hl">${esc(k)}</span><span class="bar"><i style="width:${n/max*100}%"></i></span><span class="hv tnum">${n}</span></button>`).join('')}</div>`}).join('');
+ const chips=fl.map(([k,v])=>`<button class="chip" data-a="ppF" data-k="${k}" data-v="${esc(v)}">${esc(dim(k).label)}: ${esc(v)} ${ico('x')}</button>`).join('');
+ return `<div class="card ppanel" id="ppanel">
+  <div class="cardhead"><h2>${esc(card[1])} <span class="muted" style="font-weight:500">· ${n0(list.length)}${fl.length||q?` of ${n0(base.length)}`:''}</span></h2>
+   <div class="toolbar"><button class="btn" data-a="ppExport" data-t="xlsx">${ico('download')}Excel</button><button class="btn" data-a="ppExport" data-t="csv">${ico('download')}CSV</button>${can('people',2)?`<button class="btn primary" data-a="addPerson">${ico('plus')}Add person</button>`:''}<button class="iconbtn" data-a="ppClose" aria-label="Close list">${ico('x')}</button></div></div>
+  <div class="bdrow">${bd}</div>
+  <div class="toolbar" style="margin:14px 0 10px"><label class="search">${ico('search')}<input class="input" id="ppq" data-c="ppq" placeholder="Search name, phone, email or team" value="${esc(S.pp.q)}" aria-label="Search people"></label>${chips}${fl.length?'<button class="btn ghost" data-a="ppClear">Clear filters</button>':'<span class="small muted">Select any bar above to narrow the list.</span>'}</div>
+  <div class="tablewrap"><table><thead><tr><th>Name</th>${st==='All'?'<th>Status</th>':''}<th>Campus</th><th>Gender</th><th>Phone</th><th>Email</th><th>Serving</th><th>First visit</th></tr></thead><tbody>
+  ${list.slice(0,S.pp.all?list.length:150).map(p=>`<tr class="click" data-a="openPerson" data-id="${p.id}"><td class="name">${esc(p.first)} ${esc(p.last)}</td>${st==='All'?`<td>${statusPill(p.status)}</td>`:''}<td>${campusTag(p.campus)}</td><td>${esc(pGender(p))}</td><td class="muted">${esc(p.phone)}</td><td class="muted small">${esc(p.email)}</td><td class="small">${p.teams.length?esc(p.teams.join(', ')):'<span class="muted">—</span>'}</td><td class="tnum">${fd(p.firstVisit)}</td></tr>`).join('')||`<tr><td colspan="8" class="muted">No one matches.</td></tr>`}
+  </tbody></table></div>
+  ${!S.pp.all&&list.length>150?`<div class="actions" style="justify-content:flex-start"><button class="btn" data-a="ppAll">Show all ${list.length}</button></div>`:''}
+  <p class="small muted" style="margin:10px 0 0">Select a name to open their full record.</p></div>`;
+}
+function pRowsForExport(){const st=S.pp.status;const fl=Object.entries(S.pp.f);const dim=k=>P_DIM.find(d=>d.k===k);const q=S.pp.q.trim().toLowerCase();
+ return pList(st).filter(p=>fl.every(([k,v])=>dim(k).get(p)===v)).filter(p=>!q||`${p.first} ${p.last} ${p.email} ${p.phone} ${p.teams.join(' ')}`.toLowerCase().includes(q)).map(p=>({First:p.first,Last:p.last,Status:p.status,Campus:p.campus,Gender:pGender(p),'Age group':pAge(p),Phone:p.phone,Email:p.email,Serving:p.teams.join('; '),'First visit':p.firstVisit||''}))}
+function vPeople(){
+ const all=pList('All');const by=s=>all.filter(p=>p.status===s).length;
+ return `<div class="synhead"><div><h2 class="serif">People</h2><p class="syn"><b>${n0(all.length)}</b> people across ${esc(scopeLabel().toLowerCase())}: <b>${by('Member')}</b> members, <b>${by('New Member')}</b> new members, <b>${by('Regular Attender')}</b> regular attenders and <b>${by('Returning Guest')+by('First-Time Guest')}</b> guests. Select a card to open the list.</p></div>${can('people',2)?`<button class="btn primary" data-a="addPerson">${ico('plus')}Add person</button>`:''}</div>
+ <div class="mgrid pgrid3">${P_CARDS.map(pCard).join('')}</div>
+ ${S.pp.status?pPanel():''}`;
+}
+
 function tl(items){return items.length?`<div class="timeline">${items.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0).map(i=>`<div class="tl" style="--tc:${i.c||'var(--accent)'}"><div class="small muted">${fd(i.d)}${i.t?' · '+esc(i.t):''}</div><div><b>${esc(i.title)}</b>${i.by?` <span class="muted small">by ${esc(i.by)}</span>`:''}</div>${i.note?`<div class="small">${esc(i.note)}</div>`:''}</div>`).join('')}</div>`:'<p class="muted small">Nothing logged yet.</p>'}
 const lastFU=(pid,kind)=>DB.followups.filter(f=>f.personId===pid&&f.kind===kind).sort((a,b)=>a.date<b.date?1:-1)[0];
 const welcomeFor=pid=>DB.texts.filter(t=>t.personId===pid&&t.auto).sort((a,b)=>a.date<b.date?1:-1)[0];
@@ -1628,6 +1674,11 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-f]');if(!f)return;e.preventDefault();FORMS[f.dataset.f](Object.fromEntries(new FormData(f)))});
 
 Object.assign(A,{
+ ppOpen(el){const st=el.dataset.s;S.pp=S.pp.status===st?{status:null,f:{},q:'',all:false}:{status:st,f:{},q:'',all:false};render();if(S.pp.status)setTimeout(()=>{const p=$('#ppanel');p&&p.scrollIntoView({behavior:'smooth',block:'start'})},30)},
+ ppClose(){S.pp={status:null,f:{},q:'',all:false};render()},
+ ppF(el){const k=el.dataset.k,v=el.dataset.v;if(S.pp.f[k]===v)delete S.pp.f[k];else S.pp.f[k]=v;render()},
+ ppClear(){S.pp.f={};S.pp.q='';render()},ppAll(){S.pp.all=true;render()},
+ ppExport(el){const r=pRowsForExport();const n=fname((P_CARDS.find(c=>c[0]===S.pp.status)||['','People'])[1]);audit('Exported',`People · ${r.length} rows`);el.dataset.t==='csv'?dlCSV(n,r):dlXLSX(n,{People:r})},
  setRange(el){S.range=el.dataset.r;if(S.dd){S.dd.all=false;S.dd.range=null}render()},
  repDl(el){const v=S.repSel||'all',t=el.dataset.t;if(v==='all')return A.repAll();if(v==='summary')return A.repSum(el);if(v==='weekly')return A.repWeek(el);A.repRec({dataset:{id:v,t}})},
  openMetric(el){location.hash='m/'+el.dataset.id},
@@ -1652,6 +1703,7 @@ Object.assign(A,{
 
 const onChange=e=>{const el=e.target;const c=el.dataset&&el.dataset.c;if(!c)return;
  if(c==='pq'){if(e.type==='input'){S.pf.q=el.value;render()}}
+ else if(c==='ppq'){if(e.type==='input'){S.pp.q=el.value;render()}}
  else if(c==='ddq'){if(e.type==='input'){S.dd.q=el.value;S.dd.all=false;render()}}
  else if(c==='gq'){if(e.type==='input'){S.g.q=el.value;render()}}
  else if(e.type!=='change'&&true)return;
