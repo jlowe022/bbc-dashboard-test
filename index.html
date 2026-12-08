@@ -1347,6 +1347,8 @@ function vMetric(){
  const weeks=allWeeks().slice(-52);let chart='';const camps=S.dd.f.campus?[S.dd.f.campus]:campsShown();const multi=camps.length>1;
  if(m.id==='nmc'){const all=apply(rows('nmClass').filter(r=>r.status!=='In progress'&&inScope(r.campus)));const c={};all.forEach(r=>{(c[r.start]=c[r.start]||[]).push(r)});const ks=Object.keys(c).sort().slice(-12);
   chart=ks.length?barChart({labels:ks.map(k=>MON[pd(k).getMonth()]),tips:ks.map(k=>c[k][0].cohort),groups:camps.map(cc=>({name:multi?cc+' Campus':'Finished the class',color:multi?CAMP_C[cc]:'var(--accent)',values:ks.map(k=>m.calc(c[k].filter(r=>r.campus===cc))??0)})),fmt:v=>Math.round(v)+'%',tipFmt:pct1,max:100}):''}
+ else if(MONTHLY.includes(m.id)){const ms=lastMonths(12);const series=camps.map(cc=>({name:multi?cc+' Campus':m.label,color:multi?CAMP_C[cc]:'var(--accent)',values:ms.map(x=>apply(mRows(m,[x.a,x.b])).filter(r=>r.campus===cc).length)}));
+  chart=lineChart({series,labels:ms.map(x=>x.short),tips:ms.map(x=>x.long),every:1,total:true})}
  else{const series=camps.map(cc=>({name:multi?cc+' Campus':m.label,color:multi?CAMP_C[cc]:'var(--accent)',values:weeks.map(d=>{const r=apply(mRows(m,span([d]))).filter(x=>x.campus===cc);return mCalc(m,r,[d],{...S.dd.f,campus:cc})??0})}));
   chart=!multi&&m.type==='count'?barChart({labels:weeks.map(d=>{const x=pd(d);return x.getDate()<=7?MON[x.getMonth()]:''}),tips:weeks.map(d=>'Week of '+fd(d)),groups:series}):lineChart({series,labels:weeks.map(fds),tips:weeks.map(d=>'Week of '+fd(d)),every:6,total:m.type==='count'||m.type==='avg',fmt:m.fmt===usd2?(v=>'$'+v.toFixed(0)):n0,tipFmt:m.fmt})}
  // breakdowns
@@ -1367,7 +1369,7 @@ function vMetric(){
    <div class="mdel">${filtered?`<span class="d flat">Filtered from ${full==null?'—':m.fmt(full)} overall</span>`:mDelta(m,val,prev,P_.plabel)}</div></div>
   ${m.note?`<div class="note">${esc(m.note)}</div>`:''}
  </div>
- <div class="card"><div class="cardhead"><h2>${m.id==='nmc'?'Completion by class':'Week by week'}</h2><span class="sub">${m.id==='nmc'?'Last 12 classes':'Last 52 weeks'}${multi?' · Macon and Byron':''}${filtered?' · filters applied':''} · hover for numbers</span></div>${chart}</div>
+ <div class="card"><div class="cardhead"><h2>${m.id==='nmc'?'Completion by class':MONTHLY.includes(m.id)?'Month by month':'Week by week'}</h2><span class="sub">${m.id==='nmc'?'Last 12 classes':MONTHLY.includes(m.id)?'Last 12 months':'Last 52 weeks'}${multi?' · Macon and Byron':''}${filtered?' · filters applied':''} · hover for numbers</span></div>${chart}</div>
  <div class="bdgrid">${bd}</div>
  <div class="card" id="records"><div class="cardhead"><h2>${m.table?'People':'Records'} <span class="muted" style="font-weight:500">· ${n0(t.length)}</span></h2>
   <div class="toolbar"><button class="btn" data-a="ddExport" data-t="xlsx">${ico('download')}Excel</button><button class="btn" data-a="ddExport" data-t="csv">${ico('download')}CSV</button></div></div>
@@ -1398,9 +1400,12 @@ const campsShown=()=>S.user.campus!=='Both'?[S.user.campus]:S.campus==='All'?['M
 function mRowsF(m,sp,f){return mRows(m,sp).filter(r=>Object.entries(f||{}).every(([k,v])=>{if(v==null||v==='')return true;if(k==='campus')return r.campus===v;const d=m.dims.find(x=>x.k===k);return d?dimGet(d,r)===v:String(r[k])===v}))}
 function mValF(m,ws,f){return ws.length?mCalc(m,mRowsF(m,span(ws),f),ws,f||{}):null}
 const ddHref=(id,o={})=>{const q=new URLSearchParams(Object.entries(o).filter(([,v])=>v!=null&&v!=='')).toString();return '#m/'+id+(q?'?'+q:'')};
+const MONTHLY=['baptisms','salvations'];
+function lastMonths(n=12){const l=pd(allWeeks().slice(-1)[0]);const out=[];for(let i=n-1;i>=0;i--){const a=new Date(l.getFullYear(),l.getMonth()-i,1),b=new Date(l.getFullYear(),l.getMonth()-i+1,0);out.push({k:iso(a).slice(0,7),a:iso(a),b:iso(b),short:MON[a.getMonth()],long:`${MONTHS[a.getMonth()]} ${a.getFullYear()}`})}return out}
 function sparkSeries(m,f={}){const camps=f.campus?[f.campus]:campsShown();
  if(m.id==='nmc'){const all=rows('nmClass').filter(r=>r.status!=='In progress'&&inScope(r.campus));const c={};all.forEach(r=>{(c[r.start]=c[r.start]||[]).push(r)});const ks=Object.keys(c).sort().slice(-12);
   return {labels:ks.map(k=>c[k][0].cohort||fd(k)),series:camps.map(cc=>({name:cc,color:camps.length>1?CAMP_C[cc]:'var(--accent)',values:ks.map(k=>m.calc(c[k].filter(r=>r.campus===cc))??0)}))}}
+ if(MONTHLY.includes(m.id)){const ms=lastMonths(12);return {labels:ms.map(x=>x.long),series:camps.map(c=>({name:c,color:camps.length>1?CAMP_C[c]:'var(--accent)',values:ms.map(x=>mRowsF(m,[x.a,x.b],{...f,campus:c}).length)}))}}
  const ws=allWeeks().slice(-13);return {labels:ws.map(fd),series:camps.map(c=>({name:c,color:camps.length>1?CAMP_C[c]:'var(--accent)',values:ws.map(d=>mValF(m,[d],{...f,campus:c})??0)}))}}
 function spark(sd,kind,fmt,summable){const {series,labels}=sd;const W=300,H=58,n=labels.length;if(!n||!series.length)return '';
  const k=series.length>1?'line':kind;const all=series.flatMap(s=>s.values);const max=Math.max(...all),min=k==='line'?Math.min(...all):0;const rng=(max-min)||1;
