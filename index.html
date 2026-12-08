@@ -1,0 +1,1247 @@
+<!doctype html><html><head>
+<meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Beulahland Ministry Hub</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+/* Layout: iOS-style grouped app — left sidebar of sections, top bar with campus switch, white inset cards on a soft grey ground (matches the 2027 Strategic Calendar). */
+:root{
+  --bg:#f3f1f7; --surface:#ffffff; --surface-2:#f8f6fb; --fill:rgba(118,118,128,.12); --line:rgba(60,60,67,.13);
+  --fg:#1c1c1e; --muted:#6a6a73; --faint:#9a9aa3;
+  --accent:#4c1d95; --accent-soft:rgba(76,29,149,.10); --on-accent:#ffffff;
+  --side:#0c0a12; --side-fg:#f4f2f8; --side-muted:rgba(244,242,248,.55); --side-fill:rgba(255,255,255,.08); --side-on:#6d28d9;
+  --macon:#4c1d95; --byron:#c26a16;
+  --good:#1e8a4c; --good-soft:rgba(30,138,76,.12); --warn:#a86400; --warn-soft:rgba(178,107,0,.13); --crit:#c33a2f; --crit-soft:rgba(195,58,47,.11);
+  --c-worship:#2563c9; --c-family:#c26a16; --c-connect:#0e7c86; --c-youth:#d1356f; --c-kids:#2e9e58; --c-outreach:#6b8a1a; --c-men:#4a5a78; --c-women:#a6447f; --c-staff:#6a6a73; --c-vol:#a37d10;
+  --shadow:0 0 0 .5px var(--line),0 1px 3px rgba(0,0,0,.04);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --r:14px; --scale:1;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#000000; --surface:#17151c; --surface-2:#211e28; --fill:rgba(118,118,128,.24); --line:rgba(84,84,88,.55);
+  --fg:#f2f2f7; --muted:#a3a3ab; --faint:#74747c; --accent:#8b5cf6; --accent-soft:rgba(139,92,246,.18); --on-accent:#ffffff;
+  --side:#0c0a12; --side-fg:#f4f2f8; --side-muted:rgba(244,242,248,.55); --side-fill:rgba(255,255,255,.08); --side-on:#6d28d9;
+  --macon:#a78bfa; --byron:#f0a14f; --good:#4cc47f; --good-soft:rgba(76,196,127,.15); --warn:#f0b14a; --warn-soft:rgba(240,177,74,.15); --crit:#ff6b5e; --crit-soft:rgba(255,107,94,.14);
+  --c-worship:#6b9cff; --c-family:#f0a14f; --c-connect:#3cc4cc; --c-youth:#ff6fa3; --c-kids:#5fd08a; --c-outreach:#b5cf4a; --c-men:#9aa8c6; --c-women:#e07dbc; --c-staff:#a3a3ab; --c-vol:#e0bb4a;
+  --shadow:0 0 0 .5px var(--line); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#000000; --surface:#17151c; --surface-2:#211e28; --fill:rgba(118,118,128,.24); --line:rgba(84,84,88,.55);
+  --fg:#f2f2f7; --muted:#a3a3ab; --faint:#74747c; --accent:#8b5cf6; --accent-soft:rgba(139,92,246,.18); --on-accent:#ffffff;
+  --side:#0c0a12; --side-fg:#f4f2f8; --side-muted:rgba(244,242,248,.55); --side-fill:rgba(255,255,255,.08); --side-on:#6d28d9;
+  --macon:#a78bfa; --byron:#f0a14f; --good:#4cc47f; --good-soft:rgba(76,196,127,.15); --warn:#f0b14a; --warn-soft:rgba(240,177,74,.15); --crit:#ff6b5e; --crit-soft:rgba(255,107,94,.14);
+  --c-worship:#6b9cff; --c-family:#f0a14f; --c-connect:#3cc4cc; --c-youth:#ff6fa3; --c-kids:#5fd08a; --c-outreach:#b5cf4a; --c-men:#9aa8c6; --c-women:#e07dbc; --c-staff:#a3a3ab; --c-vol:#e0bb4a;
+  --shadow:0 0 0 .5px var(--line); color-scheme:dark }
+html{font-size:calc(14px * var(--scale))}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:1rem;line-height:1.45;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent);text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.tnum{font-variant-numeric:tabular-nums}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* app shell */
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--side);color:var(--side-fg);border-right:.5px solid var(--line);display:flex;flex-direction:column;padding:18px 12px;gap:4px;padding-top:max(18px,env(safe-area-inset-top,0px))}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 14px}
+.mark{width:36px;height:36px;border-radius:10px;background:var(--side-on);display:grid;place-items:center;flex:none}
+.mark img{width:62%;height:62%;object-fit:contain;display:block}
+.side .avatar{background:var(--side-fill);color:var(--side-fg)}
+.side .muted{color:var(--side-muted)}
+.side .btn.ghost{color:#c4b5fd}
+.brand b{display:block;font:650 .98rem/1.15 var(--font-display);letter-spacing:-.01em}
+.brand span{font-size:.75rem;color:var(--side-muted)}
+.navgroup{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--side-muted);padding:14px 10px 4px;font-weight:600}
+.nav{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;color:var(--side-fg);font-size:.93rem}
+.nav:hover{background:var(--side-fill)}
+.nav.on{background:var(--side-on);color:#fff}
+.nav .lock{margin-left:auto;font-size:.7rem;color:var(--side-muted)}
+.nav.dim{opacity:.45}
+.side .foot{margin-top:auto;padding:12px 8px 4px;border-top:.5px solid var(--side-fill);display:flex;gap:10px;align-items:center;font-size:.82rem}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:650;font-size:.78rem;flex:none}
+.main{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border-bottom:.5px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:12px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.top h1{font:700 1.45rem/1.2 var(--font-display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.top .eyebrow{font-size:.75rem;color:var(--muted);display:block;font-weight:500}
+.top .spacer{flex:1}
+.menubtn{display:none}
+.view{padding-block:22px 48px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px;max-width:1320px;width:100%}
+.banner{margin:14px max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px));display:flex;gap:10px;align-items:center;background:var(--accent-soft);color:var(--fg);border-radius:12px;padding:10px 14px;font-size:.86rem}
+.banner .x{margin-left:auto}
+
+/* controls */
+.seg{display:inline-flex;background:var(--fill);border-radius:9px;padding:2px;gap:2px}
+.seg button{border:0;background:transparent;padding:5px 12px;border-radius:7px;font-size:.85rem;font-weight:500;cursor:pointer;color:var(--fg);white-space:nowrap}
+.seg button.on{background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px var(--line)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:9px;padding:7px 13px;font-size:.88rem;font-weight:550;cursor:pointer;background:var(--fill);color:var(--fg);white-space:nowrap}
+.btn:hover{filter:brightness(.97)}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.ghost{background:transparent;color:var(--accent);padding-inline:8px}
+.btn.danger{background:var(--crit-soft);color:var(--crit)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn .ico{width:16px;height:16px}
+.iconbtn{border:0;background:var(--fill);width:32px;height:32px;border-radius:9px;display:grid;place-items:center;cursor:pointer;color:var(--fg)}
+.field{display:flex;flex-direction:column;gap:5px;font-size:.8rem;color:var(--muted);font-weight:500;min-width:0}
+.input,select.input,textarea.input{background:var(--surface);border:.5px solid var(--line);box-shadow:inset 0 0 0 .5px var(--line);border-radius:9px;padding:8px 10px;font-size:.92rem;color:var(--fg);width:100%;min-width:0}
+textarea.input{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;line-height:1.5}
+.search{position:relative;flex:1;min-width:180px;max-width:340px}
+.search .ico{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--faint);width:16px;height:16px}
+.search input{padding-left:32px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* cards */
+.card{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;min-width:0}
+.card h2{font:650 1.02rem/1.3 var(--font-display);margin:0;letter-spacing:-.01em}
+.card .sub{font-size:.8rem;color:var(--muted)}
+.cardhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g-main{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.kpi .l{font-size:.78rem;color:var(--muted);font-weight:500}
+.kpi .v{font:700 1.6rem/1.15 var(--font-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:.76rem;font-variant-numeric:tabular-nums}
+.up{color:var(--good)} .down{color:var(--crit)} .flat{color:var(--muted)}
+.locked{display:flex;align-items:center;gap:8px;color:var(--faint);font-size:.82rem}
+
+/* tables */
+.tablewrap{overflow-x:auto;margin:0 -18px;padding:0 18px}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{text-align:left;font-weight:550;font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:8px 10px;border-bottom:.5px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:.5px solid var(--line);vertical-align:middle;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr.click{cursor:pointer}
+tbody tr.click:hover{background:var(--surface-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.name{font-weight:550}
+.muted{color:var(--muted)}
+.small{font-size:.8rem}
+
+/* pills */
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--fill);color:var(--fg);white-space:nowrap}
+.pill.good{background:var(--good-soft);color:var(--good)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.crit{background:var(--crit-soft);color:var(--crit)}
+.pill.acc{background:var(--accent-soft);color:var(--accent)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.campus{display:inline-flex;align-items:center;gap:6px;font-size:.84rem}
+.bar{height:6px;border-radius:3px;background:var(--fill);overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+
+/* lists */
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:.5px solid var(--line);min-width:0}
+.li:last-child{border-bottom:0}
+.li .grow{flex:1;min-width:0}
+.li .t{font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li .s{font-size:.8rem;color:var(--muted)}
+.datebox{width:42px;flex:none;text-align:center;border-radius:9px;background:var(--surface-2);box-shadow:0 0 0 .5px var(--line);padding:4px 0}
+.datebox b{display:block;font-size:1.05rem;line-height:1.1}
+.datebox span{font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;color:var(--crit);font-weight:700}
+
+/* kanban */
+.kanban{display:grid;grid-template-columns:repeat(5,minmax(210px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--fill);border-radius:var(--r);padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.col h3{font-size:.82rem;margin:2px 4px 4px;display:flex;justify-content:space-between;font-weight:650}
+.kc{background:var(--surface);border-radius:11px;box-shadow:var(--shadow);padding:10px 11px;display:flex;flex-direction:column;gap:6px}
+.kc .row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.kc .mv{display:flex;gap:4px}
+.kc .mv button{border:0;background:var(--fill);border-radius:6px;width:26px;height:24px;cursor:pointer;display:grid;place-items:center;color:var(--fg)}
+
+/* calendar */
+.calhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.calhead h2{font:700 1.3rem/1.2 var(--font-display);margin:0 6px 0 0;min-width:170px}
+.month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-radius:var(--r);overflow:hidden;background:var(--line);gap:.5px;box-shadow:var(--shadow)}
+.month .dow{background:var(--surface-2);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:6px 8px;font-weight:600}
+.month .day{background:var(--surface);min-height:104px;padding:6px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.month .day.out{background:var(--surface-2);color:var(--faint)}
+.month .num{font-size:.8rem;font-weight:600;width:24px;height:24px;display:grid;place-items:center;border-radius:50%}
+.month .today .num{background:var(--crit);color:#fff}
+.ev{font-size:.72rem;line-height:1.25;padding:2px 6px;border-radius:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-left:3px solid currentColor;background:var(--surface-2);color:var(--fg)}
+.ev span{color:var(--fg)}
+.years{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.mini{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:12px}
+.mini h4{margin:0 0 8px;font-size:.88rem;color:var(--crit);font-weight:650}
+.mini .mg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:.7rem;text-align:center}
+.mini .mg div{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:6px;position:relative;max-width:100%}
+.mini .mg .h{color:var(--faint);font-weight:600;aspect-ratio:auto;padding-bottom:2px}
+.mini .mg .has{font-weight:700}
+.mini .mg .has::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--ev,var(--accent));position:absolute;bottom:2px}
+.mini .mg .td{background:var(--crit);color:#fff}
+.qlist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+
+/* charts */
+.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-size:11px;font-family:var(--font)}
+.chart .grid line{stroke:var(--line)}
+.hbar{display:grid;grid-template-columns:minmax(90px,140px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.86rem;padding:6px 0}
+
+/* import */
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.steps span{font-size:.78rem;padding:4px 10px;border-radius:999px;background:var(--fill);color:var(--muted);font-weight:550}
+.steps span.on{background:var(--accent);color:var(--on-accent)}
+.steps span.done{background:var(--accent-soft);color:var(--accent)}
+.sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.src{border:0;text-align:left;background:var(--surface-2);box-shadow:0 0 0 .5px var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:3px;color:var(--fg)}
+.src b{font-size:.95rem}
+.src span{font-size:.78rem;color:var(--muted)}
+.src.on{box-shadow:0 0 0 2px var(--accent);background:var(--accent-soft)}
+.drop{border:1.5px dashed var(--line);border-radius:12px;padding:26px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;color:var(--muted)}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.note{font-size:.82rem;color:var(--muted);background:var(--surface-2);border-radius:10px;padding:10px 12px;box-shadow:0 0 0 .5px var(--line)}
+.checklist{display:flex;flex-direction:column;gap:2px;counter-reset:s}
+.checklist .li{align-items:flex-start}
+.stepnum{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:.78rem;font-weight:700;display:grid;place-items:center;flex:none}
+
+/* matrix */
+.matrix td,.matrix th{text-align:center}
+.matrix td:first-child,.matrix th:first-child{text-align:left}
+.lvl{border:0;cursor:pointer;font-size:.72rem;font-weight:650;border-radius:6px;padding:3px 8px;min-width:62px}
+.l0{background:var(--fill);color:var(--faint)}
+.l1{background:var(--accent-soft);color:var(--accent)}
+.l2{background:var(--good-soft);color:var(--good)}
+.l3{background:var(--warn-soft);color:var(--warn)}
+.toggle{width:44px;height:26px;border-radius:13px;background:var(--fill);border:0;position:relative;cursor:pointer;flex:none}
+.toggle::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .18s}
+.toggle.on{background:var(--good)}
+.toggle.on::after{left:20px}
+
+/* modal, drawer, toast */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.32);z-index:30}
+.modal{position:fixed;z-index:31;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 32px));max-height:calc(100% - 48px);overflow:auto;background:var(--surface);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.3);padding:20px}
+.modal h2{margin:0 0 14px;font:700 1.15rem/1.3 var(--font-display)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form .full{grid-column:1/-1}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.drawer{position:fixed;z-index:31;top:0;right:0;bottom:0;width:min(470px,100%);background:var(--surface);box-shadow:-10px 0 40px rgba(0,0,0,.2);overflow:auto;padding:22px 20px;padding-top:max(22px,env(safe-area-inset-top,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 12px;font-size:.88rem}
+.kv dt{color:var(--muted)} .kv dd{margin:0;overflow-wrap:anywhere}
+.toasts{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;align-items:center;width:max-content;max-width:calc(100% - 32px)}
+.toast{background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:.88rem;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 0%,rgba(109,40,217,.45),transparent 60%),var(--side);padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.lcard{width:min(440px,100%);background:var(--surface);border-radius:20px;box-shadow:var(--shadow),0 10px 40px rgba(0,0,0,.06);padding:28px;display:flex;flex-direction:column;gap:14px}
+.lcard h1{font:700 1.5rem/1.2 var(--font-display);margin:0;letter-spacing:-.02em}
+.demo{display:flex;flex-direction:column;border-radius:12px;box-shadow:0 0 0 .5px var(--line);overflow:hidden}
+.demo button{border:0;background:var(--surface);display:flex;align-items:center;gap:10px;padding:9px 12px;cursor:pointer;text-align:left;border-bottom:.5px solid var(--line);color:var(--fg)}
+.demo button:last-child{border-bottom:0}
+.demo button:hover{background:var(--surface-2)}
+.demo .r{margin-left:auto;font-size:.74rem;color:var(--muted)}
+.code{letter-spacing:.5em;text-align:center;font-size:1.3rem;font-variant-numeric:tabular-nums}
+
+.seg{flex-wrap:wrap}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.tile{border:0;text-align:left;background:var(--surface);box-shadow:var(--shadow);border-radius:var(--r);padding:13px 15px;cursor:pointer;display:flex;flex-direction:column;gap:2px;color:var(--fg);min-width:0}
+.tile:hover{background:var(--surface-2)}
+.tile.on{box-shadow:0 0 0 2px var(--accent);background:var(--accent-soft)}
+.tile .l{font-size:.8rem;font-weight:600;color:var(--muted)}
+.tile .v{font:700 1.5rem/1.2 var(--font-display);font-variant-numeric:tabular-nums}
+.tile .s{font-size:.74rem;min-height:1.1em}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.fstep{background:var(--surface-2);border-radius:12px;padding:12px;box-shadow:0 0 0 .5px var(--line);display:flex;flex-direction:column;gap:4px;min-width:0}
+.fstep b{font-size:.88rem}
+.fstep span{font-size:.76rem;color:var(--muted)}
+.fstep em{font-style:normal;font-size:.76rem;font-weight:650;color:var(--accent);margin-top:auto;padding-top:4px}
+.fstep .n{width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;display:grid;place-items:center}
+.timeline{border-left:2px solid var(--line);margin-left:6px;padding-left:16px;display:flex;flex-direction:column;gap:14px}
+.tl{position:relative;min-width:0;overflow-wrap:anywhere}
+.tl::before{content:"";position:absolute;left:-22px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--tc,var(--accent));box-shadow:0 0 0 3px var(--surface)}
+.h3{font:650 .98rem/1.3 var(--font-display);margin:6px 0 0}
+.dtitle{margin:2px 0 0;font:700 1.35rem/1.2 var(--font-display)}
+.connect{background:var(--side);color:var(--side-fg);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.connect .chead{display:flex;gap:12px;align-items:center}
+.connect .chead .small{color:var(--side-muted)}
+.connect .field{color:var(--side-muted)}
+.connect .input{background:#1d1a27;color:#ffffff;border-color:rgba(255,255,255,.14);box-shadow:none}
+.connect .btn:not(.primary){background:rgba(255,255,255,.1);color:#ffffff}
+.connect .btn.primary{background:var(--side-on);color:#ffffff}
+.check{display:flex;gap:8px;align-items:center;font-size:.85rem}
+.attbtn{border:0;border-radius:999px;padding:3px 10px;font-size:.74rem;font-weight:650;cursor:pointer}
+@media (max-width:860px){.flow{grid-template-columns:minmax(0,1fr)}}
+.dayrow td{background:var(--surface-2);font-weight:650;font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding-top:10px}
+.mhead{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:650;padding:14px 0 4px;border-bottom:.5px solid var(--line)}
+.mhead:first-child{padding-top:0}
+.evrow{cursor:pointer;border-radius:10px}
+.evrow:hover{background:var(--surface-2)}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.room{border:0;text-align:left;background:var(--surface);box-shadow:var(--shadow);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:6px;cursor:pointer;color:var(--fg);min-width:0}
+.room:hover{background:var(--surface-2)}
+.room b{font-size:.98rem}
+.formrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:.5px solid var(--line)}
+.formrow:last-child{border-bottom:0}
+.warnbox{background:var(--crit-soft);color:var(--crit);border-radius:10px;padding:10px 12px;font-size:.85rem}
+@media (max-width:1080px){.g-main,.g3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;z-index:32;left:0;top:0;bottom:0;width:270px;height:auto;transform:translateX(-100%);transition:transform .2s;padding-left:max(12px,env(safe-area-inset-left,0px))}
+  .app.navopen .side{transform:none}
+  .menubtn{display:grid}
+  .g2{grid-template-columns:minmax(0,1fr)}
+  .top,.view{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .banner{margin-inline:16px}
+  .month .day{min-height:70px}
+  .month .ev span{display:none}
+  .form{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div id="root"></div>
+<div id="layer"></div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+/* ---------- utilities ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p2=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const TODAY=new Date(2026,9,27);
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const fd=s=>{if(!s)return '—';const d=pd(s);return `${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`};
+const fds=s=>{if(!s)return '—';const d=pd(s);return `${MON[d.getMonth()]} ${d.getDate()}`};
+const n0=n=>Math.round(n).toLocaleString('en-US');
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const usd2=n=>'$'+n.toFixed(2);
+const daysBetween=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const uid=()=>Math.random().toString(36).slice(2,10);
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAPOUlEQVR42u2deaxcVR3HP787U2ihtmxlDSAFAVlblaWCQCGIURBFERMRF2TRoFEQxBBZQhQTSIQESJQIBAGNioBsYXVB2Q1tjAiUTQoCFiiUrfS9ma9/3HPo4TLv9c29d+7y5p7kZjqvs93z+57fvhiTcEmKgMjMRhN/3wqYA2wPbA1sBKwLrAFEQBd4HVgCPAssAhYAC8zsv8HnmH+9manOe2WTkPCYWdc9nwbsCewP7A1sB0xP8dEvOSDcAtxsZguD72xNBiDUnfDmCOGfbyvpTEmP6b2rK2nUXR13dYPL/82/ptvj/X+RdLikNRJAaFYZxA/+vZOkKyW9GRCsI2kkIHSa5UEzkvj7w5KOktT2IAh/T7MKIr6kdSWdJ2l5QBxP9LxXyEH8ukfSPklR1KwBy3vH+neRtDggxmiGk97v6gRA6Eo6S9KUOomEOiPVK10vAlOBUafFtwpUbiP3fV33/GTgZkmbmFmn0QsGzwVa7vHA4PSXubyOsEjS9o1yWCwILqkYCJ6XNLfqILBJoggaMNPZ6ps68VCmeOs40fBfYL6ZPSop8v6JRgfIE8GxA8bMbCnwTQeGsp0yLQeCjYFrJa0VY7V61sGkMFe8wmVmNwIXBAQoGwSjwLbALz1QG6E9WG9gJGmGpEcDM00V0QmOrqI+MNliAS3HDfYFbnPmWTTGfSpxhfthwZWHuSpgGXEg6mknsrqNCBiMKGib2R3A+T1EgdzzjiOut+Pb7mq5y4NmNLDxsxwyAWsBZ1RNFNgkdQ8bcYj3HuLQbyeQy369CTwJ/Ad4GVjuLIm1gC2BLYL96YzDSSa6uu7a1cwe9NyqEd6D9Q3MS8QERiXdJOmrkmaPJY8lTZM0V9JJkh5KuJnTLv/e3zQOomJA4CN0p7uNv9g7ZnrEFFrBFfUAw7HOsZMFBD7c/Lqk2U3QqBirwCRNl7RHD4JHY4VuA4uiHfxtc0l/yggCbxH8IARps4qLHkYpgdQOuMGNGUDg33O3B2hDmYKzhXLQK9aUtDCln8GHqVdI2q4KYmDSyyAzUx7admBivgEc6awG+nQ7m7MopgDzq0CDRgnpDwSjDgQPAL8KMonT5DHslgJADQCqIVVkxDGHEbeHSrHn27sIYacBQM28je5xIXCfY+vdFM63zZzTiTKVwQYApI70AdyRgY2vDWxYtke2AUC2fMQHU+yjjw20gPUbANQbAE+nzD7yImMdmmhgrdfSlOagX1PL5gDtGkb5xjqNY22iBli318kYLi7dE9iuWe6fJsCWi1xrAqtleP9o2b6Ado0ie7MSRR/JbJ5e4i0CVgAv5MwF/G/YgNir12+Sh3/tKw0HWAXhXY3/p4GLg8qf8NRonE1uEadi7Q4szjE12xNwm0AUtFPoXi82AJjYmumuNGtaoGzlbQXslvK9BrwB/C9hFTQAGEdWKii46GejR/NUtiSZCwxNJW460a815X/XC8SdSBoOMEGWmSZT1wagaUeSusA+xHmD3RQAAFhkZsvLrhiKmlY2qS2So1Nq8Fm8iI0jKKPMzqvuYA/goIRS2u+e39WEgwsmYA6OKDmT9LyU4tO7jV8G7i5bARwWDqAc2851iQtOPpxC9ntiC/izmb3oOIoaJbCiIEj2G5R0LnBMn9ZIL33mD0PnCg6aK/azWpKy1vrLae4t92gTUTjNbNSd+K6kLYFzgM9kIL7nGM8BN7LSgTQcAHCsrt8b7jjwvJ7x6191mTydPkG7M3A4cRLo2hlPftft9+VmtrQqpWHtIk6+mUnS+sC84CT08uUrUaHbBt4m7vaZlmW2gUMkPeu+t0PvCKL/7vWI6wn3AHYNuE8W4nsu9hpwvlcoqyAb2wU2SvgkcEmBSqsF93gh2byQrQzEJzAXLzKzp6tUGNouoXdOGtvZcqjM7bee3+ssWffIc7wlwNlVOv1lAKBVkvkZVcCTeYqZPV+1svAmJWzwHC8CrjKziyStVrbjpwFA8SdfQFvS1ma2winErWEEwDBWwvr9PRi4X9IZkqZVqY1sA4Bi7rsLzABOBe6RtJ8DQekl4o0IKG6f5UzKnYBbJZ3uKpdLbSDZAKBYTtAOlMDTJP1R0tpm1i1LJDQAKG/PR4lzCm6XtHlZekEDgHK5wSgw14mE2WWAIBqmpI4KLg+CDwC3SNrMgSBqOMBwgaBD3JzyBknrUGBn8aiExIw0Vxnf2w2ujjupnQF58nzAbAfgCh/7KMJELNoP4GWf9Xnl9d39XFFwtYJewqFJ1x2AOPgE8GMXL2jV3jkT5APMAnZk7Ph/L32hBbzlNuVHfebh+c9eARxBPL2jHTSKtjH0kyj47hZxVdEmwGziPIHtiNu70MPnbzlwKn+PHzez25qewjGIvpCiOaPvyfeWpI1y/C1rStpL0qmS7h2jEWTWUXSS9LikmeN1NK1lw8Y+r9Xd49cyAGC5pK3d50xJ8Rtaktruinrc1zxJlwZDKzs5zC3093nOUDeWDlq0fiUjALYip66cAZDbyfxBSb/rcZLTNpbuOO61ne9d3JSGVajzaJAqHjk5vdDMDiVOIl0S5B9mCSNPBc4cZO1A4wfIDoiud944IFxBnFC6gGzDq3wX0k9LmjuoeEE0JG7XIoHQNrNFwH7A3zOA4J1kEuCkhgPUxAXt+gm3zOxl4EDiKuBWSp+B9zkcLGmLQbiJoyEKvpQxx/AV4PPEnUAsBQj8e6YBhw6CZo0OMPgJZk8Ax2aYaOrB+yVneXRorIB6RCKD9vJXA79LqQ94MbAjMDfvpNKGAwx+dZ0n7xTiUXVRCkB69/UBeYu0BgAFWAeuxHwRcGkwNSQNB9w/76riBgDFlsdflLLI1NPpQ5I2dmLAGgDUbMgEsBC4NwUX8NbAdOKs4txo1wCguOXbwVyescD1w3nqAQ0AClQGWTllZIUTA2mskx3ytGwaABTvkXwCeCwFET2ttkqIlQYAdWl377qCjgD/TDlzEGATSbkNm2oAQCl1GA9lHDa1Xl56QAOActaiFAQMcwRmNQCotx7wbMb9nzpsjqDuJAPA0iBrWSn2Ya1hAYDfnLcmGSd4k3jsbNq1xrCJgGcnmcjKq+JpaDjAE8RNFm0SFZlaA4AJRNKcrfsC8MgkqjKeQrayr9FhUgJbLqR6ewaFUBU79esEruA04+Zezuu+ohpZAJcR+9CjScAFZqUEs+WtFEd1SKhwCZYPAVelLLiwinGA2SlOcDgFbekwcQDn9pYBpxPP26s7F3h/hvcuY+XAyeEAQJBW9Shxbl3UpyKkCrWOhZUhXUtxD88DLw1jSpgXBecRJ1VMYeLOFKtCSpiLCM4EPpgBAE+7bOMoj5rBqGbTw7uuMuYo4FoHgk5NXMXhvOGNgiES/QLg0aFNCfMj5M1sOfA54IKgbct4LVtUIZ/L/IyZwQ/W2hHk6+szJlaYK9E+jrhk6nHiIsqwf08naPJUBSug4xTZQ1KKJX9vC2sbIAszWLIWOYZNE1wrle9KWjBGw4Wt82oQkWH8HJJ2lDSSooOIbzaxWNL0vLKBytqEGZL2I6fWJ+FnuM4de0o6XdI1kv4paZGkzUoGgO90cpoj5EifAPCv/32Z95EH8adKut7dzDf85mRF81hixQFiepmnxbeEd82lnkzZPsa3xvlWCKi6EX91SdclEP2doM2K5dm/pyqnJDj9X8/YSWxE0va14gAB8VdzrdEVyEB/Cn7ai53nefpKPv2R43wPJe6739N/f61axvkf24P4YScsf3O/lTSjduxt4qf/2xlOv3/PibXZn3FO/ngKzgI3qtXL7qjmxPcHYHNJL6XsH+hf/3bZlkxa4l8zQa3X//9rko5OnqCaNsX0p/+6HE7/rXUjfi+Fb6K2riT9WtLGwUmKagaAKe7xlJRmX3JPDqx8x9CEqXdDyhsP9YLFkr6SMOmiGpx8T/ywvW03JfG7TnmcUoUJY6v08CXs/LSoT7LLGyR9pOpACDmVpCPcPWTpG+z34JhKn/7A1Fk/BdufKDdYIelC3/M3AEKrSvLePf9h8Pu7GVh/V9Ij7lBV+vR7ZefIgFhd5bdCbrBM0rmStkj+hqK5Qg/Czw6U3qwdw/09f7kW3cJ9n1xJJ2eUexPhBpL0qqTLJH2sF1EG5TAJW94n5gec4Ey9PGYG+PffWSsFONADjk+0PNcAgSBJdztHy5ZjxALaXm/oBxSBD/+dz0j8/yxJxzk2ndfACH9/b3u9p1azAhJ+75Ecp2iMtVEhl3lD0u2STpI0x41qH09nCQdBhNeYSqakNSTtK+nnkp5LED4Pjuf37KyiiD8INtlybVIPIM7dW484QaM9wLoB8e5KGxGnTi0A/gH8i7gm/xkze6sPjrYR8Ti3OcDuwG7uOYkGjlFOCaMt4D5gL5/hNMhZAQNLlnTtUUdd9OoKYOccByutauCSxgDbCPAccaHpEnctC95jwGrERRvrOeJvSjz1e6zBTpYjiA14FZhnZg+7pM9ubQsUA04wA/gFcFhQFRsVPJ8wyvCdCtKvbAC/3X9+CzjIzK4vclJYVEDL9GVm9kXgRMfWojyLG8cBdjjvLwo2usPKQZC9rk6QT+g5QytIPs2b+J71H++I3y5yTJwVZB2YK/H6KHEm75wCuUGVS9/9yf+JmZ1SxozAqKAhS12H7LuAPYGfBae0M4SDpUPF9R3il5HpawWbie8gXNJ84GxWtj4dtJJIhcrDvMXyPTM71xN/0Bp/JUqmnEiInI6wOnAC8H3i/nek7KZdF5bfcTrJS8DRZvaHMolfttModKdu4aZvjgzAuVKFFTrD/ippm8mW/pZLOrekXYKAymQAQidwh78t6YzAW9qiWe8OJiXm8f62B0fo1Ijw4am/JZHT0DToXFVShXs+R9L5kpb08JlXDQy94hMPSjosEZyyplXZBNPLvCvUjX//LPFc3nm8t2OWlWRBdAMTNmTpdwPnAVeb2YrQF0LTq65vIFjoHJG0C/FEzk8FJmRS07bENQj3civx2S8S9yy40szu6GX60jQrzGQ6tvzE7gQY9gX2dmBYfwIn1VZx70o8jgekxcDfgFuAm8zshYSVU3nzzuqoJzg/QhIM6xAPV5znwLANsDFxT7487vN14Bng38ADwJ3AAjN7rYdpWxu73mo+hs3L/W5Svjpza0Pi+P2mxK3ZNgM2IA73vg+YCawetF97k7gF22vEzZieIx7v8hRxu9qnXHeSpD/DgE4dnTn/B+mPKP75yPeoAAAAAElFTkSuQmCC';
+const MARK=`<div class="mark"><img src="${LOGO}" alt="Beulahland Bible Church"></div>`;
+const ICONS={home:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',people:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14a6.5 6.5 0 0 1 3 6',heart:'M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z',wave:'M5 12h14M12 5l7 7-7 7M3 5v14',circles:'M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 20a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',building:'M4 21V7l8-4 8 4v14M9 21v-6h6v6M3 21h18',kid:'M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM7 12l5-2 5 2M12 10v6M9 22l3-6 3 6',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.9 6.7 19.4l1.2-6L3.4 9.3l6-.7z',drop:'M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z',chart:'M4 20V11M10 20V5M16 20v-6M21 20H3',gift:'M3 9h18v4H3zM5 13h14v8H5zM12 9v12M12 9c-2-4-6-4-6-1.5S9 9 12 9zm0 0c2-4 6-4 6-1.5S15 9 12 9z',ticket:'M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z',cal:'M4 5h16v16H4zM4 10h16M9 3v4M15 3v4',arrows:'M7 4v14M3 14l4 4 4-4M17 20V6M13 10l4-4 4 4',lock:'M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3',menu:'M4 7h16M4 12h16M4 17h16',plus:'M12 5v14M5 12h14',search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5',x:'M6 6l12 12M18 6 6 18',chevL:'M15 5l-7 7 7 7',chevR:'M9 5l7 7-7 7',upload:'M12 16V4M7 9l5-5 5 5M4 20h16',download:'M12 4v12M7 11l5 5 5-5M4 20h16',check:'M5 12l5 5 9-10',copy:'M8 8h12v12H8zM4 16V4h12',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'};
+const ico=(k,cls='')=>`<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[k]}"/></svg>`;
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+/* ---------- configuration ---------- */
+const SECTIONS=[
+ {id:'dashboard',label:'Dashboard',icon:'home',group:'Overview'},
+ {id:'people',label:'People',icon:'people',group:'People'},
+ {id:'guests',label:'Guests & Follow-up',icon:'wave',group:'People'},
+ {id:'care',label:'Congregational Care',icon:'heart',group:'People'},
+ {id:'groups',label:'Small Groups',icon:'circles',group:'People'},
+ {id:'volunteers',label:'Volunteers',icon:'star',group:'People'},
+ {id:'milestones',label:'Baptisms & Salvations',icon:'drop',group:'People'},
+ {id:'nexgen',label:'NexGen',icon:'kid',group:'Ministry'},
+ {id:'attendance',label:'Attendance',icon:'chart',group:'Ministry'},
+ {id:'giving',label:'Giving',icon:'gift',group:'Ministry'},
+ {id:'events',label:'Events',icon:'ticket',group:'Ministry'},
+ {id:'calendar',label:'Calendar',icon:'cal',group:'Ministry'},
+ {id:'facilities',label:'Facilities',icon:'building',group:'Ministry'},
+ {id:'data',label:'Import & Export',icon:'arrows',group:'Administration'},
+ {id:'access',label:'Staff & Permissions',icon:'lock',group:'Administration'},
+];
+const LEVELS=['None','View','Edit','Manage'];
+const ROLES=['Administrator','Senior Leadership','Finance','Connections','Congregational Care','NexGen','Volunteer Coordinator','Campus Admin','Ministry Lead','Read-only'];
+const SEC_IDS=SECTIONS.map(s=>s.id);
+const FAC_DEFAULT={Administrator:3,'Senior Leadership':1,Finance:1,Connections:1,'Congregational Care':1,NexGen:2,'Volunteer Coordinator':1,'Campus Admin':3,'Ministry Lead':2,'Read-only':1};
+function defaultMatrix(){
+ const K=['dashboard','people','guests','care','groups','volunteers','milestones','nexgen','attendance','giving','events','calendar','data','access'];
+ const m={};const set=(r,arr)=>{m[r]={};K.forEach((s,i)=>m[r][s]=arr[i])};
+ //                    dash ppl gst care grp vol mil nex att giv evt cal data acc
+ set('Administrator',        [3,3,3,3,3,3,3,3,3,3,3,3,3,3]);
+ set('Senior Leadership',    [1,1,1,1,1,1,1,1,1,1,1,1,1,1]);
+ set('Finance',              [1,1,0,0,0,0,0,0,2,3,1,1,2,0]);
+ set('Connections',          [1,2,3,0,2,1,2,0,1,0,1,1,2,0]);
+ set('Congregational Care',  [1,2,1,3,1,0,1,0,1,0,1,1,1,0]);
+ set('NexGen',               [1,1,0,0,1,2,0,3,1,0,2,2,2,0]);
+ set('Volunteer Coordinator',[1,1,1,0,1,3,0,1,1,0,2,1,1,0]);
+ set('Campus Admin',         [1,2,2,1,2,2,2,2,2,1,2,2,2,0]);
+ set('Ministry Lead',        [1,1,0,0,1,2,0,0,0,0,2,2,1,0]);
+ set('Read-only',            [1,1,1,0,1,1,1,1,1,0,1,1,0,0]);
+ ROLES.forEach(r=>m[r].facilities=FAC_DEFAULT[r]);
+ return m;
+}
+const STATUSES=['Member','New Member','Regular Attender','Returning Guest','First-Time Guest'];
+const STAGES=['New guest','Contacted','Returned','Connected','Became member'];
+const TEAMS=['Media & Creative','Greeters & Hospitality','Ushers','NexGen Kids','NexGen Youth','Parking','Worship & Choir','Safety & Security','Prayer Team'];
+const NEXGEN_TEAMS=['NexGen Kids','NexGen Youth'];
+const FUNDS=['Tithes & Offerings','Building Fund','Missions','Benevolence'];
+const FU_GUEST=['Phone call','Text (personal)','Email','Handwritten card mailed','In-person visit','Met after service','Coffee or lunch','Invited to Membership Class','Invited to a small group'];
+const FU_CARE=['Phone call','Hospital visit','Home visit','Nursing home visit','Prayer','Card sent','Meal delivered','Communion served','Flowers sent','Funeral or repast support'];
+const CARE_CATS=['Bereavement','Hospice','Hospitalized','Sick & shut-in','Surgery & recovery','Nursing home'];
+const CARE_COLOR={Bereavement:'var(--c-men)',Hospice:'var(--c-women)',Hospitalized:'var(--crit)','Sick & shut-in':'var(--warn)','Surgery & recovery':'var(--c-worship)','Nursing home':'var(--c-kids)'};
+const CARERS=['Dr. Richard Stewart','Deacon Harold Banks','Deaconess Ruth Ellis','Minister Paula Greene'];
+const ROOMS={Macon:[['Nursery',3],['Preschool',5],['Elementary',8],['Middle School',10],['High School',12]],Byron:[['Nursery',3],['Preschool',5],['Elementary',8],['Youth (6–12)',12]]};
+const WELCOME='Hi {first}! Thank you for worshiping with us at Beulahland Bible Church. We are so glad you came! Reply here with any questions or prayer requests.';
+const FROOMS={Macon:[['Main Sanctuary',1200,'Stage, full AV, livestream'],['Chapel',180,'Projector and sound'],['Fellowship Hall',350,'Tables and chairs, next to kitchen'],['Family Life Center',500,'Gym and bleachers'],['NexGen Wing',220,'Check-in kiosks, secured entry'],['Youth Room',120,'Stage and game area'],['Classroom 104',30,'TV and whiteboard'],['Conference Room',16,'Video conferencing'],['Kitchen',12,'Commercial kitchen']],Byron:[['Sanctuary',400,'Stage, AV, livestream'],['Multipurpose Room',150,'Tables and chairs'],['Kids Wing',90,'Check-in kiosk, secured entry'],['Classroom B2',25,'TV']]};
+const FORM_TYPES=['Facility request','Room setup','Media / AV request','Kitchen use','Outside group agreement'];
+const BOOK_MIN=[...Object.keys({Worship:1,Family:1,Connections:1,Youth:1,Kids:1,Outreach:1,Men:1,Women:1,Staff:1,Volunteers:1}),'Outside group'];
+const fmtTime=t=>{if(!t)return '';const[h,m]=t.split(':').map(Number);return `${h%12||12}:${p2(m)} ${h<12?'AM':'PM'}`};
+const daysAgo=n=>iso(new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()-n));
+const CATS={Worship:'--c-worship',Family:'--c-family',Connections:'--c-connect',Youth:'--c-youth',Kids:'--c-kids',Outreach:'--c-outreach',Men:'--c-men',Women:'--c-women',Staff:'--c-staff',Volunteers:'--c-vol'};
+const catColor=c=>`var(${CATS[c]||'--accent'})`;
+const campusColor=c=>c==='Byron'?'var(--byron)':c==='Macon'?'var(--macon)':'var(--muted)';
+
+/* ---------- sample data ---------- */
+function seed(){
+ const R=mulberry32(20261027),ri=(a,b)=>Math.floor(R()*(b-a+1))+a,pick=a=>a[Math.floor(R()*a.length)];
+ const sundays=[];for(let i=0;i<52;i++)sundays.push(iso(new Date(2025,10,2+i*7)));
+ const factor=s=>{const special={'2026-04-05':1.45,'2026-05-10':1.18,'2025-12-21':1.14,'2025-12-28':.84,'2026-01-04':1.08,'2026-03-29':1.1};if(special[s])return special[s];const m=pd(s).getMonth();return (m===6||m===7)?.9:1};
+ const attendance=[],giving=[];
+ sundays.forEach((s,i)=>{
+  const g=1+i*.0016,f=factor(s);
+  const svc=[['Macon','8:00 AM',238,140],['Macon','11:00 AM',412,190],['Byron','10:30 AM',206,88]];
+  const camp={Macon:0,Byron:0};
+  svc.forEach(([c,t,b,on])=>{const ip=Math.round(b*f*g*(.94+R()*.12));camp[c]+=ip;
+   attendance.push({id:uid(),date:s,campus:c,service:t,inPerson:ip,online:Math.round(on*(.85+R()*.3)*(f>1.3?1.3:1)),kids:Math.round(ip*(.1+R()*.03)),firstTime:Math.round((c==='Byron'?ri(1,5):t==='8:00 AM'?ri(2,6):ri(4,10))*(f>1.1?1.8:1)),source:'Sample'})});
+  ['Macon','Byron'].forEach(c=>{const rate=c==='Macon'?41:36,yearEnd=s==='2025-12-28'?1.4:1;const tot=camp[c]*rate*(.86+R()*.28)*yearEnd;
+   [.82,.09,.05,.04].forEach((sh,k)=>giving.push({id:uid(),date:s,campus:c,fund:FUNDS[k],amount:Math.round(tot*sh*(.9+R()*.2)),method:'Mixed',source:'Sample'}))});
+ });
+ const FN=['Angela','Marcus','Keisha','Darnell','Tiffany','Andre','Monique','Jerome','Latoya','Brandon','Crystal','Terrence','Erica','Malik','Shanice','Reginald','Courtney','Dwayne','Jasmine','Curtis','Ebony','Calvin','Nicole','Lamar','Danielle','Quentin','Whitney','Gregory','Brianna','Alvin','Patrice','Isaiah','Renee','Victor','Tamara','Cedric','Alexis','Harold','Imani','Wesley'];
+ const LN=['Walker','Johnson','Harris','Robinson','Jackson','Thomas','Brown','Williams','Mitchell','Carter','Greene','Hill','Lewis','Simmons','Bryant','Coleman','Price','Howard','Gaines','Freeman','Holmes','Banks','Tucker','Floyd','Mack','Daniels','Reese','Hunter','Ellis','Barnes'];
+ const people=[];const used=new Set();
+ for(let i=0;i<84;i++){
+  let f,l;do{f=pick(FN);l=pick(LN)}while(used.has(f+l));used.add(f+l);
+  const r=R(),status=r<.44?'Member':r<.52?'New Member':r<.66?'Regular Attender':r<.79?'Returning Guest':'First-Time Guest';
+  const campus=R()<.72?'Macon':'Byron';
+  const guest=status.includes('Guest');
+  const fv=guest?iso(new Date(2026,9,25-ri(0,110))):status==='New Member'?iso(new Date(2026,ri(2,8),ri(1,28))):iso(new Date(ri(2008,2025),ri(0,11),ri(1,28)));
+  let stage=null;
+  if(status==='First-Time Guest')stage=R()<.55?'New guest':'Contacted';
+  else if(status==='Returning Guest')stage=R()<.6?'Returned':'Connected';
+  else if(status==='New Member')stage='Became member';
+  const teams=[];if(!guest&&R()<.48){teams.push(pick(TEAMS));if(R()<.25){const t=pick(TEAMS);if(!teams.includes(t))teams.push(t)}}
+  if(!guest&&R()<.14&&!teams.some(t=>t.startsWith('NexGen')))teams.push(R()<.6?'NexGen Kids':'NexGen Youth');
+  const needsBg=teams.some(t=>t.startsWith('NexGen')||t==='Safety & Security');
+  people.push({id:uid(),first:f,last:l,email:`${f}.${l}${ri(1,99)}@example.com`.toLowerCase(),phone:`(478) 555-${p2(ri(10,99))}${p2(ri(10,99))}`,campus,status,firstVisit:fv,lastAttended:iso(new Date(2026,9,25-7*ri(0,guest?6:4))),teams,bgCheck:needsBg?iso(new Date(2026,9,27+ri(-30,420))):null,stage,stageDate:iso(new Date(2026,9,27-ri(1,20))),source:'Sample'});
+ }
+ const milestones=[];const pool=people.filter(p=>!p.status.includes('Guest'));
+ for(let i=0;i<60;i++){const type=i<22?'Baptism':'Salvation';const p=pick(type==='Baptism'?pool:people);
+  milestones.push({id:uid(),type,name:`${p.first} ${p.last}`,personId:p.id,date:pick(sundays),campus:p.campus,service:p.campus==='Byron'?'10:30 AM':pick(['8:00 AM','11:00 AM']),followUp:pick(['Pending','Contacted','In class','Connected']),source:'Sample'})}
+ const minus=daysAgo;
+ people.forEach(p=>{if(p.stage==='New guest'){p.firstVisit=minus(ri(1,12));p.stageDate=p.firstVisit;p.lastAttended=p.firstVisit}else if(p.stage==='Contacted'){p.firstVisit=minus(ri(6,35));p.stageDate=minus(ri(1,6))}if(p.stage)p.formSource=R()<.68?'NFC tap (Subsplash)':R()<.6?'QR code (Subsplash)':'Paper card'});
+ const texts=[],followups=[];
+ const GN=['Left a voicemail.','Great conversation; plans to come back Sunday.','Asked about NexGen for her two kids.','Prayer request for a new job.','Met at the Welcome Center after the 11:00.','Interested in serving with Greeters.','Signed up for Membership Class.','No answer. Will try again Thursday.','Mailed a welcome card from Pastor Kelly.'];
+ people.filter(p=>p.stage).forEach(p=>{const bad=R()<.06;
+  texts.push({id:uid(),date:p.firstVisit,time:pick(['11:52 AM','12:08 PM','12:41 PM','1:15 PM','11:20 AM','12:56 PM']),personId:p.id,name:`${p.first} ${p.last}`,phone:p.phone,message:WELCOME.replace('{first}',p.first),status:bad?'Failed':'Delivered',auto:true,source:'Clearstream'});
+  const n={'New guest':0,'Contacted':ri(1,2),'Returned':ri(2,3),'Connected':ri(3,4),'Became member':ri(3,5)}[p.stage];
+  let d=pd(p.firstVisit);for(let k=0;k<n;k++){d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+ri(2,8));if(d>TODAY)d=new Date(TODAY);followups.push({id:uid(),kind:'guest',personId:p.id,date:iso(d),type:k===0?pick(['Phone call','Text (personal)','Met after service']):pick(FU_GUEST),by:pick(['Sam Reid','Sam Reid','Vernice Carson']),note:pick(GN)})}
+ });
+ const care=[];const members=people.filter(p=>p.status==='Member').sort(()=>R()-.5);
+ const DETAIL={Bereavement:['Loss of mother','Loss of husband','Loss of brother','Loss of father','Loss of grandson'],Hospice:['Hospice care at home','Inpatient hospice'],Hospitalized:['Admitted with pneumonia','Cardiac care unit','Fall, under observation','Admitted after a stroke'],'Sick & shut-in':['Homebound, limited mobility','Recovering at home','Homebound since spring'],'Surgery & recovery':['Knee replacement','Hip surgery','Heart surgery recovery'],'Nursing home':['Long-term care','Short-term rehab']};
+ const LOC={Bereavement:'Family home',Hospice:'Home',Hospitalized:'Medical center',"Sick & shut-in":'Home','Surgery & recovery':'Home','Nursing home':'Senior care facility'};
+ const CN=['Prayed with the family.','Doing better and asked for continued prayer.','Brought communion.','Family requested a visit Thursday.','Resting during the visit; spoke with her daughter.','Homegoing service set for Saturday at 11 AM.','Meal team delivered dinner.','Card signed by the care team was mailed.'];
+ for(let i=0;i<24&&i<members.length;i++){const p=members[i];const cat=i<CARE_CATS.length*2?CARE_CATS[i%CARE_CATS.length]:pick(CARE_CATS);const opened=minus(ri(3,120));const active=R()<.8;
+  const c={id:uid(),personId:p.id,name:`${p.first} ${p.last}`,category:cat,campus:p.campus,opened,status:active?'Active':'Closed',detail:pick(DETAIL[cat]),location:LOC[cat],family:`${pick(['Daughter','Son','Wife','Husband','Sister','Niece'])}: ${pick(FN)} · (478) 555-01${ri(10,99)}`,assigned:i%3===0?pick(CARERS):'Dr. Richard Stewart',nextContact:active?minus(ri(-9,6)):null,source:'Sample'};care.push(c);
+  let d=pd(opened);const n=ri(1,5);for(let k=0;k<n;k++){d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+ri(1,12));if(d>TODAY)break;followups.push({id:uid(),kind:'care',caseId:c.id,personId:p.id,date:iso(d),type:pick(cat==='Hospitalized'?['Hospital visit','Prayer','Phone call']:cat==='Bereavement'?['Phone call','Card sent','Meal delivered','Funeral or repast support','Flowers sent']:FU_CARE),by:k%2?pick(CARERS):c.assigned,note:pick(CN)})}}
+ const kids=[];sundays.forEach(s=>{const f=factor(s);Object.entries(ROOMS).forEach(([c,rooms])=>rooms.forEach(([room,ratio],k)=>{const base=c==='Macon'?[14,22,38,18,15][k]:[6,9,15,11][k];const n=Math.max(1,Math.round(base*f*(.85+R()*.3)));kids.push({id:uid(),date:s,campus:c,room,kids:n,firstTime:R()<.45?ri(0,3):0,volunteers:Math.max(1,Math.ceil(n/ratio)+ri(-1,1)),source:'KidCheck'})}))});
+ const campaigns=[{id:'c1',name:'Rooted · Fall 2026',start:'2026-09-14',weeks:6}];
+ const GDEF=[['Married Couples','In person','Macon','Fri 7:00 PM','Andre & Monique Price'],['Men of Valor','In person','Macon','Sat 8:00 AM','Calvin Holmes'],['Women of Purpose','In person','Macon','Tue 6:30 PM','Patrice Coleman'],['Young Adults','In person','Macon','Wed 7:00 PM','Isaiah Freeman'],['Senior Saints','In person','Macon','Thu 11:00 AM','Harold Simmons'],['Byron Families','In person','Byron','Sun 4:00 PM','Wesley & Renee Daniels'],['Byron Women','In person','Byron','Mon 6:30 PM','Tamara Bryant'],['New Believers','In person','Macon','Sun 9:45 AM','Minister Paula Greene'],['Lunch-Hour Bible Study','Virtual','Both','Wed 12:00 PM','Gregory Hunter'],['Night Owls Prayer','Virtual','Both','Thu 9:00 PM','Shanice Tucker'],['Moms in Prayer','Virtual','Both','Mon 8:30 PM','Ebony Reese'],['Grief Support','Virtual','Both','Tue 7:00 PM','Deaconess Ruth Ellis'],['College & Career','Virtual','Both','Sun 8:00 PM','Malik Barnes']];
+ const groups=[],signups=[],gweeks=[];
+ GDEF.forEach(([name,format,campus,when,leader])=>{const g={id:uid(),name,format,campus,when,leader,campaignId:'c1',capacity:format==='Virtual'?25:16,source:'Sample'};groups.push(g);
+  const pool2=[...people].sort(()=>R()-.5).slice(0,ri(7,format==='Virtual'?20:15));
+  pool2.forEach(p=>signups.push({id:uid(),groupId:g.id,personId:p.id,name:`${p.first} ${p.last}`,signedUp:iso(new Date(2026,8,ri(1,13))),attended:R()<.7}));
+  const att=signups.filter(x=>x.groupId===g.id&&x.attended).length;
+  for(let w=0;w<6;w++)gweeks.push({id:uid(),groupId:g.id,week:iso(new Date(2026,8,14+w*7)),count:Math.max(1,Math.round(att*(w===0?1:.92-w*.03+R()*.12)))});
+ });
+ const E=(title,date,campus,ministry,capacity,registered,src)=>({id:uid(),title,date,campus,ministry,capacity,registered,source:src});
+ const events=[
+  E('Pastor Appreciation Sunday','2026-10-18','Both','Worship',null,null,'Hub'),
+  E('Trunk or Treat Fall Festival','2026-10-31','Macon','Family',600,412,'Subsplash'),
+  E('Fall Festival — Byron','2026-10-31','Byron','Family',250,138,'Subsplash'),
+  E('Membership Class','2026-11-08','Both','Connections',40,23,'Realm'),
+  E("Men's Fellowship Breakfast",'2026-11-14','Macon','Men',120,64,'Realm'),
+  E('Thanksgiving Community Dinner','2026-11-22','Byron','Outreach',300,190,'Subsplash'),
+  E('Baptism Sunday','2026-11-29','Both','Worship',30,14,'Hub'),
+  E("Women's Christmas Tea",'2026-12-05','Macon','Women',150,121,'Subsplash'),
+  E('Youth Lock-In','2026-12-11','Macon','Youth',80,47,'Subsplash'),
+  E('Christmas Concert — Mass Choir','2026-12-13','Macon','Worship',900,560,'Subsplash'),
+  E('Christmas Eve Candlelight','2026-12-24','Both','Worship',null,null,'Hub'),
+  E('Watch Night Service','2026-12-31','Macon','Worship',null,null,'Hub'),
+  E('New Year Consecration','2027-01-03','Both','Worship',null,null,'Hub'),
+  E('Volunteer Appreciation Night','2027-01-22','Both','Volunteers',200,36,'Hub'),
+  E('Staff Retreat','2027-02-05','Both','Staff',25,18,'Hub'),
+  E('Easter Sunday','2027-03-28','Both','Worship',null,null,'Hub'),
+  E('Vacation Bible School','2027-06-14','Macon','Kids',350,0,'Subsplash'),
+ ];
+ const users=[
+  {id:'u1',name:'Dr. Carlos Kelly',title:'Senior Pastor',email:'ckelly@beulahland.org',role:'Senior Leadership',campus:'Both',mfa:true,last:'2026-10-26'},
+  {id:'u2',name:'Julius Yates',title:'Chief Operating Officer · Finance',email:'jyates@beulahland.org',role:'Administrator',campus:'Both',mfa:true,last:'2026-10-27'},
+  {id:'u3',name:'Greg Holt',title:'Executive Pastor',email:'gholt@beulahland.org',role:'Senior Leadership',campus:'Both',mfa:true,last:'2026-10-27'},
+  {id:'u4',name:'Sam Reid',title:'Director of Assimilation',email:'sreid@beulahland.org',role:'Connections',campus:'Both',mfa:true,last:'2026-10-25'},
+  {id:'u5',name:'Ray Jackson',title:'Director of Worship and Creative Arts',email:'rjackson@beulahland.org',role:'Ministry Lead',campus:'Both',mfa:true,last:'2026-10-26'},
+  {id:'u6',name:'Elijah Bell',title:'Director of Music',email:'ebell@beulahland.org',role:'Ministry Lead',campus:'Both',mfa:false,last:'2026-10-22'},
+  {id:'u7',name:'Jada Lowe',title:'Multimedia Specialist',email:'jlowe@beulahland.org',role:'Administrator',campus:'Both',mfa:true,last:'2026-10-27'},
+  {id:'u8',name:'Jessica Sayles',title:'Director of NexGen',email:'jsayles@beulahland.org',role:'NexGen',campus:'Both',mfa:true,last:'2026-10-24'},
+  {id:'u9',name:'Dr. Richard Stewart',title:'Director of Congregational Care',email:'rstewart@beulahland.org',role:'Congregational Care',campus:'Both',mfa:true,last:'2026-10-23'},
+  {id:'u10',name:'Vanessa Wynn',title:'Director of Communications',email:'vwynn@beulahland.org',role:'Ministry Lead',campus:'Both',mfa:true,last:'2026-10-26'},
+  {id:'u11',name:'Vernice Carson',title:'Executive Assistant',email:'vcarson@beulahland.org',role:'Senior Leadership',campus:'Both',mfa:false,last:null},
+ ];
+ return {people,attendance,giving,milestones,events,users,texts,followups,care,kids,campaigns,groups,signups,gweeks,matrix:defaultMatrix(),
+  security:{mfa:true,timeout:true,maskGiving:true,exportRules:true,backups:true,ipAlerts:false},
+  audit:[{t:'2026-10-27 09:12',user:'Jada Lowe',action:'Signed in',detail:'Two-step code verified'},{t:'2026-10-26 16:40',user:'Julius Yates',action:'Exported',detail:'Giving totals · 2026 YTD'},{t:'2026-10-26 11:05',user:'Sam Reid',action:'Edited',detail:'Moved 3 guests to Contacted'}],
+  imports:[]};
+}
+const KEY='bbc-hub-v4';
+let DB=ls.get(KEY)||seed();
+{const v=DB.users.find(u=>u.id==='u11');if(v&&v.title==='Staff'){v.title='Executive Assistant';v.role='Senior Leadership'}}
+const save=()=>ls.set(KEY,DB);
+function reqForms(b){const f=['Facility request'];if(b.setup)f.push('Room setup');if(b.av)f.push('Media / AV request');if(b.kitchen)f.push('Kitchen use');if(b.outside)f.push('Outside group agreement');return f}
+function seedBookings(){
+ const R=mulberry32(4242),pick=a=>a[Math.floor(R()*a.length)];const out=[];
+ const MR={Worship:'Main Sanctuary',Family:'Family Life Center',Connections:'Chapel',Men:'Fellowship Hall',Women:'Fellowship Hall',Outreach:'Fellowship Hall',Youth:'Youth Room',Kids:'NexGen Wing',Volunteers:'Fellowship Hall',Staff:'Conference Room'};
+ const BR={Worship:'Sanctuary',Kids:'Kids Wing'};
+ const CON={Worship:'Ray Jackson',Family:'Vanessa Wynn',Connections:'Sam Reid',Men:'Calvin Holmes',Women:'Patrice Coleman',Outreach:'Vanessa Wynn',Youth:'Jessica Sayles',Kids:'Jessica Sayles',Volunteers:'Sam Reid',Staff:'Vernice Carson'};
+ const mk=o=>{const b={id:uid(),status:'Approved',notes:'',expected:null,setup:'',av:false,kitchen:false,outside:false,eventId:null,...o};const days=daysBetween(iso(TODAY),b.date);b.forms={};reqForms(b).forEach((f,i)=>b.forms[f]=(i===0||R()<(days<10?.85:.55))?'Received':'Missing');if(o.status===undefined&&Object.values(b.forms).includes('Missing')&&R()<.55)b.status='Pending';out.push(b)};
+ DB.events.filter(e=>e.date>=iso(TODAY)&&e.date<='2027-01-31').forEach(e=>{const w=e.ministry==='Worship';(e.campus==='Both'?['Macon','Byron']:[e.campus]).forEach(c=>{
+  mk({date:e.date,start:w?'18:00':pick(['09:00','10:00','17:00','18:30']),end:w?'21:00':pick(['12:00','13:00','20:00','21:00']),campus:c,room:c==='Macon'?(MR[e.ministry]||'Fellowship Hall'):(BR[e.ministry]||'Multipurpose Room'),ministry:e.ministry,title:e.title,contact:CON[e.ministry]||'Vernice Carson',expected:e.capacity||(w?(c==='Macon'?900:300):null),setup:w?'':pick(['Rounds of 8','Theater style','Classroom tables','Open floor with stations']),av:R()<.75,kitchen:['Outreach','Women','Men','Family','Volunteers'].includes(e.ministry)&&R()<.7,eventId:e.id})})});
+ const REC=[[4,'Macon','Main Sanctuary','Worship','Mass Choir rehearsal','19:00','21:00','Elijah Bell',{av:true}],[3,'Macon','Chapel','Connections','Wednesday Bible Study','19:00','20:30','Sam Reid',{av:true}],[3,'Macon','Youth Room','Youth','NexGen Midweek','18:30','20:00','Jessica Sayles',{av:true,setup:'Game stations'}],[6,'Macon','Fellowship Hall','Men','Men of Valor','08:00','10:00','Calvin Holmes',{kitchen:true,setup:'Rounds of 8'}],[1,'Byron','Multipurpose Room','Women','Byron Women','18:30','20:00','Tamara Bryant',{}],[2,'Macon','Classroom 104','Connections','Grief Support (hybrid)','19:00','20:30','Deaconess Ruth Ellis',{av:true}]];
+ for(let d=1;d<=42;d++){const dt=new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()+d);REC.forEach(([dow,c,room,min,title,st,en,who,x])=>{if(dt.getDay()===dow)mk({date:iso(dt),start:st,end:en,campus:c,room,ministry:min,title,contact:who,...x})})}
+ mk({date:'2026-11-07',start:'14:00',end:'18:00',campus:'Macon',room:'Main Sanctuary',ministry:'Outside group',title:'Wedding · Harris & Jackson',contact:'Wedding coordinator',expected:180,setup:'Aisle runner, two seating sections',av:true,outside:true,notes:'Certificate of insurance still needed.'});
+ mk({date:'2026-11-12',start:'18:00',end:'20:00',campus:'Byron',room:'Multipurpose Room',ministry:'Outside group',title:'Neighborhood association meeting',contact:'Byron HOA',expected:60,setup:'Theater style',outside:true});
+ mk({date:'2026-11-03',start:'10:00',end:'12:00',campus:'Macon',room:'Conference Room',ministry:'Staff',title:'Media team training',contact:'Jada Lowe',av:true});
+ mk({date:'2026-11-05',start:'09:00',end:'17:00',campus:'Macon',room:'Main Sanctuary',ministry:'Worship',title:'Christmas Concert stage build',contact:'Ray Jackson',av:true,setup:'Risers and choir stands'});
+ mk({date:'2026-10-28',start:'19:00',end:'20:30',campus:'Macon',room:'Chapel',ministry:'Women',title:'Women of Purpose overflow',contact:'Patrice Coleman',expected:40,status:'Pending',notes:'Requested the Chapel. Classroom 104 is open as an alternative.'});
+ return out;
+}
+function ensureExtras(){let ch=false;if(!DB.bookings){DB.bookings=seedBookings();ch=true}ROLES.forEach(r=>{if(DB.matrix[r]&&DB.matrix[r].facilities===undefined){DB.matrix[r].facilities=FAC_DEFAULT[r]??1;ch=true}});if(ch)save()}
+ensureExtras();
+function audit(action,detail){const d=new Date();DB.audit.unshift({t:`${iso(d)} ${p2(d.getHours())}:${p2(d.getMinutes())}`,user:S.user?S.user.name:'—',action,detail});DB.audit=DB.audit.slice(0,200);save()}
+
+/* ---------- state & permissions ---------- */
+const S={ev:{when:'upcoming',min:'All'},f:{tab:'schedule',range:'14',show:'All',room:'All'},user:null,view:'dashboard',campus:'All',banner:true,login:{step:1,pending:null},g:{tab:'stages',stage:'New guest',q:''},c:{tab:'cases',cat:'All active'},grp:{camp:'c1'},nb:'All',
+ pf:{q:'',status:'All',team:'All'},cal:{mode:'Month',y:2026,m:9,q:3},dataTab:'import',accessTab:'staff',
+ imp:{step:1,source:'realm',dataset:'people',file:'',headers:[],rows:[],map:{},dupMode:'skip'},
+ ex:{dataset:'people',range:'all',csv:''},drawer:null,modal:null,navOpen:false};
+{const u=ls.get('bbc-hub-user4');if(u){S.user=DB.users.find(x=>x.id===u)||null}const sc=ls.get('bbc-hub-scale');if(sc){S.scale=sc;document.documentElement.style.setProperty('--scale',sc)}}
+const lvl=sec=>S.user?(DB.matrix[S.user.role]?.[sec]??0):0;
+const can=(sec,n=1)=>lvl(sec)>=n;
+function inScope(c){const sc=S.user.campus;if(sc!=='Both'&&c!==sc&&c!=='Both')return false;if(S.campus==='All')return true;return c===S.campus||c==='Both'}
+const scopeLabel=()=>S.user.campus!=='Both'?`${S.user.campus} Campus`:S.campus==='All'?'Both campuses':`${S.campus} Campus`;
+
+/* ---------- charts ---------- */
+function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v||1)));const n=v/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p}
+function lineChart({series,labels,h=230,fmt=n0,every=4}){
+ const W=760,H=h,L=52,Rp=14,T=12,B=26,iw=W-L-Rp,ih=H-T-B;
+ const max=niceMax(Math.max(...series.flatMap(s=>s.values))*1.05);
+ const x=i=>L+(labels.length<2?iw/2:i*iw/(labels.length-1)),y=v=>T+ih-(v/max)*ih;
+ let g='<g class="grid">';for(let k=0;k<=4;k++){const v=max*k/4;g+=`<line x1="${L}" x2="${W-Rp}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`}g+='</g>';
+ let xl='';labels.forEach((l,i)=>{if(i%every===0||i===labels.length-1&&i%every>every/2)xl+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${l}</text>`});
+ let paths='';series.forEach((s,si)=>{const pts=s.values.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`);
+  if(si===0&&s.area!==false)paths+=`<path d="M${pts[0]} L${pts.join(' L')} L${x(s.values.length-1)},${T+ih} L${x(0)},${T+ih}Z" fill="${s.color}" opacity=".09"/>`;
+  paths+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const li=s.values.length-1;paths+=`<circle cx="${x(li)}" cy="${y(s.values[li])}" r="3.5" fill="${s.color}" stroke="var(--surface)" stroke-width="2"/>`});
+ const legend=series.length>1?`<div class="legend" style="margin-bottom:6px">${series.map(s=>`<span><i class="dot" style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>`:'';
+ return `<div class="chart">${legend}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart">${g}${xl}${paths}</svg></div>`;
+}
+function barChart({groups,labels,h=210,fmt=n0}){
+ const W=760,H=h,L=40,Rp=10,T=12,B=26,iw=W-L-Rp,ih=H-T-B;const all=groups.flatMap(g=>g.values);const max=niceMax(Math.max(1,...all)*1.1);
+ const bw=iw/labels.length,gw=bw*.7,each=gw/groups.length,y=v=>T+ih-(v/max)*ih;
+ let g='<g class="grid">';for(let k=0;k<=4;k++){const v=max*k/4;g+=`<line x1="${L}" x2="${W-Rp}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`}g+='</g>';
+ let bars='';labels.forEach((l,i)=>{const x0=L+i*bw+(bw-gw)/2;groups.forEach((gr,k)=>{const v=gr.values[i];bars+=`<rect x="${x0+k*each+1}" y="${y(v)}" width="${Math.max(1,each-2)}" height="${T+ih-y(v)}" rx="2.5" fill="${gr.color}"/>`});bars+=`<text x="${L+i*bw+bw/2}" y="${H-6}" text-anchor="middle">${l}</text>`});
+ const legend=`<div class="legend" style="margin-bottom:6px">${groups.map(s=>`<span><i class="dot" style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>`;
+ return `<div class="chart">${legend}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart">${g}${bars}</svg></div>`;
+}
+
+/* ---------- aggregates ---------- */
+function sundaysAll(){return [...new Set(DB.attendance.map(a=>a.date))].sort()}
+function weekly(fn){const m={};DB.attendance.filter(a=>inScope(a.campus)).forEach(a=>{m[a.date]=(m[a.date]||0)+fn(a)});return m}
+function givingWeekly(){const m={};DB.giving.filter(g=>inScope(g.campus)).forEach(g=>{m[g.date]=(m[g.date]||0)+g.amount});return m}
+const sum=a=>a.reduce((x,y)=>x+y,0);
+function delta(cur,prev,money){if(!prev)return `<span class="d flat">No prior period</span>`;const p=(cur-prev)/prev*100;const c=p>1?'up':p<-1?'down':'flat';return `<span class="d ${c}">${p>0?'▲':p<0?'▼':''} ${Math.abs(p).toFixed(1)}% vs prior 12 weeks</span>`}
+
+/* ---------- views ---------- */
+function vDashboard(){
+ const weeks=sundaysAll(),last=weeks.slice(-12),prev=weeks.slice(-24,-12);
+ const ip=weekly(a=>a.inPerson),ft=weekly(a=>a.firstTime),gv=givingWeekly();
+ const avg=w=>w.length?sum(w.map(d=>ip[d]||0))/w.length:0;
+ const ftc=w=>sum(w.map(d=>ft[d]||0));const gs=w=>sum(w.map(d=>gv[d]||0));
+ const pc=w=>{const a=sum(w.map(d=>ip[d]||0));return a?gs(w)/a:0};
+ const ytd=t=>DB.milestones.filter(m=>m.type===t&&m.date>='2026-01-01'&&inScope(m.campus)).length;
+ const giveOk=can('giving');
+ const kpis=[
+  ['Avg weekly attendance',n0(avg(last)),delta(avg(last),avg(prev))],
+  ['First-time guests',n0(ftc(last)),delta(ftc(last),ftc(prev))],
+  ['Giving',giveOk?usd(gs(last)):null,giveOk?delta(gs(last),gs(prev)):''],
+  ['Per capita, weekly',giveOk?usd2(pc(last)):null,giveOk?delta(pc(last),pc(prev)):''],
+  ['Baptisms in 2026',ytd('Baptism'),'<span class="d flat">Since Jan 1</span>'],
+  ['Salvations in 2026',ytd('Salvation'),'<span class="d flat">Since Jan 1</span>'],
+ ];
+ const camps=S.user.campus!=='Both'?[S.user.campus]:S.campus==='All'?['Macon','Byron']:[S.campus];
+ const series=camps.map(c=>({name:c+' Campus',color:campusColor(c),values:weeks.map(d=>sum(DB.attendance.filter(a=>a.date===d&&a.campus===c).map(a=>a.inPerson)))}));
+ const queue=DB.people.filter(p=>p.stage==='New guest'&&inScope(p.campus)).sort((a,b)=>a.firstVisit<b.firstVisit?-1:1).slice(0,6);
+ const upcoming=DB.events.filter(e=>e.date>=iso(TODAY)&&inScope(e.campus)).sort((a,b)=>a.date<b.date?-1:1).slice(0,5);
+ const bg=DB.people.filter(p=>p.bgCheck&&inScope(p.campus)&&daysBetween(iso(TODAY),p.bgCheck)<60).sort((a,b)=>a.bgCheck<b.bgCheck?-1:1);
+ return `
+ <div class="kpis">${kpis.map(([l,v,d])=>`<div class="kpi"><span class="l">${l}</span>${v===null?`<span class="locked">${ico('lock')}Finance access only</span>`:`<span class="v">${v}</span>${d}`}</div>`).join('')}</div>
+ <div class="grid g-main">
+  <div class="card"><div class="cardhead"><h2>Weekly in-person attendance</h2><span class="sub">52 Sundays · ${scopeLabel()}</span></div>
+   ${lineChart({series,labels:weeks.map(fds),every:6})}</div>
+  <div class="card"><div class="cardhead"><h2>Guests waiting on a first contact</h2><a href="#guests" class="small">Open follow-up</a></div>
+   <div class="list">${queue.length?queue.map(p=>{const d=daysBetween(p.firstVisit,iso(TODAY));return `<div class="li"><div class="avatar">${p.first[0]}${p.last[0]}</div><div class="grow"><div class="t">${esc(p.first)} ${esc(p.last)}</div><div class="s">${p.campus} · visited ${fds(p.firstVisit)}</div></div><span class="pill ${d>7?'crit':d>3?'warn':'good'}">${d} days</span></div>`}).join(''):'<p class="muted">Everyone has been contacted.</p>'}</div></div>
+ </div>
+ <div class="grid g2">
+  <div class="card"><div class="cardhead"><h2>Coming up</h2><a href="#calendar" class="small">Calendar</a></div>
+   <div class="list">${upcoming.map(evRow).join('')}</div></div>
+  <div class="card"><div class="cardhead"><h2>Background checks due</h2><span class="sub">NexGen and Safety teams · next 60 days</span></div>
+   <div class="list">${bg.length?bg.map(p=>{const d=daysBetween(iso(TODAY),p.bgCheck);return `<div class="li"><div class="avatar">${p.first[0]}${p.last[0]}</div><div class="grow"><div class="t">${esc(p.first)} ${esc(p.last)}</div><div class="s">${esc(p.teams.join(', '))}</div></div><span class="pill ${d<0?'crit':'warn'}">${d<0?'Expired '+fds(p.bgCheck):'Expires '+fds(p.bgCheck)}</span></div>`}).join(''):'<p class="muted">No checks due.</p>'}</div></div>
+ </div>`;
+}
+function evRow(e){const d=pd(e.date);return `<div class="li"><div class="datebox"><span>${MON[d.getMonth()]}</span><b>${d.getDate()}</b></div><div class="grow"><div class="t">${esc(e.title)}</div><div class="s"><span class="campus"><i class="dot" style="background:${catColor(e.ministry)}"></i>${esc(e.ministry)} · ${e.campus==='Both'?'Both campuses':esc(e.campus)}</span></div></div>${e.capacity?`<span class="small muted tnum">${n0(e.registered||0)}/${n0(e.capacity)}</span>`:''}</div>`}
+
+function statusPill(s){const c={Member:'good','New Member':'acc','Regular Attender':'','Returning Guest':'warn','First-Time Guest':'crit'}[s]||'';return `<span class="pill ${c}">${esc(s)}</span>`}
+const campusTag=c=>`<span class="campus"><i class="dot" style="background:${campusColor(c)}"></i>${esc(c)}</span>`;
+function vPeople(){
+ const f=S.pf,q=f.q.toLowerCase();
+ const rows=DB.people.filter(p=>inScope(p.campus)&&(f.status==='All'||p.status===f.status)&&(f.team==='All'||p.teams.includes(f.team))&&(!q||`${p.first} ${p.last} ${p.email} ${p.phone}`.toLowerCase().includes(q))).sort((a,b)=>(a.last+a.first).localeCompare(b.last+b.first));
+ const counts=STATUSES.map(s=>[s,DB.people.filter(p=>p.status===s&&inScope(p.campus)).length]);
+ return `
+ <div class="kpis">${counts.map(([s,n])=>`<div class="kpi"><span class="l">${s}s</span><span class="v">${n}</span></div>`).join('')}</div>
+ <div class="card">
+  <div class="toolbar" style="margin-bottom:14px">
+   <label class="search">${ico('search')}<input class="input" id="pq" data-c="pq" placeholder="Search name, email or phone" value="${esc(f.q)}" aria-label="Search people"></label>
+   <select class="input" id="pstatus" data-c="pstatus" style="width:auto" aria-label="Status"><option>All</option>${STATUSES.map(s=>`<option ${f.status===s?'selected':''}>${s}</option>`).join('')}</select>
+   <select class="input" id="pteam" data-c="pteam" style="width:auto" aria-label="Team"><option value="All">All teams</option>${TEAMS.map(s=>`<option ${f.team===s?'selected':''}>${s}</option>`).join('')}</select>
+   <span class="spacer" style="flex:1"></span>
+   <span class="small muted">${rows.length} people</span>
+   ${can('people',2)?`<button class="btn primary" data-a="addPerson">${ico('plus')}Add person</button>`:''}
+  </div>
+  <div class="tablewrap"><table><thead><tr><th>Name</th><th>Status</th><th>Campus</th><th>Contact</th><th>Serving</th><th>First visit</th><th>Last attended</th><th>Source</th></tr></thead><tbody>
+  ${rows.map(p=>`<tr class="click" data-a="openPerson" data-id="${p.id}"><td class="name">${esc(p.first)} ${esc(p.last)}</td><td>${statusPill(p.status)}</td><td>${campusTag(p.campus)}</td><td class="muted small">${esc(p.email)}<br>${esc(p.phone)}</td><td class="small">${p.teams.length?esc(p.teams.join(', ')):'<span class="muted">—</span>'}</td><td class="tnum">${fd(p.firstVisit)}</td><td class="tnum">${fd(p.lastAttended)}</td><td><span class="pill">${esc(p.source)}</span></td></tr>`).join('')||'<tr><td colspan="8" class="muted">No one matches these filters.</td></tr>'}
+  </tbody></table></div>
+ </div>`;
+}
+function tl(items){return items.length?`<div class="timeline">${items.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0).map(i=>`<div class="tl" style="--tc:${i.c||'var(--accent)'}"><div class="small muted">${fd(i.d)}${i.t?' · '+esc(i.t):''}</div><div><b>${esc(i.title)}</b>${i.by?` <span class="muted small">by ${esc(i.by)}</span>`:''}</div>${i.note?`<div class="small">${esc(i.note)}</div>`:''}</div>`).join('')}</div>`:'<p class="muted small">Nothing logged yet.</p>'}
+const lastFU=(pid,kind)=>DB.followups.filter(f=>f.personId===pid&&f.kind===kind).sort((a,b)=>a.date<b.date?1:-1)[0];
+const welcomeFor=pid=>DB.texts.filter(t=>t.personId===pid&&t.auto).sort((a,b)=>a.date<b.date?1:-1)[0];
+const textPill=t=>!t?'<span class="pill">No text</span>':t.status==='Delivered'?'<span class="pill good">Delivered</span>':`<span class="pill crit">${esc(t.status)}</span>`;
+function vGuests(){
+ const G=S.g,edit=can('guests',2);const guests=DB.people.filter(p=>p.stage&&inScope(p.campus));const since=daysAgo(30);
+ const forms=guests.filter(p=>p.firstVisit>=since).length;const ids=new Set(guests.map(p=>p.id));
+ const tx=DB.texts.filter(t=>t.auto&&t.date>=since&&(!t.personId||ids.has(t.personId)));const deliv=tx.filter(t=>t.status==='Delivered').length;
+ const fus=DB.followups.filter(f=>f.kind==='guest'&&ids.has(f.personId));
+ const flow=[['Taps the NFC tag','At the Welcome Center or on a seat card.',''],['Fills out the Connect Card','Name, phone, campus, prayer request.',`${forms} forms in 30 days`],['Added here as a New guest','No typing for the team.',`${guests.filter(p=>p.stage==='New guest').length} waiting now`],['Clearstream sends a welcome text','Within minutes of submitting.',`${tx.length} sent · ${tx.length?Math.round(deliv/tx.length*100):0}% delivered`],['Assimilation logs follow-ups','Calls, cards, in-person visits.',`${fus.filter(f=>f.date>=since).length} logged in 30 days`]];
+ const head=`<div class="card"><div class="cardhead"><h2>How a guest gets connected</h2>${edit?`<button class="btn primary" data-a="tapDemo">${ico('plus')}Try a guest tap</button>`:''}</div>
+  <div class="flow">${flow.map(([b,sp,em],i)=>`<div class="fstep"><span class="n">${i+1}</span><b>${b}</b><span>${sp}</span>${em?`<em>${em}</em>`:''}</div>`).join('')}</div>
+  <p class="small muted" style="margin:12px 0 0">Steps 1 to 4 run on their own once Subsplash and Clearstream are connected in the live build. Step 5 is where your team records each touchpoint.</p></div>
+  <div class="seg" style="align-self:flex-start">${[['stages','Guests by stage'],['texts','Text log'],['log','Follow-up log']].map(([k,l])=>`<button class="${G.tab===k?'on':''}" data-a="gTab" data-t="${k}">${l}</button>`).join('')}</div>`;
+ if(G.tab==='texts'){const all=DB.texts.filter(t=>!t.personId||ids.has(t.personId)).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);const failed=all.filter(t=>t.status!=='Delivered');
+  return head+`<div class="kpis"><div class="kpi"><span class="l">Welcome texts · 30 days</span><span class="v">${tx.length}</span></div><div class="kpi"><span class="l">Delivered</span><span class="v up">${deliv}</span></div><div class="kpi"><span class="l">Failed</span><span class="v ${failed.length?'down':''}">${failed.length}</span><span class="d flat">Usually a mistyped number. Call instead.</span></div></div>
+  <div class="card"><div class="cardhead"><h2>Messages sent from Clearstream</h2><span class="sub">Newest first</span></div><div class="tablewrap"><table><thead><tr><th>Sent</th><th>To</th><th>Phone</th><th>Message</th><th>Status</th><th>Type</th></tr></thead><tbody>
+  ${all.slice(0,80).map(t=>`<tr ${t.personId?`class="click" data-a="openPerson" data-id="${t.personId}"`:''}><td class="tnum">${fds(t.date)}${t.time?' · '+esc(t.time):''}</td><td class="name">${esc(t.name)}</td><td class="muted">${esc(t.phone)}</td><td class="small" style="white-space:normal;min-width:260px;max-width:420px">${esc(t.message)}</td><td>${textPill(t)}</td><td>${t.auto?'<span class="pill acc">Automatic</span>':'<span class="pill">Imported</span>'}</td></tr>`).join('')}</tbody></table></div></div>`}
+ if(G.tab==='log'){const all=fus.sort((a,b)=>a.date<b.date?1:-1);const name=id=>{const p=DB.people.find(x=>x.id===id);return p?`${p.first} ${p.last}`:'—'};
+  return head+`<div class="card"><div class="cardhead"><h2>Every follow-up logged</h2><span class="sub">${all.length} entries · ${scopeLabel()}</span></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Guest</th><th>Follow-up</th><th>By</th><th>Notes</th></tr></thead><tbody>
+  ${all.slice(0,100).map(f=>`<tr class="click" data-a="openPerson" data-id="${f.personId}"><td class="tnum">${fd(f.date)}</td><td class="name">${esc(name(f.personId))}</td><td>${esc(f.type)}</td><td class="muted">${esc(f.by)}</td><td class="small" style="white-space:normal;min-width:220px">${esc(f.note)}</td></tr>`).join('')}</tbody></table></div></div>`}
+ const tiles=STAGES.map((st,i)=>{const list=guests.filter(p=>p.stage===st);const late=i<3?list.filter(p=>daysBetween(p.stageDate,iso(TODAY))>7).length:0;
+  return `<button class="tile ${G.stage===st?'on':''}" data-a="gStage" data-s="${st}"><span class="l">${st}</span><span class="v">${list.length}</span><span class="s ${late?'down':'flat'}">${late?`${late} waiting 7+ days`:i<3?'All on track':'&nbsp;'}</span></button>`}).join('');
+ const q=G.q.toLowerCase();const list=guests.filter(p=>p.stage===G.stage&&(!q||`${p.first} ${p.last} ${p.phone}`.toLowerCase().includes(q))).sort((a,b)=>a.stageDate<b.stageDate?-1:1);
+ return head+`<div class="tiles">${tiles}</div>
+ <div class="card"><div class="cardhead"><h2>${G.stage}</h2><label class="search">${ico('search')}<input class="input" id="gq" data-c="gq" placeholder="Search this stage" value="${esc(G.q)}" aria-label="Search guests"></label></div>
+ <div class="tablewrap"><table><thead><tr><th>Guest</th><th>Campus</th><th>First visit</th><th>Came in through</th><th>Welcome text</th><th>Last follow-up</th><th>In this stage</th></tr></thead><tbody>
+ ${list.map(p=>{const f=lastFU(p.id,'guest'),d=daysBetween(p.stageDate,iso(TODAY));const st=STAGES.indexOf(p.stage);return `<tr class="click" data-a="openPerson" data-id="${p.id}"><td class="name">${esc(p.first)} ${esc(p.last)}<div class="small muted">${esc(p.phone)}</div></td><td>${campusTag(p.campus)}</td><td class="tnum">${fd(p.firstVisit)}</td><td class="small">${esc(p.formSource||'Entered by staff')}</td><td>${textPill(welcomeFor(p.id))}</td><td class="small">${f?`${esc(f.type)} · ${fds(f.date)}<div class="muted">${esc(f.by)}</div>`:'<span class="muted">None yet</span>'}</td><td>${st<3?`<span class="pill ${d>7?'crit':d>3?'warn':'good'}">${d} days</span>`:`<span class="muted small">${d} days</span>`}</td></tr>`}).join('')||`<tr><td colspan="7" class="muted">No guests in ${G.stage.toLowerCase()} right now.</td></tr>`}
+ </tbody></table></div><p class="small muted" style="margin:10px 0 0">Open a guest to see their text and follow-up history and to log the next step.</p></div>`;
+}
+function vVolunteers(){
+ const vols=DB.people.filter(p=>p.teams.length&&inScope(p.campus));
+ const bgStat=p=>{if(!p.bgCheck)return '<span class="muted">Not required</span>';const d=daysBetween(iso(TODAY),p.bgCheck);return d<0?'<span class="pill crit">Expired</span>':d<60?`<span class="pill warn">Due ${fds(p.bgCheck)}</span>`:`<span class="pill good">Valid to ${fds(p.bgCheck)}</span>`};
+ return `
+ <div class="kpis">${TEAMS.map(t=>{const n=vols.filter(p=>p.teams.includes(t)).length;return `<div class="kpi"><span class="l">${t}</span><span class="v">${n}</span><span class="d flat">${n<4?'<span class="down">Needs volunteers</span>':'Serving'}</span></div>`}).join('')}</div>
+ <div class="card"><div class="cardhead"><h2>Volunteer roster</h2><span class="sub">${vols.length} serving · ${scopeLabel()}</span></div>
+ <div class="tablewrap"><table><thead><tr><th>Name</th><th>Team</th><th>Campus</th><th>Phone</th><th>Background check</th><th>Last served</th></tr></thead><tbody>
+ ${vols.sort((a,b)=>a.teams[0].localeCompare(b.teams[0])).map(p=>`<tr class="click" data-a="openPerson" data-id="${p.id}"><td class="name">${esc(p.first)} ${esc(p.last)}</td><td>${esc(p.teams.join(', '))}</td><td>${campusTag(p.campus)}</td><td class="muted">${esc(p.phone)}</td><td>${bgStat(p)}</td><td class="tnum">${fd(p.lastAttended)}</td></tr>`).join('')}
+ </tbody></table></div></div>`;
+}
+function vMilestones(){
+ const ms=DB.milestones.filter(m=>inScope(m.campus)).sort((a,b)=>a.date<b.date?1:-1);
+ const months=[];for(let i=11;i>=0;i--){const d=new Date(2026,9-i,1);months.push([d.getFullYear(),d.getMonth()])}
+ const cnt=t=>months.map(([y,m])=>ms.filter(x=>x.type===t&&pd(x.date).getFullYear()===y&&pd(x.date).getMonth()===m).length);
+ const fu=s=>({Pending:'crit',Contacted:'warn','In class':'acc',Connected:'good'}[s]);
+ return `
+ <div class="kpis">
+  <div class="kpi"><span class="l">Baptisms · last 12 months</span><span class="v">${sum(cnt('Baptism'))}</span></div>
+  <div class="kpi"><span class="l">Salvations · last 12 months</span><span class="v">${sum(cnt('Salvation'))}</span></div>
+  <div class="kpi"><span class="l">Awaiting follow-up</span><span class="v">${ms.filter(m=>m.followUp==='Pending').length}</span><span class="d down">Pending first contact</span></div>
+ </div>
+ <div class="card"><div class="cardhead"><h2>By month</h2><span class="sub">${scopeLabel()}</span></div>${barChart({labels:months.map(([y,m])=>MON[m]),groups:[{name:'Baptisms',color:'var(--accent)',values:cnt('Baptism')},{name:'Salvations',color:'var(--c-worship)',values:cnt('Salvation')}]})}</div>
+ <div class="card"><div class="cardhead"><h2>Recorded decisions</h2>${can('milestones',2)?`<button class="btn primary" data-a="addMilestone">${ico('plus')}Record</button>`:''}</div>
+ <div class="tablewrap"><table><thead><tr><th>Date</th><th>Type</th><th>Name</th><th>Campus</th><th>Service</th><th>Follow-up</th></tr></thead><tbody>
+ ${ms.map(m=>`<tr><td class="tnum">${fd(m.date)}</td><td><span class="pill ${m.type==='Baptism'?'acc':''}">${m.type}</span></td><td class="name">${esc(m.name)}</td><td>${campusTag(m.campus)}</td><td class="muted">${esc(m.service)}</td><td>${can('milestones',2)?`<select class="input" style="width:auto;padding:3px 8px" data-c="fu" data-id="${m.id}" id="fu-${m.id}" aria-label="Follow-up status">${['Pending','Contacted','In class','Connected'].map(s=>`<option ${s===m.followUp?'selected':''}>${s}</option>`).join('')}</select>`:`<span class="pill ${fu(m.followUp)}">${m.followUp}</span>`}</td></tr>`).join('')}
+ </tbody></table></div></div>`;
+}
+function vAttendance(){
+ const weeks=sundaysAll();const recs=DB.attendance.filter(a=>inScope(a.campus)).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:a.campus.localeCompare(b.campus));
+ const ip=weekly(a=>a.inPerson),on=weekly(a=>a.online),kd=weekly(a=>a.kids);
+ const last=weeks.slice(-12),avg=m=>sum(last.map(d=>m[d]||0))/last.length;
+ const peak=weeks.reduce((b,d)=>(ip[d]||0)>(ip[b]||0)?d:b,weeks[0]);
+ return `
+ <div class="kpis">
+  <div class="kpi"><span class="l">Avg in person · 12 wks</span><span class="v">${n0(avg(ip))}</span></div>
+  <div class="kpi"><span class="l">Avg online · 12 wks</span><span class="v">${n0(avg(on))}</span></div>
+  <div class="kpi"><span class="l">Avg kids · 12 wks</span><span class="v">${n0(avg(kd))}</span></div>
+  <div class="kpi"><span class="l">Highest Sunday</span><span class="v">${n0(ip[peak]||0)}</span><span class="d flat">${fd(peak)}</span></div>
+ </div>
+ <div class="card"><div class="cardhead"><h2>In person and online</h2><span class="sub">${scopeLabel()}</span></div>
+ ${lineChart({series:[{name:'In person',color:'var(--accent)',values:weeks.map(d=>ip[d]||0)},{name:'Online (Subsplash)',color:'var(--c-worship)',values:weeks.map(d=>on[d]||0)}],labels:weeks.map(fds),every:6})}</div>
+ <div class="card"><div class="cardhead"><h2>Service counts</h2>${can('attendance',2)?`<button class="btn primary" data-a="addAttendance">${ico('plus')}Log a service</button>`:''}</div>
+ <div class="tablewrap"><table><thead><tr><th>Sunday</th><th>Campus</th><th>Service</th><th class="num">In person</th><th class="num">Online</th><th class="num">Kids</th><th class="num">First-time</th><th>Source</th></tr></thead><tbody>
+ ${recs.slice(0,60).map(a=>`<tr><td class="tnum">${fd(a.date)}</td><td>${campusTag(a.campus)}</td><td class="muted">${esc(a.service)}</td><td class="num">${n0(a.inPerson)}</td><td class="num">${n0(a.online)}</td><td class="num">${n0(a.kids)}</td><td class="num">${n0(a.firstTime)}</td><td><span class="pill">${esc(a.source)}</span></td></tr>`).join('')}
+ </tbody></table></div><p class="small muted" style="margin:10px 0 0">Showing the latest 60 services. Export for the full history.</p></div>`;
+}
+function vGiving(){
+ const weeks=sundaysAll(),gv=givingWeekly(),ip=weekly(a=>a.inPerson);
+ const last=weeks.slice(-12),prev=weeks.slice(-24,-12);
+ const gs=w=>sum(w.map(d=>gv[d]||0)),pc=w=>{const a=sum(w.map(d=>ip[d]||0));return a?gs(w)/a:0};
+ const ytdRecs=DB.giving.filter(g=>g.date>='2026-01-01'&&inScope(g.campus));const ytd=sum(ytdRecs.map(g=>g.amount));
+ const byFund=FUNDS.map(f=>[f,sum(ytdRecs.filter(g=>g.fund===f).map(g=>g.amount))]);const fmax=Math.max(...byFund.map(x=>x[1]),1);
+ const fundColor=['var(--accent)','var(--c-family)','var(--c-outreach)','var(--c-worship)'];
+ const kfmt=v=>v>=1000?'$'+Math.round(v/1000)+'k':'$'+Math.round(v);
+ return `
+ <div class="kpis">
+  <div class="kpi"><span class="l">Last 12 weeks</span><span class="v">${usd(gs(last))}</span>${delta(gs(last),gs(prev))}</div>
+  <div class="kpi"><span class="l">2026 year to date</span><span class="v">${usd(ytd)}</span><span class="d flat">Jan 1 – ${fds(weeks[weeks.length-1])}</span></div>
+  <div class="kpi"><span class="l">Avg weekly giving</span><span class="v">${usd(gs(last)/12)}</span><span class="d flat">Last 12 weeks</span></div>
+  <div class="kpi"><span class="l">Per capita, weekly</span><span class="v">${usd2(pc(last))}</span>${delta(pc(last),pc(prev))}</div>
+ </div>
+ <div class="note"><b>How per capita is figured:</b> total giving for the period ÷ total in-person attendance for the same Sundays. It reads as "average given per attender, per week." Online viewers are left out so the number stays comparable year to year.</div>
+ <div class="grid g-main">
+  <div class="card"><div class="cardhead"><h2>Weekly giving</h2><span class="sub">All funds · ${scopeLabel()}</span></div>${lineChart({series:[{name:'Giving',color:'var(--good)',values:weeks.map(d=>gv[d]||0)}],labels:weeks.map(fds),every:6,fmt:kfmt})}</div>
+  <div class="card"><div class="cardhead"><h2>2026 by fund</h2></div>${byFund.map(([f,v],i)=>`<div class="hbar"><span>${f}</span><span class="bar"><i style="width:${v/fmax*100}%;background:${fundColor[i]}"></i></span><b class="tnum">${usd(v)}</b></div>`).join('')}
+  <p class="small muted" style="margin:12px 0 0">Gifts are imported as fund totals from Realm. Individual donor records stay in Realm for statements.</p></div>
+ </div>
+ <div class="card"><div class="cardhead"><h2>Per capita trend</h2><span class="sub">Giving per in-person attender, by Sunday</span></div>${lineChart({series:[{name:'Per capita',color:'var(--accent)',values:weeks.map(d=>ip[d]?(gv[d]||0)/ip[d]:0)}],labels:weeks.map(fds),every:6,fmt:v=>'$'+Math.round(v),h:190})}</div>`;
+}
+function bookingsFor(e){return (DB.bookings||[]).filter(b=>b.eventId===e.id)}
+function vEvents(){
+ const E=S.ev,today=iso(TODAY);
+ const ev=DB.events.filter(e=>inScope(e.campus)&&(E.min==='All'||e.ministry===E.min)&&(E.when==='upcoming'?e.date>=today:e.date<today)).sort((a,b)=>E.when==='upcoming'?(a.date<b.date?-1:1):(a.date<b.date?1:-1));
+ const mins=[...new Set(DB.events.map(e=>e.ministry))].sort();
+ let last='',rows='';
+ ev.forEach(e=>{const d=pd(e.date),mk=`${MONTHS[d.getMonth()]} ${d.getFullYear()}`;if(mk!==last){rows+=`<div class="mhead">${mk}</div>`;last=mk}
+  const bk=bookingsFor(e),missing=bk.some(b=>Object.values(b.forms).includes('Missing'));
+  const space=E.when!=='upcoming'?'':!bk.length?'<span class="pill warn">No space booked</span>':missing?'<span class="pill warn">Forms missing</span>':'<span class="pill good">Space booked</span>';
+  rows+=`<div class="li evrow" data-a="openEvent" data-id="${e.id}"><div class="datebox"><span>${MON[d.getMonth()]}</span><b>${d.getDate()}</b></div><div class="grow"><div class="t">${esc(e.title)}</div><div class="s"><span class="campus"><i class="dot" style="background:${catColor(e.ministry)}"></i>${esc(e.ministry)} · ${e.campus==='Both'?'Both campuses':esc(e.campus)}</span></div></div>
+   <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">${e.capacity?`<span class="small tnum">${n0(e.registered||0)} of ${n0(e.capacity)} registered</span><span class="bar" style="width:110px"><i style="width:${Math.min(100,(e.registered||0)/e.capacity*100)}%"></i></span>`:'<span class="small muted">No registration</span>'}${space}</div></div>`});
+ return `<div class="toolbar"><div class="seg">${[['upcoming','Upcoming'],['past','Past']].map(([k,l])=>`<button class="${E.when===k?'on':''}" data-a="evWhen" data-k="${k}">${l}</button>`).join('')}</div>
+  <select class="input" id="evmin" data-c="evmin" style="width:auto" aria-label="Ministry"><option value="All">All ministries</option>${mins.map(m=>`<option ${E.min===m?'selected':''}>${m}</option>`).join('')}</select>
+  <span style="flex:1"></span>${can('events',2)?`<button class="btn primary" data-a="addEvent">${ico('plus')}Add event</button>`:''}</div>
+ <div class="card"><div class="list">${rows||'<p class="muted">No events here yet.</p>'}</div></div>
+ <p class="small muted" style="margin:0">Registrations come in from Subsplash and Realm. Open an event to see its details and the rooms booked for it.</p>`;
+}
+function vCalendar(){
+ const c=S.cal,ev=DB.events.filter(e=>inScope(e.campus));
+ const onDay=s=>ev.filter(e=>e.date===s);
+ const legend=`<div class="legend">${Object.keys(CATS).map(k=>`<span><i class="dot" style="background:${catColor(k)}"></i>${k}</span>`).join('')}</div>`;
+ const mini=(y,m)=>{const first=new Date(y,m,1),start=first.getDay(),days=new Date(y,m+1,0).getDate();let h='SMTWTFS'.split('').map(d=>`<div class="h">${d}</div>`).join('');for(let i=0;i<start;i++)h+='<div></div>';
+  for(let d=1;d<=days;d++){const s=iso(new Date(y,m,d)),e=onDay(s);h+=`<div class="${e.length?'has':''} ${s===iso(TODAY)?'td':''}" ${e.length?`style="--ev:${catColor(e[0].ministry)}" title="${esc(e.map(x=>x.title).join(', '))}"`:''}>${d}</div>`}
+  return `<div class="mini"><h4>${MONTHS[m]} ${y}</h4><div class="mg">${h}</div></div>`};
+ let body='',title='';
+ if(c.mode==='Month'){title=`${MONTHS[c.m]} ${c.y}`;const first=new Date(c.y,c.m,1),start=new Date(c.y,c.m,1-first.getDay());
+  let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="dow">${d}</div>`).join('');
+  for(let i=0;i<42;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),s=iso(d);if(i===35&&d.getMonth()!==c.m)break;
+   h+=`<div class="day ${d.getMonth()!==c.m?'out':''} ${s===iso(TODAY)?'today':''}"><span class="num">${d.getDate()}</span>${onDay(s).map(e=>`<div class="ev" style="color:${catColor(e.ministry)}" title="${esc(e.title)}"><span>${esc(e.title)}</span></div>`).join('')}</div>`}
+  body=`<div class="month">${h}</div>`;}
+ else if(c.mode==='Quarters'){title=`Q${c.q+1} ${c.y}`;const ms=[0,1,2].map(i=>c.q*3+i);
+  body=`<div class="years">${ms.map(m=>{const list=ev.filter(e=>{const d=pd(e.date);return d.getFullYear()===c.y&&d.getMonth()===m});return `<div>${mini(c.y,m)}<div class="qlist">${list.map(e=>`<div class="ev" style="color:${catColor(e.ministry)}"><span>${fds(e.date)} · ${esc(e.title)}</span></div>`).join('')||'<span class="small muted">No events yet</span>'}</div></div>`}).join('')}</div>`;}
+ else{title=String(c.y);body=`<div class="years">${[...Array(12).keys()].map(m=>mini(c.y,m)).join('')}</div>`}
+ return `
+ <div class="calhead"><h2>${title}</h2>
+  <button class="iconbtn" data-a="calNav" data-d="-1" aria-label="Previous">${ico('chevL')}</button><button class="iconbtn" data-a="calNav" data-d="1" aria-label="Next">${ico('chevR')}</button><button class="btn" data-a="calToday">Today</button>
+  <span style="flex:1"></span>
+  <div class="seg">${['Year','Quarters','Month'].map(m=>`<button class="${c.mode===m?'on':''}" data-a="calMode" data-m="${m}">${m}</button>`).join('')}</div>
+  <button class="btn" data-a="exportPreset" data-ds="events">${ico('download')}Export CSV</button>
+ </div>
+ ${legend}${body}
+ <div class="note">Bringing over the 2027 Strategic Calendar: use its <b>Export CSV</b> button, then import that file under <a href="#data">Import &amp; Export</a> with the source set to <b>2027 Calendar</b>. Every event lands here and on the Events list.</div>`;
+}
+
+/* ---------- congregational care ---------- */
+const careTag=c=>`<span class="campus"><i class="dot" style="background:${CARE_COLOR[c]||'var(--muted)'}"></i>${esc(c)}</span>`;
+function nextChip(c){if(c.status!=='Active'||!c.nextContact)return '<span class="muted">—</span>';const d=daysBetween(iso(TODAY),c.nextContact);return d<0?`<span class="pill crit">Overdue · ${fds(c.nextContact)}</span>`:d===0?'<span class="pill warn">Today</span>':`<span class="pill">${fds(c.nextContact)}</span>`}
+function vCare(){
+ const C=S.c,edit=can('care',2);const cases=DB.care.filter(c=>inScope(c.campus));const active=cases.filter(c=>c.status==='Active');const today=iso(TODAY);
+ const overdue=active.filter(c=>c.nextContact&&c.nextContact<today);const week=active.filter(c=>c.nextContact&&c.nextContact>=today&&c.nextContact<=iso(new Date(2026,9,34)));
+ const ids=new Set(cases.map(c=>c.id));const fus=DB.followups.filter(f=>f.kind==='care'&&ids.has(f.caseId));
+ const head=`<div class="kpis"><div class="kpi"><span class="l">Active care cases</span><span class="v">${active.length}</span></div><div class="kpi"><span class="l">Overdue for contact</span><span class="v ${overdue.length?'down':''}">${overdue.length}</span></div><div class="kpi"><span class="l">Due in the next 7 days</span><span class="v">${week.length}</span></div><div class="kpi"><span class="l">Follow-ups · 30 days</span><span class="v">${fus.filter(f=>f.date>=daysAgo(30)).length}</span></div></div>
+ <div class="toolbar"><div class="seg">${[['cases','Care cases'],['log','Follow-ups']].map(([k,l])=>`<button class="${C.tab===k?'on':''}" data-a="cTab" data-t="${k}">${l}</button>`).join('')}</div><span style="flex:1"></span><span class="small muted">${ico('lock')} Only roles with Congregational Care access can see this section.</span>${edit?`<button class="btn primary" data-a="addCase">${ico('plus')}Open a care case</button>`:''}</div>`;
+ const name=c=>esc(c.name);
+ if(C.tab==='log'){const due=[...overdue,...week].sort((a,b)=>a.nextContact<b.nextContact?-1:1);const byId=Object.fromEntries(cases.map(c=>[c.id,c]));
+  return head+`<div class="grid g-main"><div class="card"><div class="cardhead"><h2>Follow-up log</h2><span class="sub">${fus.length} entries</span></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Member</th><th>Care type</th><th>Follow-up</th><th>By</th><th>Notes</th></tr></thead><tbody>
+  ${fus.sort((a,b)=>a.date<b.date?1:-1).slice(0,100).map(f=>{const c=byId[f.caseId];return `<tr class="click" data-a="openCase" data-id="${f.caseId}"><td class="tnum">${fd(f.date)}</td><td class="name">${name(c)}</td><td>${careTag(c.category)}</td><td>${esc(f.type)}</td><td class="muted">${esc(f.by)}</td><td class="small" style="white-space:normal;min-width:200px">${esc(f.note)}</td></tr>`}).join('')}</tbody></table></div></div>
+  <div class="card"><div class="cardhead"><h2>Who to reach next</h2></div><div class="list">${due.map(c=>`<div class="li click" data-a="openCase" data-id="${c.id}" style="cursor:pointer"><div class="grow"><div class="t">${name(c)}</div><div class="s">${esc(c.category)} · ${esc(c.assigned)}</div></div>${nextChip(c)}</div>`).join('')||'<p class="muted">Everyone is up to date.</p>'}</div></div></div>`}
+ const tiles=['All active',...CARE_CATS,'Closed'].map(t=>{const n=t==='All active'?active.length:t==='Closed'?cases.filter(c=>c.status==='Closed').length:active.filter(c=>c.category===t).length;const od=t==='Closed'?0:(t==='All active'?overdue:overdue.filter(c=>c.category===t)).length;
+  return `<button class="tile ${C.cat===t?'on':''}" data-a="cCat" data-s="${t}"><span class="l">${t}</span><span class="v">${n}</span><span class="s ${od?'down':'flat'}">${od?od+' overdue':'&nbsp;'}</span></button>`}).join('');
+ const list=(C.cat==='All active'?active:C.cat==='Closed'?cases.filter(c=>c.status==='Closed'):active.filter(c=>c.category===C.cat)).sort((a,b)=>(a.nextContact||'9')<(b.nextContact||'9')?-1:1);
+ return head+`<div class="tiles">${tiles}</div><div class="card"><div class="cardhead"><h2>${C.cat}</h2><span class="sub">${list.length} ${list.length===1?'person':'people'}</span></div><div class="tablewrap"><table><thead><tr><th>Member</th><th>Care type</th><th>Situation</th><th>Where</th><th>Care lead</th><th>Last contact</th><th>Next contact</th></tr></thead><tbody>
+ ${list.map(c=>{const f=DB.followups.filter(x=>x.caseId===c.id).sort((a,b)=>a.date<b.date?1:-1)[0];return `<tr class="click" data-a="openCase" data-id="${c.id}"><td class="name">${name(c)}<div class="small muted">${esc(c.campus)}</div></td><td>${careTag(c.category)}</td><td class="small">${esc(c.detail)}</td><td class="small muted">${esc(c.location)}</td><td class="small">${esc(c.assigned)}</td><td class="small">${f?`${esc(f.type)} · ${fds(f.date)}`:'<span class="muted">None yet</span>'}</td><td>${nextChip(c)}</td></tr>`}).join('')||'<tr><td colspan="7" class="muted">No one in this group right now.</td></tr>'}
+ </tbody></table></div></div>`;
+}
+
+/* ---------- nexgen ---------- */
+const roomRatio=r=>{for(const c in ROOMS){const f=ROOMS[c].find(x=>x[0]===r);if(f)return f[1]}return null};
+function vNexgen(){
+ const recs=DB.kids.filter(k=>inScope(k.campus));const weeks=[...new Set(recs.map(k=>k.date))].sort();const last=weeks.slice(-12);
+ const tot=(d,f='kids')=>sum(recs.filter(k=>k.date===d).map(k=>k[f]||0));const avg=f=>last.length?sum(last.map(d=>tot(d,f)))/last.length:0;
+ const camps=S.user.campus!=='Both'?[S.user.campus]:S.campus==='All'?['Macon','Byron']:[S.campus];
+ const latest=weeks[weeks.length-1];const lrows=recs.filter(k=>k.date===latest).sort((a,b)=>a.campus.localeCompare(b.campus));
+ const vols=DB.people.filter(p=>p.teams.some(t=>NEXGEN_TEAMS.includes(t))&&inScope(p.campus));
+ const bgState=p=>{if(!p.bgCheck)return 'Missing';const d=daysBetween(iso(TODAY),p.bgCheck);return d<0?'Expired':d<60?'Due soon':'Valid'};
+ const bgPill=p=>{const s=bgState(p);return s==='Valid'?`<span class="pill good">Valid to ${fd(p.bgCheck)}</span>`:s==='Due soon'?`<span class="pill warn">Due ${fd(p.bgCheck)}</span>`:s==='Expired'?`<span class="pill crit">Expired ${fd(p.bgCheck)}</span>`:'<span class="pill crit">Missing</span>'};
+ const vf=vols.filter(p=>S.nb==='All'||bgState(p)===S.nb);const ex=vols.filter(p=>['Expired','Missing'].includes(bgState(p))).length;
+ return `<div class="kpis"><div class="kpi"><span class="l">Kids per Sunday · 12 wks</span><span class="v">${n0(avg('kids'))}</span></div><div class="kpi"><span class="l">First-time kids · 12 wks</span><span class="v">${n0(sum(last.map(d=>tot(d,'firstTime'))))}</span></div><div class="kpi"><span class="l">Volunteers per Sunday</span><span class="v">${n0(avg('volunteers'))}</span><span class="d flat">${(avg('kids')/Math.max(1,avg('volunteers'))).toFixed(1)} kids per volunteer</span></div><div class="kpi"><span class="l">Background checks</span><span class="v ${ex?'down':''}">${ex}</span><span class="d ${ex?'down':'flat'}">expired or missing</span></div></div>
+ <div class="card"><div class="cardhead"><h2>Kids checked in each Sunday</h2><span class="sub">From KidCheck · ${scopeLabel()}</span></div>${lineChart({series:camps.map(c=>({name:c+' Campus',color:campusColor(c),values:weeks.map(d=>sum(recs.filter(k=>k.date===d&&k.campus===c).map(k=>k.kids)))})),labels:weeks.map(fds),every:6})}</div>
+ <div class="card"><div class="cardhead"><h2>Rooms on ${fd(latest)}</h2><div class="toolbar"><span class="small muted">Import weekly KidCheck reports under Import &amp; Export</span>${can('nexgen',2)?`<button class="btn primary" data-a="addKids">${ico('plus')}Log check-ins</button>`:''}</div></div>
+ <div class="tablewrap"><table><thead><tr><th>Room</th><th>Campus</th><th class="num">Kids</th><th class="num">First-time</th><th class="num">Volunteers</th><th>Ratio</th></tr></thead><tbody>
+ ${lrows.map(k=>{const r=roomRatio(k.room),per=k.kids/Math.max(1,k.volunteers);return `<tr><td class="name">${esc(k.room)}</td><td>${campusTag(k.campus)}</td><td class="num">${k.kids}</td><td class="num">${k.firstTime}</td><td class="num">${k.volunteers}</td><td>${r?`<span class="pill ${per>r?'crit':'good'}">${per.toFixed(1)} per volunteer${per>r?` · goal ${r}`:''}</span>`:`${per.toFixed(1)}`}</td></tr>`}).join('')}
+ </tbody></table></div></div>
+ <div class="card"><div class="cardhead"><h2>NexGen volunteers</h2><div class="seg">${['All','Valid','Due soon','Expired','Missing'].map(k=>`<button class="${S.nb===k?'on':''}" data-a="nbFilter" data-k="${k}">${k}</button>`).join('')}</div></div>
+ <div class="tablewrap"><table><thead><tr><th>Name</th><th>Team</th><th>Campus</th><th>Phone</th><th>Background check</th><th>Last served</th></tr></thead><tbody>
+ ${vf.map(p=>`<tr class="click" data-a="openPerson" data-id="${p.id}"><td class="name">${esc(p.first)} ${esc(p.last)}</td><td>${esc(p.teams.filter(t=>NEXGEN_TEAMS.includes(t)).join(', '))}</td><td>${campusTag(p.campus)}</td><td class="muted">${esc(p.phone)}</td><td>${bgPill(p)}</td><td class="tnum">${fd(p.lastAttended)}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">No volunteers match.</td></tr>'}
+ </tbody></table></div></div>
+ <div class="card"><div class="cardhead"><h2>Check-in history</h2><span class="sub">Latest 40 entries</span></div><div class="tablewrap"><table><thead><tr><th>Sunday</th><th>Campus</th><th>Room</th><th class="num">Kids</th><th class="num">First-time</th><th class="num">Volunteers</th><th>Source</th></tr></thead><tbody>
+ ${recs.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0).slice(0,40).map(k=>`<tr><td class="tnum">${fd(k.date)}</td><td>${campusTag(k.campus)}</td><td>${esc(k.room)}</td><td class="num">${k.kids}</td><td class="num">${k.firstTime}</td><td class="num">${k.volunteers}</td><td><span class="pill">${esc(k.source)}</span></td></tr>`).join('')}
+ </tbody></table></div></div>`;
+}
+
+/* ---------- small groups ---------- */
+function groupStats(g){const su=DB.signups.filter(s=>s.groupId===g.id),att=su.filter(s=>s.attended).length,wk=DB.gweeks.filter(w=>w.groupId===g.id);return {su:su.length,att,wk,avg:wk.length?sum(wk.map(w=>w.count))/wk.length:0}}
+function vGroups(){
+ const G=S.grp,edit=can('groups',2);const camp=DB.campaigns.find(c=>c.id===G.camp);
+ const groups=DB.groups.filter(g=>inScope(g.campus)&&(G.camp==='all'||g.campaignId===G.camp));const st=groups.map(g=>[g,groupStats(g)]);
+ const su=sum(st.map(x=>x[1].su)),att=sum(st.map(x=>x[1].att)),inP=groups.filter(g=>g.format==='In person').length;
+ const weeks=camp?[...Array(camp.weeks).keys()].map(i=>{const d=pd(camp.start);return iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()+i*7))}):[...new Set(DB.gweeks.map(w=>w.week))].sort();
+ const wsum=(fmt)=>weeks.map(w=>sum(DB.gweeks.filter(x=>x.week===w&&groups.some(g=>g.id===x.groupId&&g.format===fmt)).map(x=>x.count)));
+ const logged=weeks.filter(w=>DB.gweeks.some(x=>x.week===w));
+ return `<div class="toolbar"><div class="seg">${DB.campaigns.map(c=>`<button class="${G.camp===c.id?'on':''}" data-a="grpCamp" data-c="${c.id}">${esc(c.name)}</button>`).join('')}<button class="${G.camp==='all'?'on':''}" data-a="grpCamp" data-c="all">All groups</button></div><span style="flex:1"></span>${edit?`<button class="btn" data-a="addCampaign">${ico('plus')}New campaign</button><button class="btn primary" data-a="addGroup">${ico('plus')}Add group</button>`:''}</div>
+ <div class="kpis"><div class="kpi"><span class="l">Groups</span><span class="v">${groups.length}</span><span class="d flat">${inP} in person · ${groups.length-inP} virtual</span></div><div class="kpi"><span class="l">Signed up</span><span class="v">${su}</span></div><div class="kpi"><span class="l">Actually attended</span><span class="v">${att}</span><span class="d ${su&&att/su<.6?'down':'flat'}">${su?Math.round(att/su*100):0}% of sign-ups came at least once</span></div><div class="kpi"><span class="l">Avg weekly attendance</span><span class="v">${n0(sum(st.map(x=>x[1].avg)))}</span><span class="d flat">Across all groups</span></div></div>
+ ${logged.length?`<div class="card"><div class="cardhead"><h2>Weekly attendance${camp?' · '+esc(camp.name):''}</h2><span class="sub">${camp?`${camp.weeks}-week campaign starting ${fd(camp.start)}`:'All logged weeks'}</span></div>${lineChart({series:[{name:'In person',color:'var(--accent)',values:wsum('In person')},{name:'Virtual',color:'var(--c-worship)',values:wsum('Virtual')}],labels:weeks.map((w,i)=>camp?`Wk ${i+1}`:fds(w)),every:1,h:200})}</div>`:''}
+ <div class="card"><div class="cardhead"><h2>Groups</h2><span class="sub">Open a group to log a week or mark who came</span></div><div class="tablewrap"><table><thead><tr><th>Group</th><th>Format</th><th>Meets</th><th>Leader</th><th class="num">Signed up</th><th>Attended</th><th class="num">Avg weekly</th><th class="num">Weeks logged</th></tr></thead><tbody>
+ ${st.map(([g,x])=>`<tr class="click" data-a="openGroup" data-id="${g.id}"><td class="name">${esc(g.name)}<div class="small muted">${g.campus==='Both'?'Both campuses':esc(g.campus)}</div></td><td><span class="pill ${g.format==='Virtual'?'acc':''}">${g.format}</span></td><td class="small">${esc(g.when)}</td><td class="small">${esc(g.leader)}</td><td class="num">${x.su}</td><td><div style="display:flex;gap:8px;align-items:center"><span class="bar" style="width:70px"><i style="width:${x.su?x.att/x.su*100:0}%"></i></span><span class="small tnum">${x.att} (${x.su?Math.round(x.att/x.su*100):0}%)</span></div></td><td class="num">${x.avg.toFixed(1)}</td><td class="num">${x.wk.length}</td></tr>`).join('')||'<tr><td colspan="8" class="muted">No groups in this campaign yet.</td></tr>'}
+ </tbody></table></div></div>`;
+}
+
+/* ---------- facilities ---------- */
+const conflictsOf=b=>(DB.bookings||[]).filter(x=>x.id!==b.id&&x.campus===b.campus&&x.room===b.room&&x.date===b.date&&x.status!=='Declined'&&b.status!=='Declined'&&x.start<b.end&&b.start<x.end);
+const missingOf=b=>Object.entries(b.forms).filter(([,v])=>v==='Missing').map(([k])=>k);
+const formsPill=b=>{const m=missingOf(b).length,t=Object.keys(b.forms).length;return m?`<span class="pill crit">${m} of ${t} missing</span>`:`<span class="pill good">All ${t} in</span>`};
+const statusPill2=s=>s==='Approved'?'<span class="pill good">Approved</span>':s==='Pending'?'<span class="pill warn">Pending</span>':'<span class="pill">Declined</span>';
+function vFacilities(){
+ const F=S.f,today=iso(TODAY),end=F.range==='all'?'9999':iso(new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()+Number(F.range)));
+ const inR=DB.bookings.filter(b=>inScope(b.campus)&&b.date>=today&&b.date<=end&&b.status!=='Declined');
+ const miss=inR.filter(b=>missingOf(b).length),pend=inR.filter(b=>b.status==='Pending'),conf=inR.filter(b=>conflictsOf(b).length);
+ const camps=S.user.campus!=='Both'?[S.user.campus]:S.campus==='All'?['Macon','Byron']:[S.campus];
+ const rangeSeg=`<div class="seg">${[['14','Next 2 weeks'],['30','Next 30 days'],['all','All upcoming']].map(([k,l])=>`<button class="${F.range===k?'on':''}" data-a="fRange" data-k="${k}">${l}</button>`).join('')}</div>`;
+ const head=`<div class="toolbar"><div class="seg">${[['schedule','Schedule'],['rooms','Rooms']].map(([k,l])=>`<button class="${F.tab===k?'on':''}" data-a="fTab" data-t="${k}">${l}</button>`).join('')}</div>${rangeSeg}<span style="flex:1"></span>${can('facilities',2)?`<button class="btn primary" data-a="addBooking">${ico('plus')}Book a space</button>`:''}</div>
+ <div class="kpis"><button class="tile ${F.show==='All'?'on':''}" data-a="fShow" data-k="All"><span class="l">Bookings</span><span class="v">${inR.length}</span><span class="s flat">${camps.length>1?'Both campuses':camps[0]+' Campus'}</span></button><button class="tile ${F.show==='Missing'?'on':''}" data-a="fShow" data-k="Missing"><span class="l">Forms missing</span><span class="v ${miss.length?'down':''}">${miss.length}</span><span class="s flat">bookings</span></button><button class="tile ${F.show==='Pending'?'on':''}" data-a="fShow" data-k="Pending"><span class="l">Waiting on approval</span><span class="v">${pend.length}</span><span class="s flat">&nbsp;</span></button><button class="tile ${F.show==='Conflicts'?'on':''}" data-a="fShow" data-k="Conflicts"><span class="l">Double-booked</span><span class="v ${conf.length?'down':''}">${conf.length}</span><span class="s flat">same room, same time</span></button></div>`;
+ if(F.tab==='rooms'){
+  return head+camps.map(c=>`<div class="card"><div class="cardhead"><h2>${c} Campus</h2><span class="sub">${FROOMS[c].length} spaces</span></div><div class="rooms">${FROOMS[c].map(([r,cap,feat])=>{const bk=inR.filter(b=>b.campus===c&&b.room===r).sort((a,b)=>(a.date+a.start)<(b.date+b.start)?-1:1);const nx=bk[0];
+   return `<button class="room" data-a="fRoom" data-r="${esc(c+'|'+r)}"><b>${esc(r)}</b><span class="small muted">Seats ${n0(cap)} · ${esc(feat)}</span><span class="small">${nx?`Next: ${fds(nx.date)}, ${fmtTime(nx.start)} · ${esc(nx.title)}`:'<span class="muted">Nothing booked in this range</span>'}</span><span class="pill ${bk.length?'acc':''}" style="align-self:flex-start">${bk.length} booking${bk.length===1?'':'s'}</span></button>`}).join('')}</div></div>`).join('');
+ }
+ let list=F.show==='Missing'?miss:F.show==='Pending'?pend:F.show==='Conflicts'?conf:inR;
+ if(F.room!=='All'){const[c,r]=F.room.split('|');list=list.filter(b=>b.campus===c&&b.room===r)}
+ list=list.slice().sort((a,b)=>(a.date+a.campus+a.start)<(b.date+b.campus+b.start)?-1:1);
+ const roomOpts=camps.flatMap(c=>FROOMS[c].map(([r])=>`<option value="${esc(c+'|'+r)}" ${F.room===c+'|'+r?'selected':''}>${c} · ${esc(r)}</option>`)).join('');
+ let rows='',lastD='';list.forEach(b=>{if(b.date!==lastD){const d=pd(b.date);rows+=`<tr class="dayrow"><td colspan="6">${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()]}, ${fd(b.date)}</td></tr>`;lastD=b.date}
+  const cf=conflictsOf(b).length;rows+=`<tr class="click" data-a="openBooking" data-id="${b.id}"><td class="tnum small">${fmtTime(b.start)}–${fmtTime(b.end)}</td><td><b>${esc(b.room)}</b><div class="small muted">${esc(b.campus)} Campus</div></td><td><div class="name">${esc(b.title)}</div><span class="campus small"><i class="dot" style="background:${catColor(b.ministry)}"></i>${esc(b.ministry)} · ${esc(b.contact)}</span></td><td>${formsPill(b)}</td><td>${statusPill2(b.status)}${cf?' <span class="pill crit">Double-booked</span>':''}</td><td class="small">${b.av?'<span class="pill acc">Media / AV</span>':''}</td></tr>`});
+ return head+`<div class="card"><div class="cardhead"><h2>${F.show==='All'?'Who is using what':F.show==='Missing'?'Bookings with forms missing':F.show==='Pending'?'Waiting on approval':'Double-booked rooms'}</h2><select class="input" id="froom" data-c="froom" style="width:auto" aria-label="Room"><option value="All">All rooms</option>${roomOpts}</select></div>
+ <div class="tablewrap"><table><thead><tr><th>Time</th><th>Space</th><th>Ministry and use</th><th>Forms</th><th>Status</th><th>Needs</th></tr></thead><tbody>${rows||'<tr><td colspan="6" class="muted">Nothing here for this range.</td></tr>'}</tbody></table></div>
+ <p class="small muted" style="margin:10px 0 0">Required forms depend on the booking: every booking needs a facility request, plus room setup, media / AV, kitchen use or an outside group agreement when those apply.</p></div>`;
+}
+
+/* ---------- drawers ---------- */
+function drawerPerson(id){const p=DB.people.find(x=>x.id===id);if(!p)return '';const ms=DB.milestones.filter(m=>m.personId===p.id);const edit=can('people',2),gedit=can('guests',2);
+ let guest='';
+ if(p.stage&&can('guests')){const items=[{d:p.firstVisit,title:`Connect Card submitted · ${p.formSource||'Entered by staff'}`,c:'var(--c-connect)',note:p.prayer?`Prayer request: ${p.prayer}`:''}];
+  DB.texts.filter(t=>t.personId===p.id).forEach(t=>items.push({d:t.date,t:t.time,title:`${t.auto?'Automatic welcome text':'Text message'} ${t.status==='Delivered'?'delivered':'failed'} · Clearstream`,note:t.message,c:t.status==='Delivered'?'var(--good)':'var(--crit)'}));
+  DB.followups.filter(f=>f.personId===p.id&&f.kind==='guest').forEach(f=>items.push({d:f.date,title:f.type,by:f.by,note:f.note}));
+  guest=`<h3 class="h3">Guest follow-up</h3>${gedit?`<label class="field">Stage<select class="input" id="dstage" data-c="gstage" data-id="${p.id}">${opt(STAGES,p.stage)}</select></label>`:`<div>${esc(p.stage)}</div>`}
+  ${tl(items)}
+  ${gedit?`<form class="form" data-f="guestFU"><input type="hidden" name="pid" value="${p.id}"><label class="field">Follow-up<select class="input" id="gfu-type" name="type">${opt(FU_GUEST)}</select></label><label class="field">Date<input class="input" id="gfu-date" type="date" name="date" value="${iso(TODAY)}" required></label><label class="field full">Notes<textarea class="input" id="gfu-note" name="note" rows="3" style="font-family:var(--font);font-size:.9rem" placeholder="What happened, and what's next?"></textarea></label><div class="actions full" style="margin-top:0"><button class="btn primary">Log follow-up</button></div></form>${p.stage==='New guest'?'<p class="small muted" style="margin:0">Logging the first follow-up moves them to Contacted.</p>':''}`:''}`}
+ return `<div><span class="avatar" style="width:46px;height:46px;font-size:1rem">${esc((p.first[0]||'')+(p.last[0]||''))}</span><h2 class="dtitle" style="margin-top:10px">${esc(p.first)} ${esc(p.last)}</h2><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${statusPill(p.status)}${campusTag(p.campus)}</div></div>
+  <dl class="kv"><dt>Email</dt><dd>${esc(p.email)||'—'}</dd><dt>Phone</dt><dd>${esc(p.phone)||'—'}</dd><dt>First visit</dt><dd>${fd(p.firstVisit)}</dd><dt>Last attended</dt><dd>${fd(p.lastAttended)}</dd><dt>Serving</dt><dd>${esc(p.teams.join(', '))||'—'}</dd>${p.bgCheck?`<dt>Background check</dt><dd>Valid to ${fd(p.bgCheck)}</dd>`:''}${p.heard?`<dt>Heard about us</dt><dd>${esc(p.heard)}</dd>`:''}<dt>Milestones</dt><dd>${ms.length?ms.map(m=>`${m.type} · ${fd(m.date)}`).join('<br>'):'—'}</dd><dt>Came from</dt><dd>${esc(p.source)}</dd></dl>
+  ${edit?`<label class="field">Status<select class="input" id="dstatus" data-c="dstatus" data-id="${p.id}">${opt(STATUSES,p.status)}</select></label>`:''}
+  ${guest}`}
+function drawerEvent(id){const e=DB.events.find(x=>x.id===id);if(!e)return '';const bk=bookingsFor(e);
+ return `<div><div class="small muted">Event</div><h2 class="dtitle">${esc(e.title)}</h2><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><span class="campus"><i class="dot" style="background:${catColor(e.ministry)}"></i>${esc(e.ministry)}</span>${e.campus==='Both'?'<span class="pill">Both campuses</span>':campusTag(e.campus)}<span class="pill">${esc(e.source)}</span></div></div>
+ <dl class="kv"><dt>Date</dt><dd>${fd(e.date)}</dd><dt>Registration</dt><dd>${e.capacity?`${n0(e.registered||0)} of ${n0(e.capacity)}`:'None needed'}</dd></dl>
+ ${can('facilities')?`<h3 class="h3">Rooms booked</h3><div class="list">${bk.map(b=>`<div class="li click" data-a="openBooking" data-id="${b.id}" style="cursor:pointer"><div class="grow"><div class="t">${esc(b.campus)} · ${esc(b.room)}</div><div class="s">${fmtTime(b.start)}–${fmtTime(b.end)}</div></div>${formsPill(b)}</div>`).join('')||'<p class="muted small">No space booked for this event yet.</p>'}</div>${can('facilities',2)?`<button class="btn" data-a="bookForEvent" data-id="${e.id}" style="align-self:flex-start">${ico('plus')}Book a space for this event</button>`:''}`:''}`}
+function drawerBooking(id){const b=DB.bookings.find(x=>x.id===id);if(!b)return '';const edit=can('facilities',2),mgr=can('facilities',3);const cf=conflictsOf(b);
+ return `<div><div class="small muted">Facility booking</div><h2 class="dtitle">${esc(b.title)}</h2><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">${statusPill2(b.status)}<span class="campus"><i class="dot" style="background:${catColor(b.ministry)}"></i>${esc(b.ministry)}</span></div></div>
+ ${cf.length?`<div class="warnbox"><b>Double-booked.</b> ${cf.map(x=>`${esc(x.title)} also has ${esc(x.room)} from ${fmtTime(x.start)} to ${fmtTime(x.end)}.`).join(' ')}</div>`:''}
+ <dl class="kv"><dt>Space</dt><dd>${esc(b.room)}, ${esc(b.campus)} Campus</dd><dt>When</dt><dd>${fd(b.date)} · ${fmtTime(b.start)}–${fmtTime(b.end)}</dd><dt>Contact</dt><dd>${esc(b.contact)}</dd><dt>Expected</dt><dd>${b.expected?n0(b.expected)+' people':'—'}</dd><dt>Setup</dt><dd>${esc(b.setup)||'—'}</dd><dt>Needs</dt><dd>${[b.av&&'Media / AV',b.kitchen&&'Kitchen',b.outside&&'Outside group'].filter(Boolean).join(', ')||'—'}</dd>${b.notes?`<dt>Notes</dt><dd>${esc(b.notes)}</dd>`:''}</dl>
+ <h3 class="h3">Forms</h3><div>${Object.entries(b.forms).map(([f,v])=>`<div class="formrow"><span class="grow" style="flex:1">${esc(f)}</span>${v==='Received'?'<span class="pill good">Received</span>':'<span class="pill crit">Missing</span>'}${edit?`<button class="btn ghost" data-a="toggleForm" data-id="${b.id}" data-f="${esc(f)}">${v==='Received'?'Undo':'Mark received'}</button>`:''}</div>`).join('')}</div>
+ ${mgr?`<label class="field">Approval<select class="input" id="bstat" data-c="bstatus" data-id="${b.id}">${opt(['Approved','Pending','Declined'],b.status)}</select></label>`:edit?'<p class="small muted" style="margin:0">Campus Admins and Administrators approve bookings.</p>':''}`}
+function drawerCare(id){const c=DB.care.find(x=>x.id===id);if(!c)return '';const edit=can('care',2);
+ const items=DB.followups.filter(f=>f.caseId===c.id).map(f=>({d:f.date,title:f.type,by:f.by,note:f.note}));items.push({d:c.opened,title:`Care case opened · ${c.category}`,c:'var(--c-connect)',note:c.detail});
+ return `<div><div class="small muted">Congregational Care</div><h2 class="dtitle">${esc(c.name)}</h2><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">${careTag(c.category)}${c.status==='Active'?'<span class="pill good">Active</span>':'<span class="pill">Closed</span>'}${campusTag(c.campus)}</div></div>
+ <dl class="kv"><dt>Situation</dt><dd>${esc(c.detail)}</dd><dt>Where</dt><dd>${esc(c.location)}</dd><dt>Family contact</dt><dd>${esc(c.family)||'—'}</dd><dt>Care lead</dt><dd>${esc(c.assigned)}</dd><dt>Opened</dt><dd>${fd(c.opened)}</dd><dt>Next contact</dt><dd>${nextChip(c)}</dd></dl>
+ ${edit?`<div class="form"><label class="field">Status<select class="input" id="cstat" data-c="cstatus" data-id="${c.id}">${opt(['Active','Closed'],c.status)}</select></label><label class="field">Care lead<select class="input" id="clead" data-c="clead" data-id="${c.id}">${opt(CARERS,c.assigned)}</select></label></div>`:''}
+ <h3 class="h3">Follow-ups</h3>${tl(items)}
+ ${edit?`<form class="form" data-f="careFU"><input type="hidden" name="cid" value="${c.id}"><label class="field">Follow-up<select class="input" id="cfu-type" name="type">${opt(FU_CARE)}</select></label><label class="field">Date<input class="input" id="cfu-date" type="date" name="date" value="${iso(TODAY)}" required></label><label class="field full">Notes<textarea class="input" id="cfu-note" name="note" rows="3" style="font-family:var(--font);font-size:.9rem"></textarea></label><label class="field full">Next contact<input class="input" id="cfu-next" type="date" name="next" value="${iso(new Date(2026,9,34))}"></label><div class="actions full" style="margin-top:0"><button class="btn primary">Log follow-up</button></div></form>`:''}`}
+function drawerGroup(id){const g=DB.groups.find(x=>x.id===id);if(!g)return '';const edit=can('groups',2);const su=DB.signups.filter(s=>s.groupId===g.id).sort((a,b)=>a.name.localeCompare(b.name));const wk=DB.gweeks.filter(w=>w.groupId===g.id).sort((a,b)=>a.week<b.week?-1:1);const camp=DB.campaigns.find(c=>c.id===g.campaignId);
+ return `<div><div class="small muted">Small group</div><h2 class="dtitle">${esc(g.name)}</h2><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><span class="pill ${g.format==='Virtual'?'acc':''}">${g.format}</span>${g.campus==='Both'?'<span class="pill">Both campuses</span>':campusTag(g.campus)}</div></div>
+ <dl class="kv"><dt>Leader</dt><dd>${esc(g.leader)}</dd><dt>Meets</dt><dd>${esc(g.when)}</dd><dt>Campaign</dt><dd>${camp?esc(camp.name):'—'}</dd><dt>Capacity</dt><dd>${g.capacity||'—'}</dd></dl>
+ <h3 class="h3">Weekly attendance</h3>
+ <div class="list">${wk.map((w,i)=>`<div class="li"><div class="grow"><div class="t">${camp?`Week ${i+1} · `:''}${fd(w.week)}</div></div><b class="tnum">${w.count}</b></div>`).join('')||'<p class="muted small">No weeks logged yet.</p>'}</div>
+ ${edit?`<form class="form" data-f="groupWeek"><input type="hidden" name="gid" value="${g.id}"><label class="field">Week of<input class="input" id="gw-date" type="date" name="week" value="${iso(new Date(2026,9,26))}" required></label><label class="field">People there<input class="input" id="gw-count" type="number" min="0" name="count" required></label><div class="actions full" style="margin-top:0"><button class="btn primary">Log week</button></div></form>`:''}
+ <h3 class="h3">Sign-ups (${su.length}) · ${su.filter(s=>s.attended).length} attended</h3>
+ <div class="list">${su.map(s=>`<div class="li"><div class="grow"><div class="t">${esc(s.name)}</div><div class="s">Signed up ${fd(s.signedUp)}</div></div>${edit?`<button class="attbtn ${s.attended?'l2':'l0'}" data-a="toggleAtt" data-id="${s.id}" aria-pressed="${s.attended}">${s.attended?'Attended':'Not yet'}</button>`:s.attended?'<span class="pill good">Attended</span>':'<span class="pill">Not yet</span>'}</div>`).join('')}</div>
+ ${edit?`<form class="form" data-f="signup"><input type="hidden" name="gid" value="${g.id}"><label class="field full">Add a sign-up<input class="input" id="su-name" name="name" list="plist3" required placeholder="Start typing a name"><datalist id="plist3">${DB.people.map(p=>`<option value="${esc(p.first+' '+p.last)}">`).join('')}</datalist></label><div class="actions full" style="margin-top:0"><button class="btn">Add sign-up</button></div></form>`:''}`}
+
+/* ---------- import / export ---------- */
+const SOURCES={microsoft:['Microsoft Excel / CSV','Attendance sheets, rosters, any .xlsx or .csv'],realm:['Realm','People, groups and giving exports'],subsplash:['Subsplash','Events, registrations, app sign-ups'],clearstream:['Clearstream','Text message history and subscribers'],kidcheck:['KidCheck','Kids check-ins by room (kidcheck.com)'],calendar:['2027 Calendar','The Strategic Calendar CSV export']};
+const SOURCE_ONLY={calendar:'events',kidcheck:'kids'};
+const DATASETS={people:'People',attendance:'Attendance',giving:'Giving',events:'Events',kids:'NexGen check-ins',texts:'Text messages'};
+const FIELDS={
+ people:[['first','First name',['firstname','first','fname','givenname','preferredname']],['last','Last name',['lastname','last','surname','lname','familyname']],['fullname','Full name (gets split)',['name','fullname','displayname','contactname']],['email','Email',['email','primaryemail','emailaddress']],['phone','Phone',['phone','mobilephone','cellphone','mobile','mobilenumber','cellnumber','primaryphone','phonenumber','homephone']],['campus','Campus',['campus','site','location','congregation']],['status','Status',['status','membershipstatus','memberstatus','attendertype','type','individualstatus']],['firstVisit','First visit',['firstattendeddate','firstvisit','firstvisitdate','created','datecreated','firstattended','firstattendance','subscribeddate','subscribed','optindate']],['teams','Teams / groups',['teams','groups','ministries','servingteams','team']]],
+ attendance:[['date','Sunday / date',['sunday','date','servicedate','week','weekof','weekending']],['campus','Campus',['campus','site','location']],['service','Service',['service','servicetime','time','gathering']],['inPerson','In person',['adultsinperson','inperson','attendance','headcount','adults','total','count']],['online','Online',['online','onlineviews','livestream','views','streaming']],['kids','Kids',['kids','children','kidsministry','childrens']],['firstTime','First-time guests',['visitors','firsttime','firsttimeguests','guests','newguests']]],
+ giving:[['date','Gift date',['giftdate','date','transactiondate','givingdate','depositdate']],['campus','Campus',['site','campus','location']],['fund','Fund',['fund','fundname','designation','category']],['amount','Amount',['amount','giftamount','total','gross','net']],['method','Method',['paymentmethod','method','source','type','paymenttype']]],
+ kids:[['date','Date',['date','checkindate','servicedate','eventdate','sunday']],['campus','Campus',['campus','site','location','organization']],['room','Room / age group',['room','class','classroom','agegroup','group','ministry']],['kids','Kids checked in',['checkins','kids','children','count','total','checkedin']],['firstTime','First-time kids',['firsttime','newkids','visitors','guests','newchildren']],['volunteers','Volunteers',['volunteers','workers','staff','leaders','volunteerscheckedin']]],
+ texts:[['date','Sent date',['sentdate','date','sent','sentat','timestamp','datetime']],['name','Name',['name','fullname','subscriber','contact','recipient']],['phone','Phone',['phone','mobile','mobilenumber','phonenumber','number','to']],['message','Message',['message','body','text','content']],['status','Status',['status','deliverystatus','result']]],
+ events:[['title','Event name',['eventname','title','event','name','summary']],['date','Date',['startdate','date','start','eventdate','day']],['campus','Campus',['campus','location','site']],['ministry','Ministry / category',['category','ministry','department','type','tag']],['capacity','Capacity',['capacity','limit','max','maxattendees']],['registered','Registered',['registrations','registered','attendees','signups','rsvps']]],
+};
+const SAMPLES={
+ 'kidcheck|kids':'Date,Location,Room,Check-ins,New Children,Volunteers\n10/25/2026,Macon Campus,Nursery,15,1,5\n10/25/2026,Macon Campus,Elementary,41,2,5\n10/25/2026,Byron Campus,Preschool,10,0,2\n11/01/2026,Macon Campus,Nursery,13,0,4\n11/01/2026,Byron Campus,Youth (6–12),12,1,1',
+ 'clearstream|texts':'Sent At,Recipient,Mobile Number,Message,Delivery Status\n2026-10-26 12:04,Vanessa Odom,(478) 555-0188,"Hi Vanessa! Thank you for worshiping with us at Beulahland Bible Church. We are so glad you came!",Delivered\n2026-10-26 12:06,Keith Lawson,(478) 555-0102,"Reminder: Membership Class is Sunday, Nov 8 at 9:45 AM in Room 104.",Delivered\n2026-10-26 12:07,Maria Delgado,(478) 555-0135,"Hi Maria! Thank you for worshiping with us at Beulahland Bible Church. We are so glad you came!",Undeliverable',
+ 'clearstream|people':'First Name,Last Name,Mobile Number,Email,Subscribed Date,Campus\nTerrell,Owens-Grant,(478) 555-0166,tgrant@example.com,2026-10-11,Macon\nMaria,Delgado,(478) 555-0135,mdelgado@example.com,2026-10-18,Byron',
+ 'realm|people':'First Name,Last Name,Primary Email,Mobile Phone,Site,Membership Status,First Attended Date,Groups\nRonald,Pierce,ronald.pierce@example.com,(478) 555-0143,Macon Campus,Member,03/14/2019,Ushers\nVanessa,Odom,vodom@example.com,(478) 555-0188,Byron Campus,Visitor,10/18/2026,\nKeith,Lawson,klawson@example.com,(478) 555-0102,Macon Campus,Regular Attender,06/02/2024,Parking\nAngela,Walker,,(478) 555-0177,Macon Campus,Member,01/09/2015,Prayer Team\n,,,(478) 555-0110,Byron Campus,Visitor,10/25/2026,',
+ 'realm|giving':'Gift Date,Site,Fund,Amount,Payment Method\n10/25/2026,Macon Campus,Tithes & Offerings,"$1,250.00",Online\n10/25/2026,Macon Campus,Building Fund,$300.00,Check\n10/25/2026,Byron Campus,Missions,$85.00,Text\n10/25/2026,Byron Campus,Tithes & Offerings,$640.00,Online',
+ 'subsplash|events':'Event Name,Start Date,Location,Category,Capacity,Registrations\nMarriage Enrichment Night,2026-11-20,Macon Campus,Connections,60,22\nByron Community Cleanup,2026-12-12,Byron Campus,Outreach,80,31\nChristmas Concert — Mass Choir,2026-12-13,Macon Campus,Worship,900,575',
+ 'subsplash|people':'Name,Email,Phone,Created,Campus\nTerrell Owens-Grant,tgrant@example.com,(478) 555-0166,2026-10-11,Macon\nMaria Delgado,mdelgado@example.com,(478) 555-0135,2026-10-18,Byron',
+ 'microsoft|attendance':'Sunday,Campus,Service Time,Adults In Person,Online Views,Kids,Visitors\n10/19/2025,Macon,8:00 AM,231,128,26,4\n10/19/2025,Macon,11:00 AM,402,181,47,7\n10/19/2025,Byron,10:30 AM,199,80,21,3\n10/12/2025,Macon,11:00 AM,395,,44,6',
+ 'calendar|events':'Date,Title,Category,Campus,Notes\n2027-01-10,Vision Sunday,Worship,Both,\n2027-02-14,Couples Brunch,Connections,Macon,\n2027-04-24,Serve Day,Outreach,Byron,City park cleanup\n2027-07-16,Youth Camp,Youth,Both,',
+};
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function parseCSV(t){const rows=[];let row=[],f='',q=false;t=t.replace(/^﻿/,'');for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);f='';if(row.some(x=>x.trim()!==''))rows.push(row);row=[]}else f+=c}row.push(f);if(row.some(x=>x.trim()!==''))rows.push(row);return rows}
+function toDate(v){v=String(v||'').trim();if(!v)return null;let m;if(m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))return `${m[1]}-${p2(m[2])}-${p2(m[3])}`;if(m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/)){const y=m[3].length===2?'20'+m[3]:m[3];return `${y}-${p2(m[1])}-${p2(m[2])}`}const d=new Date(v);return isNaN(d)?null:iso(d)}
+const toNum=v=>{const n=parseFloat(String(v||'').replace(/[$,\s]/g,''));return isNaN(n)?null:n};
+function toCampus(v){const s=norm(v);if(!s)return null;if(s.includes('byron'))return 'Byron';if(s.includes('macon')||s.includes('main'))return 'Macon';if(s==='both'||s==='all'||s.includes('allcampus'))return 'Both';return 'unknown'}
+function toStatus(v){const s=norm(v);if(s.includes('newmember'))return 'New Member';if(s.includes('member'))return 'Member';if(s.includes('return'))return 'Returning Guest';if(s.includes('visit')||s.includes('guest')||s.includes('first'))return 'First-Time Guest';return 'Regular Attender'}
+function autoMap(ds,headers){const map={};headers.forEach((h,i)=>{const n=norm(h);const f=FIELDS[ds].find(([k,,syn])=>syn.includes(n)&&!Object.values(map).includes(k));map[i]=f?f[0]:''});return map}
+function buildRecords(){
+ const I=S.imp,ds=I.dataset,out=[];const label=SOURCES[I.source][0].split(' ')[0];
+ I.rows.forEach((r,ri)=>{const v={};Object.entries(I.map).forEach(([i,k])=>{if(k)v[k]=(r[i]??'').trim()});let rec,err=null;
+  if(ds==='people'){if(v.fullname&&!v.first){const parts=v.fullname.split(/\s+/);v.first=parts[0];v.last=parts.slice(1).join(' ')}
+   const c=toCampus(v.campus)||'Macon';rec={first:v.first||'',last:v.last||'',email:(v.email||'').toLowerCase(),phone:v.phone||'',campus:c==='Both'?'Macon':c,status:toStatus(v.status),firstVisit:toDate(v.firstVisit),lastAttended:toDate(v.firstVisit),teams:v.teams?v.teams.split(/[;|]/).map(s=>s.trim()).filter(Boolean):[],bgCheck:null,source:label};
+   if(rec.status.includes('Guest')){rec.stage=rec.status==='First-Time Guest'?'New guest':'Returned';rec.stageDate=iso(TODAY)}
+   if(!rec.first&&!rec.last)err='Missing name';else if(c==='unknown')err=`Unknown campus "${v.campus}"`}
+  else if(ds==='attendance'){const c=toCampus(v.campus);rec={date:toDate(v.date),campus:c,service:v.service||'Main',inPerson:toNum(v.inPerson),online:toNum(v.online)||0,kids:toNum(v.kids)||0,firstTime:toNum(v.firstTime)||0,source:label};
+   if(!rec.date)err='Missing or unreadable date';else if(rec.inPerson===null)err='Missing in-person count';else if(!c||c==='unknown'||c==='Both')err='Campus must be Macon or Byron'}
+  else if(ds==='giving'){const c=toCampus(v.campus);rec={date:toDate(v.date),campus:c,fund:v.fund||'Tithes & Offerings',amount:toNum(v.amount),method:v.method||'',source:label};
+   if(!rec.date)err='Missing or unreadable date';else if(rec.amount===null)err='Missing amount';else if(!c||c==='unknown'||c==='Both')err='Campus must be Macon or Byron'}
+  else if(ds==='kids'){const c=toCampus(v.campus);rec={date:toDate(v.date),campus:c,room:v.room||'General',kids:toNum(v.kids),firstTime:toNum(v.firstTime)||0,volunteers:toNum(v.volunteers)||0,source:label};
+   if(!rec.date)err='Missing or unreadable date';else if(rec.kids===null)err='Missing check-in count';else if(!c||c==='unknown'||c==='Both')err='Campus must be Macon or Byron'}
+  else if(ds==='texts'){const d=toDate(v.date),tm=(String(v.date||'').match(/\d{1,2}:\d{2}(\s?[AP]M)?/i)||[''])[0];const p=DB.people.find(x=>norm(x.phone)&&norm(x.phone)===norm(v.phone));
+   rec={date:d,time:tm,personId:p?p.id:null,name:v.name||(p?`${p.first} ${p.last}`:''),phone:v.phone||'',message:v.message||'',status:/deliver|sent|success/i.test(v.status||'')&&!/undeliver|fail/i.test(v.status||'')?'Delivered':(v.status?'Failed':'Delivered'),auto:false,source:label};
+   if(!d)err='Missing or unreadable date';else if(!rec.phone)err='Missing phone number'}
+  else{const c=toCampus(v.campus)||'Both';rec={title:v.title||'',date:toDate(v.date),campus:c==='unknown'?'Both':c,ministry:Object.keys(CATS).find(k=>norm(k)===norm(v.ministry))||(v.ministry||'Worship'),capacity:toNum(v.capacity),registered:toNum(v.registered),source:label};
+   if(!rec.title)err='Missing event name';else if(!rec.date)err='Missing or unreadable date'}
+  let dup=null;if(!err){const coll=DB[ds];
+   if(ds==='people')dup=coll.find(p=>(rec.email&&p.email===rec.email)||(norm(p.first+p.last)===norm(rec.first+rec.last)&&norm(p.phone)===norm(rec.phone)));
+   else if(ds==='attendance')dup=coll.find(a=>a.date===rec.date&&a.campus===rec.campus&&norm(a.service)===norm(rec.service));
+   else if(ds==='giving')dup=coll.find(g=>g.date===rec.date&&g.campus===rec.campus&&g.fund===rec.fund&&g.amount===rec.amount);
+   else if(ds==='kids')dup=coll.find(k=>k.date===rec.date&&k.campus===rec.campus&&norm(k.room)===norm(rec.room));
+   else if(ds==='texts')dup=coll.find(t=>t.date===rec.date&&norm(t.phone)===norm(rec.phone)&&t.message===rec.message);
+   else dup=coll.find(e=>norm(e.title)===norm(rec.title)&&e.date===rec.date)}
+  out.push({line:ri+2,rec,err,dup})});
+ return out;
+}
+function vData(){
+ const t=S.dataTab;const canImp=can('data',2);
+ return `<div class="seg" style="align-self:flex-start">${[['import','Import'],['export','Export'],['history','History']].map(([k,l])=>`<button class="${t===k?'on':''}" data-a="dataTab" data-t="${k}">${l}</button>`).join('')}</div>
+ ${t==='import'?(canImp?vImport():`<div class="card locked">${ico('lock')}Your role can export data but not import it. An administrator can change this under Staff &amp; Permissions.</div>`):t==='export'?vExport():vHistory()}`;
+}
+function vImport(){
+ const I=S.imp;const steps=['Source','Upload','Match columns','Review & import'];
+ let body='';
+ if(I.step===1)body=`
+  <h2 style="margin-bottom:10px">Where is this data coming from?</h2>
+  <div class="sources">${Object.entries(SOURCES).map(([k,[n,d]])=>`<button class="src ${I.source===k?'on':''}" data-a="impSource" data-s="${k}"><b>${n}</b><span>${d}</span></button>`).join('')}</div>
+  <h2 style="margin:18px 0 10px">What kind of records?</h2>
+  <div class="seg">${Object.entries(DATASETS).map(([k,l])=>`<button class="${I.dataset===k?'on':''}" data-a="impDs" data-d="${k}">${l}</button>`).join('')}</div>
+  <div class="actions"><button class="btn primary" data-a="impGo" data-s="2">Continue</button></div>`;
+ else if(I.step===2){const sk=`${I.source}|${I.dataset}`;body=`
+  <h2 style="margin-bottom:10px">Upload your ${DATASETS[I.dataset].toLowerCase()} file from ${SOURCES[I.source][0]}</h2>
+  <label class="drop" id="drop">${ico('upload')}<b>Choose a .csv or .xlsx file</b><span class="small">or drag it here. The first row should hold the column names.</span><input type="file" id="impfile" accept=".csv,.xlsx,.xls,text/csv" style="max-width:100%"></label>
+  ${SAMPLES[sk]?`<p class="small muted">No file handy? <button class="btn ghost" data-a="impSample">Try a sample ${SOURCES[I.source][0]} export</button></p>`:''}
+  <div class="note">${{realm:'In Realm, open the report or list you need, choose <b>Export</b> → CSV. For giving, export a contribution summary by fund and date.',subsplash:'In the Subsplash dashboard, open Events or People, then use <b>Export</b> → CSV.',microsoft:'Excel files work as-is. If a workbook has several tabs, the first tab is read, so move the one you need to the front.',calendar:'On the 2027 Strategic Calendar, press <b>Export CSV</b> and upload that file here.',clearstream:'In Clearstream, export your message history (or your subscriber list, for People) as a CSV. Messages are matched to people by phone number.',kidcheck:'In KidCheck, run an attendance report for the Sundays you need and export it as CSV or Excel. One row per room per Sunday works best.'}[I.source]}</div>
+  <div class="actions"><button class="btn" data-a="impGo" data-s="1">Back</button></div>`}
+ else if(I.step===3){const f=FIELDS[I.dataset];body=`
+  <h2 style="margin-bottom:4px">Match their columns to ours</h2><p class="small muted" style="margin:0 0 12px">${esc(I.file)} · ${I.rows.length} rows. Columns were matched automatically where the names were familiar. Set any column to "Skip" to leave it out.</p>
+  <div class="tablewrap"><table><thead><tr><th>Their column</th><th>First value</th><th>Goes into</th></tr></thead><tbody>
+  ${I.headers.map((h,i)=>`<tr><td class="name">${esc(h)}</td><td class="muted small">${esc((I.rows[0]||[])[i]||'')}</td><td><select class="input" style="width:auto" id="map-${i}" data-c="map" data-i="${i}" aria-label="Field for ${esc(h)}"><option value="">Skip</option>${f.map(([k,l])=>`<option value="${k}" ${I.map[i]===k?'selected':''}>${l}</option>`).join('')}</select></td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="actions"><button class="btn" data-a="impGo" data-s="2">Back</button><button class="btn primary" data-a="impGo" data-s="4">Review</button></div>`}
+ else{const recs=buildRecords();const errs=recs.filter(r=>r.err),dups=recs.filter(r=>!r.err&&r.dup),news=recs.filter(r=>!r.err&&!r.dup);
+  const cols=FIELDS[I.dataset].filter(([k])=>k!=='fullname').slice(0,6);
+  body=`
+  <h2 style="margin-bottom:12px">Review before importing</h2>
+  <div class="kpis"><div class="kpi"><span class="l">New records</span><span class="v up">${news.length}</span></div><div class="kpi"><span class="l">Already in the system</span><span class="v">${dups.length}</span></div><div class="kpi"><span class="l">Rows with problems</span><span class="v ${errs.length?'down':''}">${errs.length}</span></div></div>
+  ${dups.length?`<div style="margin:14px 0"><span class="small muted">For records already in the system:</span> <div class="seg"><button class="${I.dupMode==='skip'?'on':''}" data-a="dupMode" data-m="skip">Leave them as they are</button><button class="${I.dupMode==='update'?'on':''}" data-a="dupMode" data-m="update">Update with this file</button></div></div>`:''}
+  <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Row</th><th>Result</th>${cols.map(([,l])=>`<th>${l}</th>`).join('')}</tr></thead><tbody>
+  ${recs.slice(0,25).map(r=>`<tr><td class="tnum muted">${r.line}</td><td>${r.err?`<span class="pill crit">${esc(r.err)}</span>`:r.dup?'<span class="pill warn">Match found</span>':'<span class="pill good">New</span>'}</td>${cols.map(([k])=>{let v=r.rec[k];if(k==='amount'&&v!=null)v=usd2(v);if(Array.isArray(v))v=v.join(', ');return `<td class="small">${esc(v??'')}</td>`}).join('')}</tr>`).join('')}
+  </tbody></table></div>
+  ${errs.length?'<p class="small muted">Rows with problems are skipped. Fix them in the original file and import again; matching rows will be recognized.</p>':''}
+  <div class="actions"><button class="btn" data-a="impGo" data-s="3">Back</button><button class="btn primary" data-a="doImport" ${news.length||(dups.length&&I.dupMode==='update')?'':'disabled'}>Import ${news.length+(I.dupMode==='update'?dups.length:0)} records</button></div>`}
+ return `<div class="grid g-main">
+  <div class="card"><div class="steps">${steps.map((s,i)=>`<span class="${I.step===i+1?'on':I.step>i+1?'done':''}">${i+1}. ${s}</span>`).join('')}</div>${body}</div>
+  <div class="card"><h2 style="margin-bottom:10px">Moving everything over</h2><div class="checklist">
+   ${[['Realm','People and households first, then groups, then giving by fund. People go first so later imports can match to them.'],['Subsplash','Events with registrations, and app sign-ups as First-Time Guests.'],['Microsoft files','Past attendance spreadsheets, one sheet per year if they are split.'],['2027 Calendar','Export CSV from the calendar and import it as Events.'],['Check the totals','Compare a recent month in each section against the old system before switching.']].map(([t,d],i)=>`<div class="li"><span class="stepnum">${i+1}</span><div class="grow"><div class="t">${t}</div><div class="s" style="white-space:normal">${d}</div></div></div>`).join('')}
+  </div></div></div>`;
+}
+const EXPORTS={people:'People',guests:'Guests & stages',guestfu:'Guest follow-ups',texts:'Text messages',care:'Care cases',carefu:'Care follow-ups',groups:'Small groups',roster:'Small group sign-ups',volunteers:'Volunteers',kids:'NexGen check-ins',attendance:'Attendance',giving:'Giving totals',events:'Events',bookings:'Facility bookings',milestones:'Baptisms & salvations'};
+const EXP_SEC={people:'people',guests:'guests',guestfu:'guests',texts:'guests',care:'care',carefu:'care',groups:'groups',roster:'groups',volunteers:'volunteers',kids:'nexgen',attendance:'attendance',giving:'giving',events:'events',bookings:'facilities',milestones:'milestones'};
+function exportRows(ds,range){
+ const from=range==='ytd'?'2026-01-01':range==='12w'?iso(new Date(2026,7,2)):'0000';const inR=d=>!d||d>=from;
+ const P=p=>({First:p.first,Last:p.last,Email:p.email,Phone:p.phone,Campus:p.campus,Status:p.status,'First visit':p.firstVisit||'','Teams':p.teams.join('; '),'Source':p.source});
+ switch(ds){
+  case 'people':return DB.people.filter(p=>inScope(p.campus)).map(P);
+  case 'guests':return DB.people.filter(p=>p.stage&&inScope(p.campus)).map(p=>({...P(p),'Follow-up stage':p.stage}));
+  case 'volunteers':return DB.people.filter(p=>p.teams.length&&inScope(p.campus)).map(p=>({...P(p),'Background check valid to':p.bgCheck||''}));
+  case 'attendance':return DB.attendance.filter(a=>inScope(a.campus)&&inR(a.date)).sort((a,b)=>a.date<b.date?-1:1).map(a=>({Date:a.date,Campus:a.campus,Service:a.service,'In person':a.inPerson,Online:a.online,Kids:a.kids,'First-time guests':a.firstTime}));
+  case 'giving':return DB.giving.filter(g=>inScope(g.campus)&&inR(g.date)).sort((a,b)=>a.date<b.date?-1:1).map(g=>({Date:g.date,Campus:g.campus,Fund:g.fund,Amount:g.amount.toFixed(2)}));
+  case 'events':return DB.events.filter(e=>inScope(e.campus)&&inR(e.date)).map(e=>({Date:e.date,Event:e.title,Campus:e.campus,Ministry:e.ministry,Capacity:e.capacity??'',Registered:e.registered??''}));
+  case 'guestfu':{const pm=Object.fromEntries(DB.people.map(p=>[p.id,p]));return DB.followups.filter(f=>f.kind==='guest'&&pm[f.personId]&&inScope(pm[f.personId].campus)&&inR(f.date)).map(f=>({Date:f.date,Guest:`${pm[f.personId].first} ${pm[f.personId].last}`,Stage:pm[f.personId].stage||'','Follow-up':f.type,By:f.by,Notes:f.note}))}
+  case 'texts':return DB.texts.filter(t=>inR(t.date)).map(t=>({Date:t.date,Time:t.time||'',Name:t.name,Phone:t.phone,Message:t.message,Status:t.status,Type:t.auto?'Automatic':'Imported'}));
+  case 'care':return DB.care.filter(c=>inScope(c.campus)).map(c=>({Member:c.name,'Care type':c.category,Situation:c.detail,Where:c.location,'Family contact':c.family,'Care lead':c.assigned,Opened:c.opened,Status:c.status,'Next contact':c.nextContact||''}));
+  case 'carefu':{const cm=Object.fromEntries(DB.care.map(c=>[c.id,c]));return DB.followups.filter(f=>f.kind==='care'&&cm[f.caseId]&&inScope(cm[f.caseId].campus)&&inR(f.date)).map(f=>({Date:f.date,Member:cm[f.caseId].name,'Care type':cm[f.caseId].category,'Follow-up':f.type,By:f.by,Notes:f.note}))}
+  case 'groups':return DB.groups.filter(g=>inScope(g.campus)).map(g=>{const x=groupStats(g);return {Group:g.name,Format:g.format,Campus:g.campus,Meets:g.when,Leader:g.leader,Campaign:(DB.campaigns.find(c=>c.id===g.campaignId)||{}).name||'','Signed up':x.su,Attended:x.att,'Avg weekly':x.avg.toFixed(1)}});
+  case 'roster':{const gm=Object.fromEntries(DB.groups.map(g=>[g.id,g]));return DB.signups.filter(s=>gm[s.groupId]&&inScope(gm[s.groupId].campus)).map(s=>({Group:gm[s.groupId].name,Name:s.name,'Signed up':s.signedUp,Attended:s.attended?'Yes':'No'}))}
+  case 'kids':return DB.kids.filter(k=>inScope(k.campus)&&inR(k.date)).sort((a,b)=>a.date<b.date?-1:1).map(k=>({Date:k.date,Campus:k.campus,Room:k.room,Kids:k.kids,'First-time':k.firstTime,Volunteers:k.volunteers}));
+  case 'bookings':return DB.bookings.filter(b=>inScope(b.campus)&&inR(b.date)).sort((a,b)=>(a.date+a.start)<(b.date+b.start)?-1:1).map(b=>({Date:b.date,Start:fmtTime(b.start),End:fmtTime(b.end),Campus:b.campus,Space:b.room,Ministry:b.ministry,Use:b.title,Contact:b.contact,Status:b.status,'Forms missing':missingOf(b).join('; ')||'None','Media / AV':b.av?'Yes':'No'}));
+  case 'milestones':return DB.milestones.filter(m=>inScope(m.campus)&&inR(m.date)).map(m=>({Date:m.date,Type:m.type,Name:m.name,Campus:m.campus,Service:m.service,'Follow-up':m.followUp}));
+ }return [];
+}
+const toCSV=rows=>{if(!rows.length)return '';const h=Object.keys(rows[0]);const q=v=>{v=String(v??'');return /[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};return [h.map(q).join(','),...rows.map(r=>h.map(k=>q(r[k])).join(','))].join('\n')};
+function vExport(){
+ const E=S.ex;const allowed=Object.keys(EXPORTS).filter(k=>can(EXP_SEC[k])&&can('data'));
+ if(!allowed.length)return `<div class="card locked">${ico('lock')}Your role doesn't include exporting data.</div>`;
+ if(!allowed.includes(E.dataset))E.dataset=allowed[0];
+ const rows=exportRows(E.dataset,E.range);const dated=['attendance','giving','events','milestones','guestfu','texts','carefu','kids','bookings'].includes(E.dataset);
+ return `<div class="card"><div class="cardhead"><h2>Export</h2><span class="sub">${scopeLabel()} · only sections your role can see are listed</span></div>
+  <div class="toolbar">
+   <label class="field">Records<select class="input" id="exds" data-c="exds">${allowed.map(k=>`<option value="${k}" ${E.dataset===k?'selected':''}>${EXPORTS[k]}</option>`).join('')}</select></label>
+   ${dated?`<label class="field">Date range<select class="input" id="exrange" data-c="exrange"><option value="all" ${E.range==='all'?'selected':''}>All time</option><option value="ytd" ${E.range==='ytd'?'selected':''}>2026 so far</option><option value="12w" ${E.range==='12w'?'selected':''}>Last 12 weeks</option></select></label>`:''}
+   <label class="field">Format<select class="input" id="exfmt"><option>CSV (opens in Excel, Google Sheets, Realm, Subsplash)</option></select></label>
+  </div>
+  <div class="actions" style="justify-content:flex-start"><button class="btn primary" data-a="genExport">${ico('download')}Prepare ${rows.length} rows</button>${E.csv?`<button class="btn" data-a="copyExport">${ico('copy')}Copy CSV</button>`:''}</div>
+  ${E.csv?`<textarea class="input" id="excsv" rows="12" readonly style="margin-top:12px">${esc(E.csv)}</textarea><p class="small muted">In the live system this saves straight to a file. In this mockup, copy it and paste into Excel or a text file.</p>`:''}
+  ${E.dataset==='giving'?'<div class="note" style="margin-top:12px">Giving exports are recorded in the activity log with the name of the person who ran them.</div>':''}
+ </div>`;
+}
+function vHistory(){
+ return `<div class="card"><div class="cardhead"><h2>Imports</h2></div>${DB.imports.length?`<div class="tablewrap"><table><thead><tr><th>When</th><th>By</th><th>Source</th><th>Records</th><th>File</th><th class="num">Added</th><th class="num">Updated</th><th class="num">Skipped</th><th></th></tr></thead><tbody>${DB.imports.map(h=>`<tr><td class="tnum">${h.t}</td><td>${esc(h.user)}</td><td>${esc(h.source)}</td><td>${esc(h.dataset)}</td><td class="muted small">${esc(h.file)}</td><td class="num">${h.added}</td><td class="num">${h.updated}</td><td class="num">${h.skipped}</td><td>${h.undone?'<span class="pill">Undone</span>':can('data',3)?`<button class="btn ghost" data-a="undoImport" data-id="${h.id}">Undo</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Nothing has been imported yet.</p>'}</div>
+ <div class="card"><div class="cardhead"><h2>Activity log</h2><span class="sub">Sign-ins, imports, exports and edits</span></div><div class="tablewrap"><table><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Details</th></tr></thead><tbody>${DB.audit.slice(0,40).map(a=>`<tr><td class="tnum">${a.t}</td><td>${esc(a.user)}</td><td><span class="pill">${esc(a.action)}</span></td><td class="small">${esc(a.detail)}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+/* ---------- access ---------- */
+function vAccess(){
+ const t=S.accessTab,admin=can('access',3);
+ const tabs=`<div class="seg" style="align-self:flex-start">${[['staff','Staff'],['roles','Roles & permissions'],['security','Security']].map(([k,l])=>`<button class="${t===k?'on':''}" data-a="accTab" data-t="${k}">${l}</button>`).join('')}</div>`;
+ let body='';
+ if(t==='staff')body=`<div class="card"><div class="cardhead"><h2>Staff accounts</h2>${admin?`<button class="btn primary" data-a="invite">${ico('plus')}Invite staff</button>`:''}</div>
+  <div class="tablewrap"><table><thead><tr><th>Name</th><th>Title</th><th>Role</th><th>Campus access</th><th>Two-step sign-in</th><th>Last sign-in</th></tr></thead><tbody>
+  ${DB.users.map(u=>`<tr><td><div style="display:flex;gap:10px;align-items:center"><span class="avatar">${initials(u.name)}</span><div><div class="name">${esc(u.name)}</div><div class="small muted">${esc(u.email)}</div></div></div></td><td>${esc(u.title)}</td>
+  <td>${admin?`<select class="input" style="width:auto" id="role-${u.id}" data-c="role" data-id="${u.id}">${ROLES.map(r=>`<option ${u.role===r?'selected':''}>${r}</option>`).join('')}</select>`:esc(u.role)}</td>
+  <td>${admin?`<select class="input" style="width:auto" id="camp-${u.id}" data-c="ucamp" data-id="${u.id}">${['Both','Macon','Byron'].map(r=>`<option ${u.campus===r?'selected':''}>${r}</option>`).join('')}</select>`:esc(u.campus)}</td>
+  <td>${u.mfa?'<span class="pill good">On</span>':'<span class="pill warn">Not set up</span>'}</td><td class="tnum">${fd(u.last)}</td></tr>`).join('')}
+  </tbody></table></div></div>`;
+ else if(t==='roles')body=`<div class="card"><div class="cardhead"><h2>What each role can do</h2><span class="sub">${admin?'Click a cell to change it. Changes apply the next time a person opens that page.':'Only administrators can change these.'}</span></div>
+  <div class="legend" style="margin-bottom:12px"><span><b class="lvl l0">None</b> hidden</span><span><b class="lvl l1">View</b> read and export</span><span><b class="lvl l2">Edit</b> add and change records</span><span><b class="lvl l3">Manage</b> edit, delete, undo imports</span></div>
+  <div class="tablewrap"><table class="matrix"><thead><tr><th>Role</th>${SECTIONS.map(s=>`<th title="${s.label}">${s.label.split(' ')[0]}</th>`).join('')}</tr></thead><tbody>
+  ${ROLES.map(r=>`<tr><td class="name">${r}</td>${SECTIONS.map(s=>{const v=DB.matrix[r][s.id];return `<td><button class="lvl l${v}" ${admin&&r!=='Administrator'?`data-a="cycle" data-r="${r}" data-s="${s.id}"`:'disabled'}>${LEVELS[v]}</button></td>`}).join('')}</tr>`).join('')}
+  </tbody></table></div>
+  <p class="small muted" style="margin:12px 0 0">Campus access is set per person on the Staff tab. A Byron campus admin only ever sees Byron records, even in exports.</p></div>`;
+ else{const sec=DB.security;const items=[['mfa','Require two-step sign-in','Everyone enters a code from their phone after their password.'],['timeout','Sign out after 30 minutes idle','Protects shared office computers.'],['maskGiving','Hide giving from roles without Giving access','Giving tiles and exports disappear for those roles.'],['exportRules','Limit exports to what a role can see','Exports follow the same campus and section rules as the screens.'],['backups','Nightly encrypted backups','Kept for 30 days and restorable by an administrator.'],['ipAlerts','Alert on sign-ins from new devices','Emails the administrator when an account signs in somewhere new.']];
+  body=`<div class="grid g2"><div class="card"><div class="cardhead"><h2>Security settings</h2></div><div class="list">${items.map(([k,t,d])=>`<div class="li"><div class="grow"><div class="t">${t}</div><div class="s" style="white-space:normal">${d}</div></div><button class="toggle ${sec[k]?'on':''}" ${admin?`data-a="sec" data-k="${k}"`:'disabled'} role="switch" aria-checked="${!!sec[k]}" aria-label="${t}"></button></div>`).join('')}</div></div>
+  <div class="card"><div class="cardhead"><h2>Recent activity</h2><a href="#data" data-a="dataTab" data-t="history" class="small">Full log</a></div><div class="list">${DB.audit.slice(0,8).map(a=>`<div class="li"><div class="grow"><div class="t">${esc(a.user)} · ${esc(a.action)}</div><div class="s">${esc(a.detail)}</div></div><span class="small muted tnum">${a.t.slice(5)}</span></div>`).join('')}</div>
+  ${admin?`<div class="actions" style="justify-content:flex-start"><button class="btn danger" data-a="resetAsk">Reset mockup to sample data</button></div>`:''}</div></div>`}
+ return tabs+body;
+}
+const initials=n=>n.replace(/^Dr\.?\s+/i,'').split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
+
+/* ---------- login ---------- */
+function vLogin(){
+ const L=S.login;
+ if(L.step===2){const u=DB.users.find(x=>x.id===L.pending);return `<div class="login"><form class="lcard" data-f="code">
+  ${MARK}<h1>Enter your code</h1><p class="muted" style="margin:0">We sent a 6-digit code to the phone on file for ${esc(u.name)}. <b>For this mockup, any 6 digits work.</b></p>
+  <input class="input code" id="code" name="code" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code" required pattern="[0-9]{6}">
+  <button class="btn primary" style="justify-content:center;padding:10px">Verify and sign in</button><button type="button" class="btn ghost" data-a="loginBack">Use a different account</button></form></div>`}
+ return `<div class="login"><div class="lcard">
+  <div style="display:flex;gap:12px;align-items:center">${MARK}<div><div class="small muted">Beulahland Bible Church</div><h1>Ministry Hub</h1></div></div>
+  <form data-f="login" style="display:flex;flex-direction:column;gap:10px">
+   <label class="field">Work email<input class="input" id="lemail" name="email" type="email" placeholder="name@beulahland.org" required autocomplete="username"></label>
+   <label class="field">Password<input class="input" id="lpass" name="password" type="password" required autocomplete="current-password"></label>
+   <button class="btn primary" style="justify-content:center;padding:10px">Sign in</button>
+  </form>
+  <div><div class="small muted" style="margin:6px 0 8px">Mockup: sign in as a staff member to see what their role allows</div>
+  <div class="demo">${DB.users.map(u=>`<button data-a="pickUser" data-id="${u.id}"><span class="avatar">${initials(u.name)}</span><span><b>${esc(u.name)}</b><br><span class="small muted">${esc(u.title)}</span></span><span class="r">${esc(u.role)}${u.campus!=='Both'?' · '+u.campus:''}</span></button>`).join('')}</div></div>
+ </div></div>`;
+}
+
+/* ---------- shell & render ---------- */
+const VIEWS={dashboard:vDashboard,people:vPeople,guests:vGuests,care:vCare,groups:vGroups,nexgen:vNexgen,facilities:vFacilities,volunteers:vVolunteers,milestones:vMilestones,attendance:vAttendance,giving:vGiving,events:vEvents,calendar:vCalendar,data:vData,access:vAccess};
+function render(){
+ const ae=document.activeElement,fid=ae&&ae.id,sel=ae&&'selectionStart' in ae?[ae.selectionStart,ae.selectionEnd]:null;
+ const root=$('#root');
+ if(!S.user){root.innerHTML=vLogin();renderLayer();return}
+ if(!can(S.view)){S.view=SECTIONS.find(s=>can(s.id)).id}
+ const sec=SECTIONS.find(s=>s.id===S.view);
+ let nav='',g='';SECTIONS.forEach(s=>{if(s.group!==g){g=s.group;nav+=`<div class="navgroup">${g}</div>`}
+  nav+=can(s.id)?`<a class="nav ${S.view===s.id?'on':''}" href="#${s.id}">${ico(s.icon)}${s.label}</a>`:`<span class="nav dim" title="Not included in your role">${ico(s.icon)}${s.label}<span class="lock">${ico('lock')}</span></span>`});
+ const campusCtl=S.user.campus!=='Both'?`<span class="pill acc">${S.user.campus} Campus only</span>`:`<div class="seg" role="group" aria-label="Campus">${['All','Macon','Byron'].map(c=>`<button class="${S.campus===c?'on':''}" data-a="campus" data-c="${c}">${c==='All'?'Both campuses':c}</button>`).join('')}</div>`;
+ root.innerHTML=`<div class="app ${S.navOpen?'navopen':''}">
+  <aside class="side"><div class="brand">${MARK}<div><b>Ministry Hub</b><span>Beulahland Bible Church</span></div></div>${nav}
+   <div class="foot"><span class="avatar">${initials(S.user.name)}</span><div style="min-width:0;flex:1"><b>${esc(S.user.name)}</b><div class="muted small">${esc(S.user.role)}</div></div><button class="btn ghost" data-a="signOut">Sign out</button></div></aside>
+  ${S.navOpen?'<div class="scrim" data-a="closeNav"></div>':''}
+  <main class="main">
+   <header class="top"><button class="iconbtn menubtn" data-a="openNav" aria-label="Open menu">${ico('menu')}</button>
+    <div><span class="eyebrow">${sec.group}</span><h1>${sec.label}</h1></div><span class="spacer"></span>
+    ${campusCtl}<div class="seg" aria-label="Text size"><button data-a="scale" data-d="-1" aria-label="Smaller text">A−</button><button data-a="scale" data-d="1" aria-label="Larger text">A+</button></div></header>
+   ${S.banner?`<div class="banner">${ico('shield')}<span>This is a working mockup filled with sample people and numbers. Try importing a file, switching campuses, or signing in as different staff.</span><button class="btn ghost x" data-a="hideBanner">Got it</button></div>`:''}
+   <div class="view">${VIEWS[S.view]()}</div>
+  </main></div>`;
+ renderLayer();
+ if(fid){const el=document.getElementById(fid);if(el){el.focus();if(sel&&el.setSelectionRange)try{el.setSelectionRange(...sel)}catch(e){}}}
+ bindDrop();
+}
+function renderLayer(){
+ const l=$('#layer');let h='';const D=S.drawer;
+ if(D){const body=D.type==='care'?drawerCare(D.id):D.type==='group'?drawerGroup(D.id):D.type==='event'?drawerEvent(D.id):D.type==='booking'?drawerBooking(D.id):drawerPerson(D.id);
+  if(body)h+=`<div class="scrim" data-a="closeLayer"></div><aside class="drawer" role="dialog" aria-label="Details"><div style="display:flex;justify-content:flex-end;margin-bottom:-8px"><button class="iconbtn" data-a="closeLayer" aria-label="Close">${ico('x')}</button></div>${body}</aside>`}
+ if(S.modal)h+=`<div class="scrim" data-a="closeLayer"></div><div class="modal" role="dialog" aria-modal="true" aria-label="${esc(S.modal.title)}"><h2>${esc(S.modal.title)}</h2>${S.modal.body}</div>`;
+ const sc=l.querySelector('.drawer');const top=sc?sc.scrollTop:0;
+ l.innerHTML=h;const nd=l.querySelector('.drawer');if(nd&&top)nd.scrollTop=top;
+}
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),2800)}
+function route(){const h=location.hash.slice(1);if(VIEWS[h])S.view=h;S.navOpen=false;S.drawer=null;render();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+
+/* ---------- modals ---------- */
+const opt=(arr,v)=>arr.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
+const campOpts=both=>{const c=S.user.campus!=='Both'?[S.user.campus]:both?['Macon','Byron','Both']:['Macon','Byron'];return opt(c)};
+const MODALS={
+ addPerson:()=>({title:'Add a person',body:`<form class="form" data-f="person"><label class="field">First name<input class="input" id="m-first" name="first" required></label><label class="field">Last name<input class="input" id="m-last" name="last" required></label><label class="field">Email<input class="input" id="m-email" name="email" type="email"></label><label class="field">Phone<input class="input" id="m-phone" name="phone"></label><label class="field">Campus<select class="input" id="m-campus" name="campus">${campOpts()}</select></label><label class="field">Status<select class="input" id="m-status" name="status">${opt(STATUSES,'First-Time Guest')}</select></label><label class="field full">First visit<input class="input" id="m-fv" name="firstVisit" type="date" value="${iso(TODAY)}"></label><div class="actions full"><button type="button" class="btn" data-a="closeLayer">Cancel</button><button class="btn primary">Add person</button></div></form>`}),
+ addMilestone:()=>({title:'Record a baptism or salvation',body:`<form class="form" data-f="milestone"><label class="field">Type<select class="input" id="m-type" name="type">${opt(['Salvation','Baptism'])}</select></label><label class="field">Date<input class="input" id="m-date" name="date" type="date" value="2026-10-25" required></label><label class="field full">Name<input class="input" id="m-name" name="name" list="plist" required><datalist id="plist">${DB.people.map(p=>`<option value="${esc(p.first+' '+p.last)}">`).join('')}</datalist></label><label class="field">Campus<select class="input" id="m-mc" name="campus">${campOpts()}</select></label><label class="field">Service<select class="input" id="m-svc" name="service">${opt(['8:00 AM','11:00 AM','10:30 AM','Special service'])}</select></label><div class="actions full"><button type="button" class="btn" data-a="closeLayer">Cancel</button><button class="btn primary">Save</button></div></form>`}),
+ addAttendance:()=>({title:'Log a service',body:`<form class="form" data-f="attendance"><label class="field">Sunday<input class="input" id="m-ad" name="date" type="date" value="2026-11-01" required></label><label class="field">Campus<select class="input" id="m-ac" name="campus">${campOpts()}</select></label><label class="field">Service<select class="input" id="m-as" name="service">${opt(['8:00 AM','11:00 AM','10:30 AM'])}</select></label><label class="field">In person<input class="input" id="m-ai" name="inPerson" type="number" min="0" required></label><label class="field">Online views<input class="input" id="m-ao" name="online" type="number" min="0" value="0"></label><label class="field">Kids<input class="input" id="m-ak" name="kids" type="number" min="0" value="0"></label><label class="field full">First-time guests<input class="input" id="m-af" name="firstTime" type="number" min="0" value="0"></label><div class="actions full"><button type="button" class="btn" data-a="closeLayer">Cancel</button><button class="btn primary">Save</button></div></form>`}),
+ addEvent:()=>({title:'Add an event',body:`<form class="form" data-f="event"><label class="field full">Event name<input class="input" id="m-et" name="title" required></label><label class="field">Date<input class="input" id="m-ed" name="date" type="date" required></label><label class="field">Campus<select class="input" id="m-ec" name="campus">${campOpts(true)}</select></label><label class="field">Ministry<select class="input" id="m-em" name="ministry">${opt(Object.keys(CATS))}</select></label><label class="field">Capacity<input class="input" id="m-ecap" name="capacity" type="number" min="0" placeholder="Leave blank for open services"></label><div class="actions full"><button type="button" class="btn" data-a="closeLayer">Cancel</button><button class="btn primary">Add event</button></div></form>`}),
+ invite:()=>({title:'Invite a staff member',body:`<form class="form" data-f="invite"><label class="field">Full name<input class="input" id="m-un" name="name" required></label><label class="field">Title<input class="input" id="m-ut" name="title" required></label><label class="field full">Work email<input class="input" id="m-ue" name="email" type="email" required></label><label class="field">Role<select class="input" id="m-ur" name="role">${opt(ROLES,'Read-only')}</select></label><label class="field">Campus access<select class="input" id="m-uc" name="campus">${opt(['Both','Macon','Byron'])}</select></label><p class="small muted full" style="margin:0">They'll get an email to set a password and turn on two-step sign-in. (Not sent in this mockup.)</p><div class="actions full"><button type="button" class="btn" data-a="closeLayer">Cancel</button><button class="btn primary">Add to staff</button></div></form>`}),
+ tapDemo:()=>({title:'Guest Connect Card',body:`<div class="connect"><div class="chead">${MARK}<div><b>Welcome to Beulahland!</b><div class="small">We're so glad you're here. Tell us how to stay in touch.</div></div></div>
+  <form class="form" data-f="connect"><label class="field">First name<input class="input" id="cc-first" name="first" required></label><label class="field">Last name<input class="input" id="cc-last" name="last" required></label><label class="field">Mobile phone<input class="input" id="cc-phone" name="phone" type="tel" required placeholder="(478) 555-0100"></label><label class="field">Email<input class="input" id="cc-email" name="email" type="email"></label><label class="field">Campus<select class="input" id="cc-campus" name="campus">${opt(['Macon','Byron'])}</select></label><label class="field">How did you hear about us?<select class="input" id="cc-heard" name="heard">${opt(['Friend or family','Social media','Drove by','Online search','Other'])}</select></label><label class="field full">How can we pray for you?<textarea class="input" id="cc-prayer" name="prayer" rows="2" style="font-family:var(--font);font-size:.9rem"></textarea></label><label class="check full"><input type="checkbox" id="cc-optin" name="optin" value="yes" checked> Text me a welcome message and church updates</label><div class="actions full" style="margin-top:0"><button type="button" class="btn" data-a="closeLayer">Cancel</button><button class="btn primary">Submit</button></div></form></div>
+  <p class="small muted" style="margin:12px 0 0">This is what a guest sees on their phone after tapping the Subsplash NFC tag. Submit it to watch the rest happen: they're added as a New guest and the welcome text is logged.</p>`}),
+ addCase:()=>({title:'Open a care case',body:`<form class="form" data-f="careCase"><label class="field full">Member<input class="input" id="m-cn" name="name" list="plist4" required><datalist id="plist4">${DB.people.map(p=>`<option value="${esc(p.first+' '+p.last)}">`).join('')}</datalist></label><label class="field">Care type<select class="input" id="m-ccat" name="category">${opt(CARE_CATS)}</select></label><label class="field">Campus<select class="input" id="m-ccamp" name="campus">${campOpts()}</select></label><label class="field full">Situation<input class="input" id="m-cd" name="detail" placeholder="e.g. Loss of mother, knee surgery" required></label><label class="field">Where<input class="input" id="m-cl" name="location" placeholder="Home, hospital, facility"></label><label class="field">Family contact<input class="input" id="m-cf" name="family"></label><label class="field">Care lead<select class="input" id="m-ca" name="assigned">${opt(CARERS)}</select></label><label class="field">First contact by<input class="input" id="m-cnx" name="next" type="date" value="${iso(new Date(2026,9,28))}"></label><div class="actions full"><button type="button" class="btn" data-a="closeLayer">Cancel</button><button class="btn primary">Open case</button></div></form>`}),
+ addGroup:()=>({title:'Add a small group',body:`<form class="form" data-f="group"><label class="field full">Group name<input class="input" id="m-gn" name="name" required></label><label class="field">Format<select class="input" id="m-gf" name="format">${opt(['In person','Virtual'])}</select></label><label class="field">Campus<select class="input" id="m-gc" name="campus">${campOpts(true)}</select></label><label class="field">Meets<input class="input" id="m-gw" name="when" placeholder="Tue 6:30 PM" required></label><label class="field">Leader<input class="input" id="m-gl" name="leader" required></label><label class="field">Campaign<select class="input" id="m-gcp" name="campaignId">${DB.campaigns.map(c=>`<option value="${c.id}" ${S.grp.camp===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}<option value="">No campaign</option></select></label><label class="field">Capacity<input class="input" id="m-gcap" name="capacity" type="number" min="1" value="16"></label><div class="actions full"><button type="button" class="btn" data-a="closeLayer">Cancel</button><button class="btn primary">Add group</button></div></form>`}),
+ addCampaign:()=>({title:'New campaign',body:`<form class="form" data-f="campaign"><label class="field full">Campaign name<input class="input" id="m-cpn" name="name" placeholder="e.g. Spring 2027 · Unshakable" required></label><label class="field">First week<input class="input" id="m-cps" name="start" type="date" required></label><label class="field">Number of weeks<input class="input" id="m-cpw" name="weeks" type="number" min="1" max="20" value="6" required></label><div class="actions full"><button type="button" class="btn" data-a="closeLayer">Cancel</button><button class="btn primary">Create campaign</button></div></form>`}),
+ addKids:()=>({title:'Log NexGen check-ins',body:`<form class="form" data-f="kids"><label class="field">Sunday<input class="input" id="m-kd" name="date" type="date" value="2026-11-01" required></label><label class="field">Campus<select class="input" id="m-kc" name="campus">${campOpts()}</select></label><label class="field full">Room<select class="input" id="m-kr" name="room">${opt([...new Set(Object.values(ROOMS).flat().map(r=>r[0]))])}</select></label><label class="field">Kids checked in<input class="input" id="m-kk" name="kids" type="number" min="0" required></label><label class="field">First-time kids<input class="input" id="m-kf" name="firstTime" type="number" min="0" value="0"></label><label class="field full">Volunteers serving<input class="input" id="m-kv" name="volunteers" type="number" min="0" required></label><div class="actions full"><button type="button" class="btn" data-a="closeLayer">Cancel</button><button class="btn primary">Save</button></div></form>`}),
+ addBooking:(pre={})=>({title:'Book a space',body:`<form class="form" data-f="booking">${pre.eventId?`<input type="hidden" name="eventId" value="${pre.eventId}">`:''}<label class="field full">What's it for?<input class="input" id="bk-t" name="title" required value="${esc(pre.title||'')}"></label><label class="field">Ministry<select class="input" id="bk-m" name="ministry">${opt(BOOK_MIN,pre.ministry)}</select></label><label class="field">Space<select class="input" id="bk-r" name="room">${(S.user.campus==='Both'?['Macon','Byron']:[S.user.campus]).flatMap(c=>FROOMS[c].map(([r])=>`<option value="${esc(c+'|'+r)}">${c} · ${esc(r)}</option>`)).join('')}</select></label><label class="field">Date<input class="input" id="bk-d" name="date" type="date" required value="${pre.date||''}"></label><label class="field">Contact person<input class="input" id="bk-c" name="contact" value="${esc(S.user.name)}" required></label><label class="field">Start<input class="input" id="bk-s" name="start" type="time" value="18:00" required></label><label class="field">End<input class="input" id="bk-e" name="end" type="time" value="20:00" required></label><label class="field">Expected people<input class="input" id="bk-x" name="expected" type="number" min="0"></label><label class="field">Room setup<input class="input" id="bk-su" name="setup" placeholder="e.g. Rounds of 8, theater style"></label><label class="check full"><input type="checkbox" id="bk-av" name="av" value="1"> Needs media / AV</label><label class="check full"><input type="checkbox" id="bk-k" name="kitchen" value="1"> Needs the kitchen</label><label class="check full"><input type="checkbox" id="bk-o" name="outside" value="1"> Outside group (not a Beulahland ministry)</label><div class="actions full"><button type="button" class="btn" data-a="closeLayer">Cancel</button><button class="btn primary">Request booking</button></div></form>`}),
+ resetAsk:()=>({title:'Reset to sample data?',body:`<p>This clears everything added or imported in this browser and puts the original sample data back. Nothing else is affected.</p><div class="actions"><button class="btn" data-a="closeLayer">Keep my changes</button><button class="btn danger" data-a="reset">Reset</button></div>`}),
+};
+
+/* ---------- actions ---------- */
+const A={
+ pickUser(el){S.login={step:2,pending:el.dataset.id};render();setTimeout(()=>$('#code')&&$('#code').focus(),0)},
+ loginBack(){S.login={step:1};render()},
+ signOut(){audit('Signed out','');S.user=null;S.login={step:1};ls.del('bbc-hub-user4');render()},
+ openNav(){S.navOpen=true;render()},closeNav(){S.navOpen=false;render()},
+ hideBanner(){S.banner=false;render()},
+ campus(el){S.campus=el.dataset.c;render()},
+ scale(el){const s=Math.min(1.3,Math.max(.85,(S.scale||1)+Number(el.dataset.d)*.075));S.scale=+s.toFixed(3);document.documentElement.style.setProperty('--scale',S.scale);ls.set('bbc-hub-scale',S.scale)},
+ openPerson(el){S.drawer={type:'person',id:el.dataset.id};renderLayer()},
+ openCase(el){S.drawer={type:'care',id:el.dataset.id};renderLayer()},
+ openGroup(el){S.drawer={type:'group',id:el.dataset.id};renderLayer()},
+ gTab(el){S.g.tab=el.dataset.t;render()},gStage(el){S.g.stage=el.dataset.s;S.g.q='';render()},
+ cTab(el){S.c.tab=el.dataset.t;render()},cCat(el){S.c.cat=el.dataset.s;render()},
+ openEvent(el){S.drawer={type:'event',id:el.dataset.id};renderLayer()},
+ openBooking(el){S.drawer={type:'booking',id:el.dataset.id};renderLayer()},
+ evWhen(el){S.ev.when=el.dataset.k;render()},
+ fTab(el){S.f.tab=el.dataset.t;render()},fRange(el){S.f.range=el.dataset.k;render()},fShow(el){S.f.show=el.dataset.k;S.f.tab='schedule';render()},
+ fRoom(el){S.f.room=el.dataset.r;S.f.tab='schedule';S.f.show='All';render()},
+ bookForEvent(el){const e=DB.events.find(x=>x.id===el.dataset.id);S.drawer=null;S.modal=MODALS.addBooking({eventId:e.id,title:e.title,ministry:e.ministry,date:e.date});renderLayer()},
+ toggleForm(el){const b=DB.bookings.find(x=>x.id===el.dataset.id),f=el.dataset.f;b.forms[f]=b.forms[f]==='Received'?'Missing':'Received';audit('Facility form',`${b.title} · ${f} ${b.forms[f].toLowerCase()}`);save();render()},
+ nbFilter(el){S.nb=el.dataset.k;render()},grpCamp(el){S.grp.camp=el.dataset.c;render()},
+ toggleAtt(el){const s=DB.signups.find(x=>x.id===el.dataset.id);s.attended=!s.attended;audit('Edited',`${s.name} marked ${s.attended?'attended':'not attended'}`);save();render()},
+ closeLayer(){S.drawer=null;S.modal=null;renderLayer()},
+ stage(el){const p=DB.people.find(x=>x.id===el.dataset.id);const i=STAGES.indexOf(p.stage)+Number(el.dataset.d);if(i<0||i>=STAGES.length)return;p.stage=STAGES[i];p.stageDate=iso(TODAY);if(p.stage==='Became member')p.status='New Member';else if(p.stage==='Returned'&&p.status==='First-Time Guest')p.status='Returning Guest';audit('Edited',`${p.first} ${p.last} → ${p.stage}`);save();render()},
+ calMode(el){S.cal.mode=el.dataset.m;if(el.dataset.m==='Quarters')S.cal.q=Math.floor(S.cal.m/3);render()},
+ calNav(el){const d=Number(el.dataset.d),c=S.cal;if(c.mode==='Month'){c.m+=d;if(c.m<0){c.m=11;c.y--}if(c.m>11){c.m=0;c.y++}}else if(c.mode==='Quarters'){c.q+=d;if(c.q<0){c.q=3;c.y--}if(c.q>3){c.q=0;c.y++}c.m=c.q*3}else c.y+=d;render()},
+ calToday(){S.cal={...S.cal,y:2026,m:9,q:3};render()},
+ exportPreset(el){if(!can('data')){toast('Your role does not include exporting.');return}S.ex={dataset:el.dataset.ds,range:'all',csv:''};S.dataTab='export';location.hash='data';if(S.view==='data')render()},
+ dataTab(el){S.dataTab=el.dataset.t;if(S.view!=='data'){location.hash='data'}else render()},
+ impSource(el){S.imp.source=el.dataset.s;if(SOURCE_ONLY[el.dataset.s])S.imp.dataset=SOURCE_ONLY[el.dataset.s];else if(el.dataset.s==='clearstream'&&!['texts','people'].includes(S.imp.dataset))S.imp.dataset='texts';render()},
+ impDs(el){S.imp.dataset=el.dataset.d;if(SOURCE_ONLY[S.imp.source]&&SOURCE_ONLY[S.imp.source]!==el.dataset.d)S.imp.source='microsoft';render()},
+ impGo(el){const s=Number(el.dataset.s);if(s===3&&!S.imp.rows.length){toast('Choose a file first.');return}S.imp.step=s;render()},
+ impSample(){const k=`${S.imp.source}|${S.imp.dataset}`;const rows=parseCSV(SAMPLES[k]);
+  if(k==='realm|people'){const p=DB.people.find(x=>x.status==='Member');if(p)rows.push([p.first,p.last,p.email,p.phone,p.campus+' Campus','Member','01/12/2014','Greeters & Hospitality'])}
+  loadRows(rows,`sample-${S.imp.source}-${S.imp.dataset}.csv`)},
+ dupMode(el){S.imp.dupMode=el.dataset.m;render()},
+ doImport(){const I=S.imp,recs=buildRecords();let added=0,updated=0,skipped=0;const ids=[];
+  recs.forEach(r=>{if(r.err){skipped++;return}if(r.dup){if(I.dupMode==='update'){Object.entries(r.rec).forEach(([k,v])=>{if(v!==''&&v!==null&&!(Array.isArray(v)&&!v.length)&&k!=='source')r.dup[k]=v});updated++}else skipped++;return}
+   const rec={id:uid(),...r.rec};DB[I.dataset].push(rec);ids.push(rec.id);added++});
+  const d=new Date();DB.imports.unshift({id:uid(),t:`${iso(d)} ${p2(d.getHours())}:${p2(d.getMinutes())}`,user:S.user.name,source:SOURCES[I.source][0],dataset:DATASETS[I.dataset],file:I.file,added,updated,skipped,ids,ds:I.dataset});
+  audit('Imported',`${added} new, ${updated} updated ${DATASETS[I.dataset].toLowerCase()} from ${SOURCES[I.source][0]}`);save();
+  toast(`Imported ${added} new and updated ${updated} ${DATASETS[I.dataset].toLowerCase()} records`);S.imp={...S.imp,step:1,file:'',headers:[],rows:[],map:{}};S.dataTab='history';render()},
+ undoImport(el){const h=DB.imports.find(x=>x.id===el.dataset.id);DB[h.ds]=DB[h.ds].filter(r=>!h.ids.includes(r.id));h.undone=true;audit('Undid import',`${h.added} ${h.dataset.toLowerCase()} records from ${h.file}`);save();toast(`Removed ${h.added} records added by that import`);render()},
+ genExport(){const E=S.ex;const rows=exportRows(E.dataset,E.range);E.csv=toCSV(rows);audit('Exported',`${EXPORTS[E.dataset]} · ${rows.length} rows · ${scopeLabel()}`);render()},
+ copyExport(){const t=S.ex.csv;const ta=$('#excsv');const fb=()=>{ta.focus();ta.select();toast('Selected. Press Ctrl+C or ⌘C to copy.')};try{navigator.clipboard.writeText(t).then(()=>toast('CSV copied'),fb)}catch(e){fb()}},
+ accTab(el){S.accessTab=el.dataset.t;render()},
+ cycle(el){const r=el.dataset.r,s=el.dataset.s;DB.matrix[r][s]=(DB.matrix[r][s]+1)%4;audit('Changed permission',`${r} · ${SECTIONS.find(x=>x.id===s).label} → ${LEVELS[DB.matrix[r][s]]}`);save();render()},
+ sec(el){const k=el.dataset.k;DB.security[k]=!DB.security[k];audit('Changed security setting',`${k} ${DB.security[k]?'on':'off'}`);save();render()},
+ reset(){S.drawer=null;DB=seed();ensureExtras();ls.set(KEY,DB);S.modal=null;S.user=DB.users.find(u=>u.id===S.user.id)||DB.users[0];toast('Sample data restored');render()},
+};
+Object.keys(MODALS).forEach(k=>A[k]=()=>{S.modal=MODALS[k]();S.drawer=null;renderLayer();setTimeout(()=>{const f=$('.modal input,.modal select');f&&f.focus()},0)});
+function signIn(u){S.user=u;u.last=iso(TODAY);ls.set('bbc-hub-user4',u.id);S.campus=u.campus==='Both'?'All':u.campus;audit('Signed in','Two-step code verified');const h=location.hash.slice(1);S.view=VIEWS[h]?h:'dashboard';render()}
+const FORMS={
+ login(d){const u=DB.users.find(x=>x.email.toLowerCase()===d.email.toLowerCase());if(!u){toast('No staff account uses that email. Try one of the mockup accounts below.');return}S.login={step:2,pending:u.id};render();setTimeout(()=>$('#code')&&$('#code').focus(),0)},
+ code(){signIn(DB.users.find(x=>x.id===S.login.pending))},
+ person(d){const p={id:uid(),first:d.first.trim(),last:d.last.trim(),email:d.email.trim().toLowerCase(),phone:d.phone.trim(),campus:d.campus,status:d.status,firstVisit:d.firstVisit,lastAttended:d.firstVisit,teams:[],bgCheck:null,stage:d.status==='First-Time Guest'?'New guest':d.status==='Returning Guest'?'Returned':null,stageDate:iso(TODAY),source:'Hub'};DB.people.push(p);audit('Added person',`${p.first} ${p.last}`);save();S.modal=null;toast(`${p.first} ${p.last} added${p.stage==='New guest'?' and placed in guest follow-up':''}`);render()},
+ milestone(d){const p=DB.people.find(x=>norm(x.first+x.last)===norm(d.name));DB.milestones.push({id:uid(),type:d.type,name:d.name.trim(),personId:p?p.id:null,date:d.date,campus:d.campus,service:d.service,followUp:'Pending',source:'Hub'});audit('Recorded',`${d.type} · ${d.name}`);save();S.modal=null;toast(`${d.type} recorded`);render()},
+ attendance(d){DB.attendance.push({id:uid(),date:d.date,campus:d.campus,service:d.service,inPerson:+d.inPerson,online:+d.online||0,kids:+d.kids||0,firstTime:+d.firstTime||0,source:'Hub'});audit('Logged attendance',`${d.campus} ${d.service} · ${d.date}`);save();S.modal=null;toast('Service logged');render()},
+ event(d){DB.events.push({id:uid(),title:d.title.trim(),date:d.date,campus:d.campus,ministry:d.ministry,capacity:d.capacity?+d.capacity:null,registered:d.capacity?0:null,source:'Hub'});audit('Added event',d.title);save();S.modal=null;toast('Event added');render()},
+ connect(d){const now=new Date();const p={id:uid(),first:d.first.trim(),last:d.last.trim(),email:(d.email||'').trim().toLowerCase(),phone:d.phone.trim(),campus:d.campus,status:'First-Time Guest',firstVisit:iso(TODAY),lastAttended:iso(TODAY),teams:[],bgCheck:null,stage:'New guest',stageDate:iso(TODAY),formSource:'NFC tap (Subsplash)',prayer:(d.prayer||'').trim(),heard:d.heard,source:'Subsplash'};DB.people.push(p);
+  let msg='';if(d.optin){const h=now.getHours();DB.texts.push({id:uid(),date:iso(TODAY),time:`${h%12||12}:${p2(now.getMinutes())} ${h<12?'AM':'PM'}`,personId:p.id,name:`${p.first} ${p.last}`,phone:p.phone,message:WELCOME.replace('{first}',p.first),status:'Delivered',auto:true,source:'Clearstream'});msg=' Welcome text sent from Clearstream.'}
+  audit('Connect Card',`${p.first} ${p.last} · NFC tap`);save();S.modal=null;S.g={tab:'stages',stage:'New guest',q:''};S.drawer={type:'person',id:p.id};toast(`${p.first} added as a New guest.${msg}`);if(S.view!=='guests')location.hash='guests';else render()},
+ guestFU(d){const p=DB.people.find(x=>x.id===d.pid);DB.followups.push({id:uid(),kind:'guest',personId:p.id,date:d.date,type:d.type,by:S.user.name,note:(d.note||'').trim()});let extra='';if(p.stage==='New guest'){p.stage='Contacted';p.stageDate=iso(TODAY);extra=' Moved to Contacted.'}audit('Guest follow-up',`${p.first} ${p.last} · ${d.type}`);save();toast(`Follow-up logged.${extra}`);render()},
+ careFU(d){const c=DB.care.find(x=>x.id===d.cid);DB.followups.push({id:uid(),kind:'care',caseId:c.id,personId:c.personId,date:d.date,type:d.type,by:S.user.name,note:(d.note||'').trim()});if(d.next)c.nextContact=d.next;audit('Care follow-up',`${c.name} · ${d.type}`);save();toast('Care follow-up logged');render()},
+ careCase(d){const p=DB.people.find(x=>norm(x.first+x.last)===norm(d.name));const c={id:uid(),personId:p?p.id:null,name:d.name.trim(),category:d.category,campus:d.campus,opened:iso(TODAY),status:'Active',detail:d.detail.trim(),location:(d.location||'').trim()||'—',family:(d.family||'').trim(),assigned:d.assigned,nextContact:d.next||null,source:'Hub'};DB.care.push(c);audit('Opened care case',`${c.name} · ${c.category}`);save();S.modal=null;S.c={tab:'cases',cat:'All active'};S.drawer={type:'care',id:c.id};toast('Care case opened');render()},
+ group(d){const g={id:uid(),name:d.name.trim(),format:d.format,campus:d.campus,when:d.when.trim(),leader:d.leader.trim(),campaignId:d.campaignId||null,capacity:+d.capacity||null,source:'Hub'};DB.groups.push(g);audit('Added small group',g.name);save();S.modal=null;S.drawer={type:'group',id:g.id};toast('Group added');render()},
+ campaign(d){const c={id:uid(),name:d.name.trim(),start:d.start,weeks:+d.weeks};DB.campaigns.push(c);S.grp.camp=c.id;audit('Created campaign',c.name);save();S.modal=null;toast('Campaign created. Add groups to it next.');render()},
+ groupWeek(d){const ex=DB.gweeks.find(w=>w.groupId===d.gid&&w.week===d.week);if(ex)ex.count=+d.count;else DB.gweeks.push({id:uid(),groupId:d.gid,week:d.week,count:+d.count});audit('Logged group attendance',`${DB.groups.find(g=>g.id===d.gid).name} · ${d.week}`);save();toast(ex?'Week updated':'Week logged');render()},
+ signup(d){const p=DB.people.find(x=>norm(x.first+x.last)===norm(d.name));DB.signups.push({id:uid(),groupId:d.gid,personId:p?p.id:null,name:d.name.trim(),signedUp:iso(TODAY),attended:false});save();toast(`${d.name} signed up`);render()},
+ booking(d){const[c,r]=d.room.split('|');if(d.end<=d.start){toast('The end time needs to be after the start time.');return}const b={id:uid(),date:d.date,start:d.start,end:d.end,campus:c,room:r,ministry:d.ministry,title:d.title.trim(),contact:d.contact.trim(),expected:d.expected?+d.expected:null,setup:(d.setup||'').trim(),av:!!d.av,kitchen:!!d.kitchen,outside:!!d.outside,eventId:d.eventId||null,status:can('facilities',3)?'Approved':'Pending',notes:''};b.forms={};reqForms(b).forEach((f,i)=>b.forms[f]=i===0?'Received':'Missing');DB.bookings.push(b);const cf=conflictsOf(b);audit('Booked a space',`${b.title} · ${c} ${r} · ${b.date}`);save();S.modal=null;S.drawer={type:'booking',id:b.id};toast(cf.length?`Booked, but ${r} is already in use then. See the warning.`:`Requested. ${Object.keys(b.forms).length-1} more form${Object.keys(b.forms).length===2?'':'s'} to turn in.`);render()},
+ kids(d){DB.kids.push({id:uid(),date:d.date,campus:d.campus,room:d.room,kids:+d.kids,firstTime:+d.firstTime||0,volunteers:+d.volunteers,source:'Hub'});audit('Logged check-ins',`${d.campus} ${d.room} · ${d.date}`);save();S.modal=null;toast('Check-ins saved');render()},
+ invite(d){DB.users.push({id:uid(),name:d.name.trim(),title:d.title.trim(),email:d.email.trim(),role:d.role,campus:d.campus,mfa:false,last:null});audit('Invited staff',`${d.name} · ${d.role}`);save();S.modal=null;toast(`${d.name} added as ${d.role}`);render()},
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const fn=A[el.dataset.a];if(fn){if(el.tagName==='A'&&el.dataset.a!=='dataTab')e.preventDefault();if(el.dataset.a==='dataTab'&&el.tagName==='A')e.preventDefault();fn(el)}});
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-f]');if(!f)return;e.preventDefault();FORMS[f.dataset.f](Object.fromEntries(new FormData(f)))});
+const onChange=e=>{const el=e.target;const c=el.dataset&&el.dataset.c;if(!c)return;
+ if(c==='pq'){S.pf.q=el.value;render()}
+ else if(c==='gq'){S.g.q=el.value;render()}
+ else if(e.type!=='change'&&true)return;
+ else if(c==='evmin'){S.ev.min=el.value;render()}
+ else if(c==='froom'){S.f.room=el.value;render()}
+ else if(c==='bstatus'){const b=DB.bookings.find(x=>x.id===el.dataset.id);b.status=el.value;audit('Facility approval',`${b.title} → ${b.status}`);save();render()}
+ else if(e.type!=='change')return;
+ else if(c==='pstatus'){S.pf.status=el.value;render()}
+ else if(c==='pteam'){S.pf.team=el.value;render()}
+ else if(c==='map'){S.imp.map[el.dataset.i]=el.value;}
+ else if(c==='exds'){S.ex.dataset=el.value;S.ex.csv='';render()}
+ else if(c==='exrange'){S.ex.range=el.value;S.ex.csv='';render()}
+ else if(c==='fu'){const m=DB.milestones.find(x=>x.id===el.dataset.id);m.followUp=el.value;audit('Edited',`${m.name} follow-up → ${m.followUp}`);save()}
+ else if(c==='dstatus'){const p=DB.people.find(x=>x.id===el.dataset.id);p.status=el.value;audit('Edited',`${p.first} ${p.last} status → ${p.status}`);save();render()}
+ else if(c==='gstage'){const p=DB.people.find(x=>x.id===el.dataset.id);p.stage=el.value;p.stageDate=iso(TODAY);if(p.stage==='Became member')p.status='New Member';audit('Edited',`${p.first} ${p.last} → ${p.stage}`);save();render()}
+ else if(c==='cstatus'){const x=DB.care.find(y=>y.id===el.dataset.id);x.status=el.value;audit('Edited care case',`${x.name} → ${x.status}`);save();render()}
+ else if(c==='clead'){const x=DB.care.find(y=>y.id===el.dataset.id);x.assigned=el.value;save();render()}
+ else if(c==='role'){const u=DB.users.find(x=>x.id===el.dataset.id);u.role=el.value;audit('Changed role',`${u.name} → ${u.role}`);save();if(u.id===S.user.id)S.user=u;render()}
+ else if(c==='ucamp'){const u=DB.users.find(x=>x.id===el.dataset.id);u.campus=el.value;audit('Changed campus access',`${u.name} → ${u.campus}`);save();render()}
+};
+document.addEventListener('input',onChange);document.addEventListener('change',onChange);
+document.addEventListener('change',e=>{if(e.target.id==='impfile'&&e.target.files[0])readFile(e.target.files[0])});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(S.modal||S.drawer)){S.modal=null;S.drawer=null;renderLayer()}});
+function bindDrop(){const d=$('#drop');if(!d)return;d.ondragover=e=>{e.preventDefault();d.classList.add('over')};d.ondragleave=()=>d.classList.remove('over');d.ondrop=e=>{e.preventDefault();d.classList.remove('over');const f=e.dataTransfer.files[0];if(f)readFile(f)}}
+function readFile(f){const r=new FileReader();const isX=/\.xlsx?$/i.test(f.name);
+ r.onload=()=>{try{let rows;if(isX){if(!window.XLSX){toast('Excel reader did not load. Save the sheet as CSV and try again.');return}const wb=XLSX.read(new Uint8Array(r.result),{type:'array',cellDates:true});rows=parseCSV(XLSX.utils.sheet_to_csv(wb.Sheets[wb.SheetNames[0]],{dateNF:'yyyy-mm-dd'}))}else rows=parseCSV(r.result);loadRows(rows,f.name)}catch(err){toast('That file could not be read. Check that it is a CSV or Excel file.')}};
+ isX?r.readAsArrayBuffer(f):r.readAsText(f)}
+function loadRows(rows,name){if(rows.length<2){toast('That file has no rows under the header.');return}const I=S.imp;I.headers=rows[0].map(h=>h.trim());I.rows=rows.slice(1);I.file=name;I.map=autoMap(I.dataset,I.headers);I.step=3;render()}
+
+route();
+</script>
+
+</body></html>
